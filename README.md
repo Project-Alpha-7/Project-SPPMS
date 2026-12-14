@@ -67,7 +67,7 @@ Seven seeded orders are marked **demo**, and admin has a **Reset demo data** but
 ├── public/
 │   ├── js/tw-config.js          # Tailwind config + theme bootstrap (CSS-variable tokens)
 │   ├── css/site.css             # light/dark design tokens, components
-│   ├── screens/ screenshots/    # 16 Stitch reference screens (8 desktop, 8 mobile), unmodified
+│   ├── screens/                 # 16 Stitch reference screens (8 desktop, 8 mobile), as exported
 │   └── images/                  # Stitch images (manifest.json maps their original URLs)
 ├── scripts/validate.mjs, scripts/import-stitch-screens.mjs
 └── vite.config.js               # multi-page build (all root and admin/ pages)
@@ -75,9 +75,13 @@ Seven seeded orders are marked **demo**, and admin has a **Reset demo data** but
 
 ## Design system
 
-"Industrial Editorial Prepress" from Google Stitch project `15747305669043123223`: Times New Roman, CMYK accents
-(cyan `#219BC3`, magenta `#D9476B`, yellow `#F5D21B`, key `#1B2427`), 1px/1.5px hairlines and registration marks.
-The site maps every Stitch colour token to CSS variables (`public/css/site.css`), so the light and dark themes
-switch the whole UI.
+**Material Design 3** from the Stitch export "PrintFlow OS — Google Material Design 3"
+(`design-source/material3-design-system.md`):
+- Google Blue `#0B57D0`, tonal surfaces and pill buttons and chips
+- Outfit headings, Roboto body text, Roboto Mono labels
+- A top app bar on desktop (admin too, no sidebar) and a bottom navigation bar on phones and tablets
+
+Every colour token is a CSS variable (`public/css/site.css`), so the light and dark themes switch the whole UI.
+Details: `brain/05-design/design-system.md`.
 
 To import more Stitch screens, run `node scripts/import-stitch-screens.mjs <list.json>`. It never overwrites existing files without `--force`.

@@ -2,12 +2,12 @@
 import { esc, fmtDate, statusChip } from '../layout.js';
 import { inr, orderValue } from '../store.js';
 
-const TONES = { cyan: 'border-t-cmyk-cyan', magenta: 'border-t-cmyk-magenta', yellow: 'border-t-cmyk-yellow', key: 'border-t-cmyk-key' };
+const TONES = { cyan: 'border-t-accent-blue', magenta: 'border-t-accent-magenta', yellow: 'border-t-accent-violet', key: 'border-t-accent-cyan' };
 
 export const kpi = ({ label, value, note = '', tone = 'cyan', href = '' }) => `
-  <${href ? `a href="${href}"` : 'div'} class="card border-t-[3px] ${TONES[tone]} p-4 block ${href ? 'hover:border-primary transition-colors' : ''}">
+  <${href ? `a href="${href}"` : 'div'} class="card border-t-4 ${TONES[tone]} p-4 sm:p-5 block min-w-0">
     <div class="font-label-md text-label-md uppercase text-on-surface-variant">${label}</div>
-    <div class="font-headline-xl text-headline-xl mt-2 tabular-nums">${value}</div>
+    <div class="font-display text-[22px] leading-7 sm:text-[30px] sm:leading-9 xl:text-[34px] xl:leading-[40px] font-semibold mt-2 tabular-nums break-words">${value}</div>
     ${note ? `<div class="text-body-sm text-on-surface-variant mt-1">${note}</div>` : ''}
   </${href ? 'a' : 'div'}>`;
 
@@ -56,7 +56,7 @@ export function barChart(data, { height = 180, color = 'rgb(var(--c-primary))', 
 
 export function hbars(data, { format = (v) => v } = {}) {
   const max = Math.max(1, ...data.map((d) => d.value));
-  const palette = ['bg-cmyk-cyan', 'bg-cmyk-magenta', 'bg-cmyk-yellow', 'bg-cmyk-key'];
+  const palette = ['bg-accent-blue', 'bg-accent-magenta', 'bg-accent-violet', 'bg-accent-cyan'];
   return `<ul class="space-y-3">${data.map((d, i) => `
     <li><div class="flex justify-between text-body-md"><span>${esc(d.label)}</span><span class="tabular-nums">${format(d.value)}</span></div>
     <div class="h-2 bg-surface-container rounded mt-1 overflow-hidden"><div class="h-full ${palette[i % 4]}" style="width:${(d.value / max) * 100}%"></div></div></li>`).join('')}</ul>`;

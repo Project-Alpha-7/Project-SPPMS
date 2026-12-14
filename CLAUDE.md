@@ -35,7 +35,8 @@ an admin dashboard.
 ## Repo
 - Vite multi-page site (`npm run dev`, `npm run build`, `npm run validate`). Customer pages are at the root, admin pages in `admin/`.
 - Page scripts are in `src/js/pages/` and `src/js/admin/`. Shared code: `layout.js` (header, footer, theme), `store.js` (demo data layer), `components.js`.
-- Theme tokens: `public/js/tw-config.js` + `public/css/site.css`. Use the token classes (`bg-surface`, `text-primary`…), never raw hex, so dark mode keeps working.
+- Design: Material Design 3 (see `brain/05-design/design-system.md`). Theme tokens: `public/js/tw-config.js` + `public/css/site.css`. Use the token classes (`bg-surface`, `text-primary`, `bg-primary-container`…) and the `.btn`/`.chip`/`.card`/`.nav-pill` components, never raw hex, so dark mode keeps working.
+- Navigation: desktop top app bar (customer and admin, no admin sidebar); phones and tablets get the customer bottom nav and the scrolling admin pill row.
 - Customer pages must stay responsive web pages (PC/tablet/phone), not mobile-app layouts. Use `minmax(0,1fr)` / `grid-cols-1` so wide tables can't overflow.
 - `public/screens/` holds the 16 unmodified Stitch reference screens (`/design.html`). Don't edit them. Build in the site pages instead.
 - `store.js` is a browser-only stand-in for the backend. Keep its function names when swapping in Supabase.

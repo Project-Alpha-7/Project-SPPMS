@@ -2,23 +2,29 @@
 <html lang="en" class="light">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131314" />
   <title>Admin sign in — PrintFlow OS</title>
   <meta name="robots" content="noindex" />
   <link rel="icon" href="/images/printflow-logo.svg" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/js/tw-config.js"></script>
   <link rel="stylesheet" href="/css/site.css" />
 </head>
 <body class="bg-surface text-on-surface min-h-screen">
   <div class="min-h-screen grid lg:grid-cols-2">
-    <section class="relative hidden lg:flex flex-col justify-between bg-[#1B2427] text-[#eef1f5] p-12 overflow-hidden">
+    <section class="hero-band hidden lg:flex flex-col justify-between p-12">
       <div class="cmyk-strip absolute top-0 inset-x-0"><span></span><span></span><span></span><span></span></div>
-      <div class="flex items-center gap-3"><span class="material-symbols-outlined text-[32px]">print</span><span class="font-headline-lg text-headline-lg">PrintFlow OS</span></div>
+      
+      
+      <div class="relative flex items-center gap-3"><span class="w-11 h-11 rounded-2xl bg-white/15 inline-flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">print</span></span><span class="font-headline-lg text-headline-lg">PrintFlow <span class="text-[#A8C7FA]">OS</span></span></div>
       <div>
-        <p class="font-label-md text-label-md uppercase tracking-widest opacity-70">Press management console</p>
-        <h1 class="font-display-lg text-display-lg mt-3">From order to delivery.</h1>
+        <p class="tag">Press management console</p>
+        <h1 class="font-display text-[56px] leading-[60px] font-semibold tracking-[-0.03em] mt-4">From order<br /><span class="text-energy">to delivery.</span></h1>
         <p class="text-body-lg opacity-80 mt-4 max-w-md">Review incoming orders and artwork, confirm quotes, run production stages and coordinate dispatch, all in one place.</p>
       </div>
       <div class="flex gap-10 opacity-60 font-label-tech text-label-tech uppercase tracking-widest"><span>Review</span><span>Produce</span><span>Track</span><span>Deliver</span></div>
@@ -32,7 +38,7 @@
       <div class="flex-1 flex items-center justify-center px-4 pb-16">
         <form id="login" class="w-full max-w-sm space-y-5" novalidate>
           <div>
-            <p class="font-label-md text-label-md uppercase tracking-widest text-primary">Staff &amp; admin</p>
+            <p class="tag">Staff &amp; admin</p>
             <h2 class="font-headline-xl text-headline-xl mt-1">Sign in</h2>
           </div>
           <div><label class="field-label" for="email">Email</label><input id="email" type="email" class="field" autocomplete="username" required /></div>

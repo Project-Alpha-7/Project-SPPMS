@@ -19,14 +19,11 @@ if (initLayout()) {
     });
 
     $('#app').innerHTML = `
-      <div class="grid gap-4 grid-cols-2 md:grid-cols-4 xl:grid-cols-7">
-        ${kpi({ label: 'New orders', value: count('Submitted'), tone: 'cyan', href: '/admin/orders.html?status=Submitted' })}
-        ${kpi({ label: 'Under review', value: count('Under Review'), tone: 'yellow', href: '/admin/orders.html?status=Under%20Review' })}
-        ${kpi({ label: 'Awaiting customer', value: count('Modification Requested'), tone: 'magenta', href: '/admin/orders.html?status=Modification%20Requested' })}
-        ${kpi({ label: 'Confirmed', value: count('Confirmed'), tone: 'key', href: '/admin/orders.html?status=Confirmed' })}
-        ${kpi({ label: 'In production', value: count('In Production'), tone: 'cyan', href: '/admin/production.html' })}
-        ${kpi({ label: 'Ready / dispatched', value: count('Ready for Delivery') + count('Dispatched'), tone: 'yellow' })}
-        ${kpi({ label: 'Pending payments', value: pendingPay.length, note: inr(pendingPay.reduce((s, o) => s + orderValue(o) - paidAmount(o), 0)) + ' outstanding', tone: 'magenta', href: '/admin/payments.html' })}
+      <div class="grid gap-4 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
+        ${kpi({ label: 'New orders', value: count('Submitted'), note: `${count('Under Review')} under review`, tone: 'cyan', href: '/admin/orders.html?status=Submitted' })}
+        ${kpi({ label: 'Awaiting customer', value: count('Modification Requested'), note: `${count('Confirmed')} confirmed, not started`, tone: 'magenta', href: '/admin/orders.html?status=Modification%20Requested' })}
+        ${kpi({ label: 'In production', value: count('In Production'), note: `${count('Ready for Delivery') + count('Dispatched')} ready or dispatched`, tone: 'yellow', href: '/admin/production.html' })}
+        ${kpi({ label: 'Pending payments', value: pendingPay.length, note: inr(pendingPay.reduce((s, o) => s + orderValue(o) - paidAmount(o), 0)) + ' outstanding', tone: 'key', href: '/admin/payments.html' })}
       </div>
 
       <div class="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr),380px]">

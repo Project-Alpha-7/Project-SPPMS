@@ -33,7 +33,7 @@ if (initLayout()) {
     const all = listOrders();
     $('#tabs').innerHTML = ['All', ...ORDER_STATUSES].map((s) => {
       const n = s === 'All' ? all.length : all.filter((o) => o.status === s).length;
-      return `<button type="button" role="tab" aria-selected="${s === state.status}" data-status="${esc(s)}" class="shrink-0 px-3 py-1.5 rounded border font-label-md text-label-md uppercase whitespace-nowrap ${s === state.status ? 'border-primary text-primary bg-primary/10' : 'border-outline-variant text-on-surface-variant hover:text-on-surface'}">${esc(s)} <span class="opacity-70">${n}</span></button>`;
+      return `<button type="button" role="tab" aria-selected="${s === state.status}" data-status="${esc(s)}" class="shrink-0 px-3 py-1.5 rounded-full border text-body-sm font-medium whitespace-nowrap ${s === state.status ? 'border-transparent bg-primary-container text-on-primary-container' : 'border-outline-variant text-on-surface-variant hover:text-on-surface'}">${esc(s)} <span class="opacity-70">${n}</span></button>`;
     }).join('');
     $('#table').innerHTML = ordersTable(filtered(), { selectable: true });
     updateBulk();

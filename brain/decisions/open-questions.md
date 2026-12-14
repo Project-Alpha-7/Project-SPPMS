@@ -26,7 +26,7 @@ These need answers from the printing press or the mentor. Move each answer into
 - [ ] Are the inventory module and any machine demo panel in the MVP? (Inventory is built with manual updates. No machine panel.)
 
 ## Design
-- [x] Visual identity: Stitch CMYK "Industrial Editorial Prepress" (Times New Roman). Implemented site-wide with light/dark themes.
+- [x] Visual identity: **Material Design 3** (Stitch export v3, 2026-12-14): Google Blue, Outfit/Roboto/Roboto Mono, pill shapes. Implemented site-wide with light/dark themes. (Replaced the earlier CMYK editorial look.)
 - [ ] Brand name shown to customers: SPPMS or PrintFlow? (Site uses PrintFlow / PrintFlow OS.)
 - [ ] A real logo. The current one is a stand-in (see 05-design/design-system.md).
 - [x] Missing Stitch screens generated (10 on 2026-11-24) and imported as references.

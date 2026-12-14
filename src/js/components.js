@@ -6,9 +6,9 @@ export function productCard(p) {
   const est = p.quoteOnly ? null : estimate({ productId: p.id, quantity: p.quantities[0], material: p.materials[0].id, colour: p.colours[0], sides: 'Single', finishes: [] });
   const media = p.image
     ? `<img src="${p.image}" alt="${esc(p.name)} sample" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" />`
-    : `<div class="w-full h-full flex items-center justify-center bg-surface-container"><span class="material-symbols-outlined text-[56px] text-primary/60">${p.icon}</span></div>`;
+    : `<div class="hero-band w-full h-full flex items-center justify-center"><span class="material-symbols-outlined text-[64px] text-energy" aria-hidden="true">${p.icon}</span></div>`;
   return `
-  <a href="/configure.html?product=${p.id}" class="card group overflow-hidden flex flex-col hover:border-primary transition-colors">
+  <a href="/configure.html?product=${p.id}" class="card card-energy group overflow-hidden flex flex-col">
     <div class="relative aspect-[4/3] overflow-hidden">${media}
       <span class="absolute top-3 left-3 bg-surface-container-lowest/95 font-label-md text-label-md uppercase px-2 py-1 border border-outline-variant">${esc(p.category)}</span>
     </div>
@@ -37,7 +37,7 @@ export function breakdownTable(est, { label = 'Estimate', confirmed = null } = {
         ${est.lines.map((l) => `<tr class="border-b border-outline-variant/60"><td class="py-2 pr-3 text-on-surface-variant">${esc(l.label)}</td><td class="py-2 text-right tabular-nums">${inr(l.amount)}</td></tr>`).join('')}
         <tr><td class="pt-3 pr-3 text-on-surface-variant">Subtotal</td><td class="pt-3 text-right tabular-nums">${inr(est.subtotal)}</td></tr>
         <tr><td class="py-1 pr-3 text-on-surface-variant">GST (18%)</td><td class="py-1 text-right tabular-nums">${inr(est.tax)}</td></tr>
-        <tr class="border-t border-on-surface"><td class="pt-3 font-bold">${label} total</td><td class="pt-3 text-right font-headline-sm text-headline-sm tabular-nums">${inr(est.total)}</td></tr>
+        <tr class="border-t border-on-surface"><td class="pt-3 font-bold">${label} total</td><td class="pt-3 text-right font-headline-sm text-headline-sm tabular-nums"><span class="inline-block" data-total>${inr(est.total)}</span></td></tr>
         ${confirmed != null ? `<tr><td class="pt-2 font-bold text-success">Confirmed quote</td><td class="pt-2 text-right font-headline-sm text-headline-sm text-success tabular-nums">${inr(confirmed)}</td></tr>` : ''}
       </tbody>
     </table>`;
@@ -56,7 +56,7 @@ export function timeline(stages, { showNotes = false } = {}) {
   return `<ol class="relative">${stages.map((s, i) => `
     <li class="relative pl-12 pb-6 last:pb-0">
       ${i < stages.length - 1 ? `<span class="absolute left-[15px] top-8 bottom-0 w-px ${s.status === 'Completed' ? 'bg-success' : 'bg-outline-variant'}"></span>` : ''}
-      <span class="absolute left-0 top-0 w-8 h-8 rounded-full border-[1.5px] flex items-center justify-center font-label-md text-label-md ${stageTone[s.status]}">${stageIcon[s.status] ? `<span class="material-symbols-outlined text-[18px]">${stageIcon[s.status]}</span>` : s.seq}</span>
+      <span class="absolute left-0 top-0 w-8 h-8 rounded-full border-[1.5px] flex items-center justify-center font-label-md text-label-md ${stageTone[s.status]} ${s.status === 'In Progress' ? 'pulse-ring' : ''}">${stageIcon[s.status] ? `<span class="material-symbols-outlined text-[18px]">${stageIcon[s.status]}</span>` : s.seq}</span>
       <div class="flex flex-wrap items-center gap-2 pt-1">
         <span class="font-title-md text-title-md ${s.status === 'Pending' ? 'text-on-surface-variant' : 'text-on-surface'}">${esc(s.name)}</span>
         ${s.status !== 'Pending' ? statusChip(s.status) : ''}
@@ -71,7 +71,7 @@ export function specList(o, p) {
   const mat = p.materials.find((m) => m.id === c.material);
   const fin = (c.finishes ?? []).map((id) => p.finishes.find((f) => f.id === id)?.label).filter(Boolean);
   const rows = [
-    ['Product', p.name], ['Quantity', `${c.quantity} pcs`], ['Size', c.size], ['Material', mat?.label],
+    ['Product', p.name], ['Quantity', `${Number(c.quantity).toLocaleString('en-IN')} pcs`], ['Size', c.size], ['Material', mat?.label],
     ['Colour', c.colour], ...(p.sides ? [['Sides', c.sides]] : []), ['Printing method', c.method],
     ['Finishing', fin.length ? fin.join(', ') : 'None'], ...(c.notes ? [['Instructions', c.notes]] : []),
   ];
@@ -86,16 +86,16 @@ export function steps(active) {
     return `<li class="flex items-center gap-2 shrink-0" ${state === 'current' ? 'aria-current="step"' : ''}>
       <span class="w-7 h-7 rounded-full border-[1.5px] flex items-center justify-center font-label-md text-label-md ${dot}">${state === 'done' ? '<span class="material-symbols-outlined text-[16px]">check</span>' : i + 1}</span>
       <span class="font-label-md text-label-md uppercase ${state === 'todo' ? 'text-outline' : 'text-on-surface'} ${state === 'current' ? '' : 'hidden md:inline'}">${n}</span>
-      ${i < names.length - 1 ? '<span class="w-6 sm:w-10 h-px bg-outline-variant"></span>' : ''}
+      ${i < names.length - 1 ? `<span class="step-line ${i < active ? 'done' : ''} w-6 sm:w-10 h-[2px] rounded-full bg-outline-variant"></span>` : ''}
     </li>`;
   }).join('')}</ol>`;
 }
 
 export const pageHeader = (eyebrow, title, sub = '') => `
-  <div class="border-b border-outline-variant bg-surface-container-lowest">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
-      <p class="font-label-md text-label-md uppercase tracking-widest text-primary">${eyebrow}</p>
-      <h1 class="font-headline-xl-mobile text-headline-xl-mobile md:font-headline-xl md:text-headline-xl mt-1">${title}</h1>
-      ${sub ? `<p class="text-body-lg text-on-surface-variant mt-2 max-w-3xl">${sub}</p>` : ''}
+  <div class="hero-band angled-bottom">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 md:pt-14 md:pb-20">
+      <p class="tag">${eyebrow}</p>
+      <h1 class="font-display text-[32px] leading-[38px] md:text-[44px] md:leading-[50px] font-semibold tracking-[-0.02em] text-white mt-4" >${title}</h1>
+      ${sub ? `<p class="text-body-lg text-white/70 mt-3 max-w-3xl">${sub}</p>` : ''}
     </div>
   </div>`;

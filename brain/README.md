@@ -36,7 +36,7 @@ Where the two disagree, v2 wins. Each conflict and how it was settled is listed 
 
 **Guiding principle:** get the full order lifecycle working first. Add optional integrations only after that.
 
-## Current repo state (as of 2026-11-24)
+## Current repo state (as of 2026-12-14)
 
 - **Git + hosting:** repo `github.com/Project-Alpha-7/Project-SPPMS` (`main`), deployed on **Vercel**
   (`vercel.json`, Vite preset, `cleanUrls`). Push to `main` = auto-deploy.
@@ -44,7 +44,7 @@ Where the two disagree, v2 wins. Each conflict and how it was settled is listed 
 - **Working frontend prototype** (Vite multi-page, vanilla JS, Tailwind CDN):
   - Responsive customer website at `/` for PC, tablet and phone
   - Admin console at `/admin/`, linked from the footer
-  - Light/dark theme across everything
+  - Material Design 3 look (Stitch v3 export) with light/dark theme across everything
   - The full order lifecycle works end to end: order → review → modification/confirm → production stages → live tracking
 - **No backend yet.** A demo data layer in the browser (`src/js/store.js`, localStorage) stands in for the database,
   admin sign-in is a demo check, pricing uses demo rates, and press contact details are placeholders.

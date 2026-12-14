@@ -56,7 +56,7 @@ function render() {
         <span class="material-symbols-outlined text-[32px] ${f.type === 'application/pdf' ? 'text-secondary' : 'text-primary'}">${f.type === 'application/pdf' ? 'picture_as_pdf' : 'image'}</span>
         <div class="flex-1 min-w-0">
           <div class="flex items-center justify-between gap-2"><span class="font-bold truncate">${esc(f.name)}</span><span class="text-body-sm text-on-surface-variant shrink-0">${fmtSize(f.size)}</span></div>
-          <div class="mt-2 h-1.5 bg-surface-container rounded overflow-hidden"><div class="h-full bg-success transition-all duration-500" style="width:${f.progress ?? 100}%"></div></div>
+          <div class="mt-2 h-1.5 bg-surface-container rounded overflow-hidden"><div class="h-full bg-success transition-[width] duration-200 ease-out" style="width:${f.progress ?? 100}%"></div></div>
           <div class="text-body-sm mt-1 ${f.progress < 100 ? 'text-on-surface-variant' : 'text-success'}">${f.progress < 100 ? `Uploading… ${f.progress}%` : 'Uploaded · awaiting pre-press review'}</div>
         </div>
         <button type="button" data-remove="${i}" class="btn btn-ghost px-2" aria-label="Remove ${esc(f.name)}"><span class="material-symbols-outlined">delete</span></button>

@@ -21,6 +21,10 @@ Type `/name` in a new session. (m) = manual only. Brain rules beat skill advice.
 - `/learn-taste` (m): save design rules.
 - `/ask-emil` (m): which skill to use.
 
+- `/fix-layout-shift`: find and fix content jumps (header injection space is reserved).
+- `/interrupt-ui`: check menus, dialogs and toasts can be interrupted.
+- `/design-taste-frontend`: taste-skill rules, text only (its scripts and hook are not installed).
+
 ## Code quality
 - `/ponytail`: minimal-code mode (backend work). "stop ponytail" ends it.
 - `/ponytail-review`: review a change.

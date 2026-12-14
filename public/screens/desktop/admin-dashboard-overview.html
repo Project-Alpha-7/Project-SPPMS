@@ -1,388 +1,739 @@
-<!DOCTYPE html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-secondary": "#ffffff",
+          "tertiary": "#a70088",
+          "outline": "#727687",
+          "surface-variant": "#e0e3e7",
+          "secondary-container": "#6600f7",
+          "on-error-container": "#93000a",
+          "error-container": "#ffdad6",
+          "on-surface": "#181c1f",
+          "inverse-surface": "#2d3134",
+          "tertiary-fixed-dim": "#ffade0",
+          "on-tertiary": "#ffffff",
+          "surface-container": "#ebeef2",
+          "secondary-fixed": "#e9ddff",
+          "surface-dim": "#d7dade",
+          "tertiary-container": "#d200ab",
+          "deep-ocean": "#00E5FF",
+          "on-error": "#ffffff",
+          "on-tertiary-fixed": "#3b002e",
+          "surface-container-lowest": "#ffffff",
+          "surface": "#F5F5F2",
+          "inverse-on-surface": "#eef1f5",
+          "on-tertiary-container": "#fff5f8",
+          "on-secondary-container": "#d5c5ff",
+          "on-primary-container": "#f8f7ff",
+          "on-surface-variant": "#424656",
+          "magenta": "#FF2ED1",
+          "secondary": "#4c00bb",
+          "on-secondary-fixed-variant": "#5300cc",
+          "on-primary-fixed-variant": "#003fa4",
+          "surface-tint": "#0054d6",
+          "on-tertiary-fixed-variant": "#87006d",
+          "primary-container": "#0066ff",
+          "inverse-primary": "#b3c5ff",
+          "on-secondary-fixed": "#22005d",
+          "primary-fixed": "#dae1ff",
+          "tertiary-fixed": "#ffd8ed",
+          "surface-bright": "#ffffff",
+          "on-primary": "#ffffff",
+          "royal-indigo": "#6A00FF",
+          "background": "#F5F5F2",
+          "primary": "#0050cb",
+          "electric-blue": "#0066FF",
+          "on-background": "#181c1f",
+          "surface-container-highest": "#e0e3e7",
+          "surface-container-low": "#f1f4f8",
+          "secondary-fixed-dim": "#cfbdff",
+          "outline-variant": "#c2c6d8",
+          "surface-container-high": "#e5e8ec",
+          "violet": "#A855F7",
+          "on-primary-fixed": "#001849",
+          "primary-fixed-dim": "#b3c5ff",
+          "error": "#ba1a1a"
+        },
+        "borderRadius": {
+          "sm": "0.5rem",
+          "DEFAULT": "0.75rem",
+          "md": "1rem",
+          "lg": "1.25rem",
+          "xl": "1.5rem",
+          "2xl": "1.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "space-md": "1rem",
+          "space-xs": "0.25rem",
+          "margin-lg": "2.5rem",
+          "space-lg": "1.5rem",
+          "margin": "1rem",
+          "gutter": "1rem",
+          "margin-md": "1.5rem",
+          "space-xl": "2.25rem",
+          "gutter-lg": "1.5rem"
+        },
+        "fontFamily": {
+          "label-md": [
+            "Outfit", "Roboto", "sans-serif"
+          ],
+          "headline-lg": [
+            "Outfit", "Roboto", "sans-serif"
+          ],
+          "body-lg": ["Roboto", "sans-serif"],
+          "headline-xl-mobile": [
+            "Outfit", "Roboto", "sans-serif"
+          ],
+          "body-sm": ["Roboto", "sans-serif"],
+          "body-md": ["Roboto", "sans-serif"],
+          "headline-xl": [
+            "Outfit", "Roboto", "sans-serif"
+          ],
+          "label-lg": [
+            "Outfit", "Roboto", "sans-serif"
+          ],
+          "label-tech": ["Roboto Mono", "monospace"],
+          "display-lg": [
+            "Outfit", "Roboto", "sans-serif"
+          ],
+          "headline-sm": [
+            "Outfit", "Roboto", "sans-serif"
+          ],
+          "title-md": [
+            "Outfit", "Roboto", "sans-serif"
+          ]
+        },
+        "fontSize": {
+          "label-md": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.06em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "fontWeight": "700"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-xl-mobile": [
+            "26px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "0em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-xl": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-lg": [
+            "13px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "400"
+            }
+          ],
+          "label-tech": [
+            "10px",
+            {
+              "lineHeight": "12px",
+              "letterSpacing": "0.08em",
+              "fontWeight": "400"
+            }
+          ],
+          "display-lg": [
+            "40px",
+            {
+              "lineHeight": "48px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-sm": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "700"
+            }
+          ],
+          "title-md": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "700"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;600&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"><style>/* PrintFlow OS — Google Material Design 3 (Material You) Stylesheet */
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container-high":"#e5e8ec","on-tertiary-fixed-variant":"#534600","secondary-fixed":"#ffd9de","inverse-on-surface":"#eef1f5","on-secondary":"#ffffff","on-surface":"#181c1f","on-tertiary":"#ffffff","tertiary-fixed":"#ffe262","on-error":"#ffffff","primary-fixed":"#bde9ff","surface-container-highest":"#e0e3e7","on-background":"#181c1f","background":"#f7f9fe","surface-container-lowest":"#ffffff","tertiary-container":"#c7aa00","on-secondary-fixed-variant":"#8f0638","surface":"#f7f9fe","inverse-primary":"#6bd3fd","secondary":"#b0274e","outline-variant":"#bdc8ce","on-primary-fixed":"#001f2a","on-primary":"#ffffff","on-error-container":"#93000a","tertiary-fixed-dim":"#e7c500","on-primary-container":"#fbfdff","on-primary-fixed-variant":"#004d64","surface-tint":"#006684","inverse-surface":"#2d3134","surface-dim":"#d7dade","secondary-fixed-dim":"#ffb2bd","on-tertiary-container":"#4b3f00","primary-container":"#007ea1","error":"#ba1a1a","surface-container-low":"#f1f4f8","error-container":"#ffdad6","tertiary":"#6f5d00","on-secondary-container":"#670025","on-surface-variant":"#3e484e","primary":"#006480","primary-fixed-dim":"#6bd3fd","secondary-container":"#fe6386","surface-bright":"#f7f9fe","on-secondary-fixed":"#400014","on-tertiary-fixed":"#221b00","outline":"#6e797e","surface-container":"#ebeef2","surface-variant":"#e0e3e7"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"space-lg":"1.5rem","margin-lg":"2.5rem",gutter:"1rem","space-xs":"0.25rem","margin-md":"1.5rem",margin:"1rem","space-sm":"0.5rem","space-xl":"2.25rem","gutter-lg":"1.5rem","space-md":"1rem"},fontFamily:{"body-md":["Times New Roman"],"label-lg":["Times New Roman"],"headline-lg":["Times New Roman"],"label-md":["Times New Roman"],"headline-sm":["Times New Roman"],"body-lg":["Times New Roman"],"body-sm":["Times New Roman"],"display-lg":["Times New Roman"],"title-md":["Times New Roman"],"headline-xl-mobile":["Times New Roman"],"label-tech":["Times New Roman"],"headline-xl":["Times New Roman"]},fontSize:{"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"label-lg":["13px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"700"}],"headline-lg":["24px",{lineHeight:"32px",fontWeight:"700"}],"label-md":["11px",{lineHeight:"14px",letterSpacing:"0.06em",fontWeight:"700"}],"headline-sm":["20px",{lineHeight:"28px",fontWeight:"700"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"body-sm":["12px",{lineHeight:"18px",fontWeight:"400"}],"display-lg":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"700"}],"title-md":["18px",{lineHeight:"24px",fontWeight:"600"}],"headline-xl-mobile":["26px",{lineHeight:"32px",letterSpacing:"0em",fontWeight:"700"}],"label-tech":["10px",{lineHeight:"12px",letterSpacing:"0.08em",fontWeight:"400"}],"headline-xl":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low border-r border-outline-variant/60 z-50 flex flex-col"><div class="w-full h-1 grid grid-cols-4"><div class="bg-[#219BC3] h-full"></div><div class="bg-[#D9476B] h-full"></div><div class="bg-[#F5D21B] h-full"></div><div class="bg-[#1B2427] h-full"></div></div><div class="h-16 px-space-md border-b border-outline-variant/60 flex items-center justify-between bg-surface-container-lowest"><div class="flex items-center gap-space-xs"><img alt="PrintFlow OS Logo" class="h-7 w-auto object-contain" src="/images/printflow-logo.svg"/><span class="font-headline-sm text-headline-sm uppercase tracking-wide text-on-surface">PrintFlow</span></div><span class="font-label-tech text-label-tech border border-outline-variant px-1 text-on-surface-variant">v4.2</span></div><div class="px-space-md py-space-sm border-b border-outline-variant/40 bg-surface-container"><div class="flex items-center justify-between text-on-surface-variant"><span class="font-label-tech text-label-tech uppercase tracking-widest">ADMIN CONSOLE</span><span class="font-label-tech text-label-tech text-primary">PRESSNET ACTIVE</span></div></div><nav class="flex-1 overflow-y-auto px-space-xs py-space-sm space-y-0.5" data-active-classes="bg-primary-container text-on-primary-container font-bold border-l-4 border-secondary"><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-xs transition-colors bg-primary-container text-on-primary-container font-bold border-l-4 border-secondary" data-path="overview" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span class="font-label-lg text-label-lg uppercase">Overview</span></a><a class="flex items-center justify-between px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="order-queue-approval" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span class="font-label-lg text-label-lg uppercase">Order Queue &amp; Approval</span></div><span class="font-label-tech text-label-tech bg-secondary text-on-secondary px-1">14</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="production-stages" href="#"><span class="material-symbols-outlined text-[18px]">precision_manufacturing</span><span class="font-label-lg text-label-lg uppercase">Production Stages</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="digital-job-cards" href="#"><span class="material-symbols-outlined text-[18px]">qr_code_2</span><span class="font-label-lg text-label-lg uppercase">Digital Job Cards</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="product-paper-catalog" href="#"><span class="material-symbols-outlined text-[18px]">layers</span><span class="font-label-lg text-label-lg uppercase">Product &amp; Paper Catalog</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="pricing-cost-estimator" href="#"><span class="material-symbols-outlined text-[18px]">calculate</span><span class="font-label-lg text-label-lg uppercase">Pricing &amp; Estimator</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="reports-telemetry" href="#"><span class="material-symbols-outlined text-[18px]">monitoring</span><span class="font-label-lg text-label-lg uppercase">Reports &amp; Telemetry</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="system-settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-label-lg text-label-lg uppercase">System Settings</span></a></nav><div class="p-space-sm border-t border-outline-variant/60 bg-surface-container-lowest"><div class="border border-outline-variant/60 p-space-xs flex items-center justify-between text-outline"><span class="font-label-tech text-label-tech uppercase">OFFSET C4 · 300LPI</span><span class="font-label-tech text-label-tech">⌖ REG OK</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/95 backdrop-blur-md border-b border-outline-variant/60 z-40 flex items-center justify-between px-gutter-lg"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs border border-outline-variant/70 bg-surface-container-lowest px-space-sm py-space-xs"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="font-label-tech text-label-tech uppercase text-on-surface font-semibold">Pressline 04: Online · Calibration 99.4%</span></div><span class="font-label-tech text-label-tech text-on-surface-variant hidden xl:inline">[ SPEED: 14,200 IMP/H · INK DENSITY DELTA-E &lt; 1.2 ]</span></div><div class="flex items-center gap-space-md"><div class="flex items-center border border-outline-variant/70 p-0.5 bg-surface-container-low"><a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface uppercase" data-path="store-catalog" href="#">Customer Portal</a><a class="px-space-sm py-space-xs font-label-md text-label-md bg-surface-container-lowest text-primary uppercase shadow-sm border border-outline-variant/50" data-path="overview" href="#">Admin Centre</a></div><button class="w-8 h-8 flex items-center justify-center border border-outline-variant hover:bg-surface-container-high transition-colors" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">light_mode</span></button><div class="flex items-center gap-space-xs border border-outline-variant/60 pl-space-xs pr-space-sm py-0.5 bg-surface-container-lowest"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden sm:flex flex-col text-left"><span class="font-label-md text-label-md uppercase text-on-surface">Master Pressman</span><span class="font-label-tech text-label-tech text-on-surface-variant">SHIFT LEAD #01</span></div><span class="material-symbols-outlined text-[16px] text-outline ml-space-xs">expand_more</span></div></div></header><main class="relative pt-16 bg-surface"><div class="flex flex-col w-full">
-<!-- PREPRESS CALIBRATION BANNER / LIVE TELEMETRY BAR -->
-<div class="w-full bg-surface-container-lowest px-gutter-lg py-space-sm flex flex-wrap items-center justify-between shadow-sm">
+@layer base {
+  html, body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Material Design 3 Tonal Canvas — Light Mode */
+  html:not(.dark) body {
+    background-color: #F8FAFD !important;
+    background-image: none !important;
+    color: #1F1F1F;
+  }
+
+  /* Material Design 3 Tonal Canvas — Dark Mode */
+  html.dark body {
+    background-color: #131314 !important;
+    background-image: none !important;
+    color: #E3E3E3;
+  }
+
+  h1, h2, h3, h4,
+  .font-display-lg, .font-headline-xl, .font-headline-xl-mobile,
+  .font-headline-lg, .font-headline-sm, .font-title-md {
+    font-family: 'Outfit', 'Roboto', sans-serif !important;
+    letter-spacing: -0.015em;
+  }
+
+  .font-label-tech, .font-mono, code, pre {
+    font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, monospace !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Material 3 Elevated Surface Card */
+.glass-card, .m3-card {
+  background: #FFFFFF !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid #E0E3E7 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(11, 87, 208, 0.03) !important;
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1), border-color 200ms ease;
+}
+
+html.dark .glass-card, html.dark .m3-card {
+  background: #1E1F20 !important;
+  border: 1px solid #333537 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32) !important;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(11, 87, 208, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Material 3 Top App Bar & Navigation Bar */
+.glass-elevated, .m3-bar {
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid #E0E3E7 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 6px 18px rgba(15, 23, 42, 0.04) !important;
+}
+
+html.dark .glass-elevated, html.dark .m3-bar {
+  background: rgba(30, 31, 32, 0.94) !important;
+  border: 1px solid #333537 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Material 3 Tonal Surface Container (Inputs, Table Headers, Wells) */
+.glass-well, .m3-tonal {
+  background: #F0F4F9 !important;
+  backdrop-filter: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+
+html.dark .glass-well, html.dark .m3-tonal {
+  background: #28292A !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+
+/* Material 3 Filled Primary Pill Button (Google Blue) */
+.glass-btn-primary, .m3-btn-primary {
+  background: #0B57D0 !important;
+  color: #FFFFFF !important;
+  border-radius: 9999px !important;
+  border: none !important;
+  box-shadow: 0 1px 2px rgba(11, 87, 208, 0.25) !important;
+  transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1), box-shadow 180ms ease !important;
+}
+
+.glass-btn-primary:hover, .m3-btn-primary:hover {
+  background: #0842A0 !important;
+  transform: none !important;
+  filter: none !important;
+  box-shadow: 0 2px 6px rgba(11, 87, 208, 0.35) !important;
+}
+
+/* Material 3 Outlined / Tonal Pill Button */
+.glass-btn-secondary, .m3-btn-secondary {
+  background: #F0F4F9 !important;
+  color: #0B57D0 !important;
+  border: 1px solid #D3E3FD !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+  transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+html.dark .glass-btn-secondary, html.dark .m3-btn-secondary {
+  background: #28292A !important;
+  color: #A8C7FA !important;
+  border: 1px solid #3C4043 !important;
+}
+
+/* Material 3 Active Nav Pill */
+.m3-nav-pill-active {
+  background: #D3E3FD !important;
+  color: #041E49 !important;
+  font-weight: 600 !important;
+  border-radius: 9999px !important;
+}
+
+html.dark .m3-nav-pill-active {
+  background: #004A77 !important;
+  color: #C2E7FF !important;
+}
+</style></head><body class="bg-transparent font-body-md text-on-surface dark:text-[#eef1f5] antialiased"><div class="w-full"><header class="fixed top-0 left-0 right-0 h-16 bg-white/95 dark:bg-[#1E1F20]/95 backdrop-blur-md border-b border-[#E0E3E7] dark:border-[#333537] z-50 px-6 flex items-center justify-between gap-4">
+  <div class="flex items-center gap-6">
+    <div class="flex items-center gap-2.5 shrink-0">
+      <div class="w-9 h-9 rounded-xl bg-[#D3E3FD] dark:bg-[#004A77] flex items-center justify-center">
+        <span class="material-symbols-outlined text-[#0B57D0] dark:text-[#C2E7FF] text-[20px]">print</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="font-headline-sm text-[17px] font-semibold tracking-tight text-[#1F1F1F] dark:text-[#E3E3E3] leading-none">PrintFlow <span class="text-[#0B57D0] dark:text-[#A8C7FA]">OS</span></span>
+        <span class="text-[11px] text-[#747775] dark:text-[#8E918F] mt-0.5">Admin Console</span>
+      </div>
+    </div>
+    <nav class="hidden lg:flex items-center gap-1"><a href="#" data-path="overview" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#D3E3FD] text-[#041E49] dark:bg-[#004A77] dark:text-[#C2E7FF] font-medium text-[13px] transition-colors"><span class="material-symbols-outlined text-[18px]">space_dashboard</span><span>Overview</span></a><a href="#" data-path="orders" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[#444746] dark:text-[#C4C7C5] hover:bg-[#F0F4F9] dark:hover:bg-[#28292A] font-medium text-[13px] transition-colors"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span>Orders</span><span class="ml-0.5 px-1.5 py-0.2 rounded-full bg-[#0B57D0] text-white text-[10px] font-semibold">14</span></a><a href="#" data-path="production" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[#444746] dark:text-[#C4C7C5] hover:bg-[#F0F4F9] dark:hover:bg-[#28292A] font-medium text-[13px] transition-colors"><span class="material-symbols-outlined text-[18px]">precision_manufacturing</span><span>Production</span></a><a href="#" data-path="payments" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[#444746] dark:text-[#C4C7C5] hover:bg-[#F0F4F9] dark:hover:bg-[#28292A] font-medium text-[13px] transition-colors"><span class="material-symbols-outlined text-[18px]">payments</span><span>Payments</span></a><a href="#" data-path="inventory" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[#444746] dark:text-[#C4C7C5] hover:bg-[#F0F4F9] dark:hover:bg-[#28292A] font-medium text-[13px] transition-colors"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span>Inventory</span></a><a href="#" data-path="reports" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[#444746] dark:text-[#C4C7C5] hover:bg-[#F0F4F9] dark:hover:bg-[#28292A] font-medium text-[13px] transition-colors"><span class="material-symbols-outlined text-[18px]">monitoring</span><span>Reports</span></a></nav>
+  </div>
+  <div class="flex items-center gap-2.5 shrink-0">
+    <div class="hidden sm:flex items-center p-0.5 rounded-full bg-[#F0F4F9] dark:bg-[#28292A] border border-[#E0E3E7] dark:border-[#3C4043]">
+      <a href="#" data-path="store-catalog" class="px-3 py-1 rounded-full text-[12px] font-medium text-[#444746] dark:text-[#C4C7C5] hover:text-[#1F1F1F]">Portal</a>
+      <a href="#" data-path="overview" class="px-3 py-1 rounded-full text-[12px] font-medium bg-white dark:bg-[#1E1F20] text-[#0B57D0] dark:text-[#A8C7FA] shadow-sm">Admin</a>
+    </div>
+    <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle Theme" class="w-9 h-9 rounded-full flex items-center justify-center text-[#444746] dark:text-[#C4C7C5] hover:bg-[#F0F4F9] dark:hover:bg-[#28292A] transition-colors">
+      <span class="material-symbols-outlined text-[20px]">contrast</span>
+    </button>
+    <div class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-[#F0F4F9] dark:bg-[#28292A] border border-[#E0E3E7] dark:border-[#3C4043]">
+      <div class="w-7 h-7 rounded-full bg-[#0B57D0] flex items-center justify-center text-white">
+        <span class="material-symbols-outlined text-[16px]">person</span>
+      </div>
+      <span class="hidden xl:inline text-[12px] font-medium text-[#1F1F1F] dark:text-[#E3E3E3]">Lead #01</span>
+    </div>
+  </div>
+</header><main class="relative pt-20 bg-transparent"><div class="flex flex-col w-full">
+<!-- SOFTWARE PRODUCTION QUEUE BANNER -->
+<div class="w-full bg-surface-container-lowest dark:bg-[#161B22] border-b border-outline-variant/60 dark:border-[#30363d] px-gutter-lg py-space-sm flex flex-wrap items-center justify-between">
 <div class="flex items-center gap-space-md">
-<!-- CMYK 4-Block Registration Indicator -->
+<!-- 5-Block Accent Indicator -->
 <div class="flex items-center gap-1">
-<span class="w-2.5 h-2.5 bg-[#219BC3] rounded-none"></span>
-<span class="w-2.5 h-2.5 bg-[#D9476B] rounded-none"></span>
-<span class="w-2.5 h-2.5 bg-[#F5D21B] rounded-none"></span>
-<span class="w-2.5 h-2.5 bg-[#1B2427] rounded-none"></span>
+<span class="w-2.5 h-2.5 bg-[#0066FF] rounded-none"></span>
+<span class="w-2.5 h-2.5 bg-[#00E5FF] rounded-none"></span>
+<span class="w-2.5 h-2.5 bg-[#6A00FF] rounded-none"></span>
+<span class="w-2.5 h-2.5 bg-[#A855F7] rounded-none"></span>
+<span class="w-2.5 h-2.5 bg-[#FF2ED1] rounded-none"></span>
 </div>
 <div class="flex items-center gap-space-xs">
-<span class="font-label-tech text-label-tech uppercase text-on-surface-variant">JOB DENSITY PROFILER:</span>
-<span class="font-label-tech text-label-tech text-primary font-bold">FOGRA 51 STANDARD · ΔE 0.8 PASS</span>
+<span class="font-label-tech text-label-tech uppercase text-on-surface-variant dark:text-[#8b949e]">PREPRESS &amp; ORDER PIPELINE:</span>
+<span class="font-label-tech text-label-tech text-[#0066FF] dark:text-[#00E5FF] font-bold">JDF AUTO-RIP ACTIVE</span>
 </div>
-<span class="hidden md:inline font-label-tech text-label-tech text-outline">|</span>
-<div class="hidden lg:flex items-center gap-space-xs text-on-surface-variant font-label-tech text-label-tech">
-<span>IMPOSITION BED: C4 8-UP</span>
+<span class="hidden md:inline font-label-tech text-label-tech text-outline dark:text-[#30363d]">|</span>
+<div class="hidden lg:flex items-center gap-space-xs text-on-surface-variant dark:text-[#8b949e] font-label-tech text-label-tech">
+<span>BATCH IMPOSITION: 8-UP</span>
 <span class="text-outline">·</span>
-<span>PLATE CTCP LASER 2400 DPI: CALIBRATED</span>
+<span>PREFLIGHT RULESET: v4.2</span>
 </div>
 </div>
 <div class="flex items-center gap-space-md">
-<div class="flex items-center gap-space-xs bg-surface-container-low px-space-sm py-0.5">
-<span class="material-symbols-outlined text-[14px] text-tertiary">speed</span>
-<span class="font-label-tech text-label-tech text-on-surface font-semibold">GLOBAL OUTPUT: 38,450 SPH</span>
-</div>
 <!-- Fast Prepress Action Bar -->
-<button class="bg-primary text-on-primary px-space-sm py-0.5 font-label-md text-label-md uppercase tracking-wider flex items-center gap-1 shadow-sm hover:opacity-90 transition-opacity" type="button">
+<button class="bg-[#0066FF] hover:bg-[#0050cb] text-white px-space-sm py-1 font-label-md text-label-md uppercase tracking-wider flex items-center gap-1 transition-colors border border-[#0066FF]" type="button">
 <span class="material-symbols-outlined text-[15px]">print</span>
 <span>Queue Batch Dispatch</span>
 </button>
 </div>
 </div>
 <div class="p-gutter-lg space-y-space-lg">
-<!-- SECTION 1: TOP 7 KEY METRICS BAR (HEAVYWEIGHT INDUSTRIAL KPIS) -->
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-space-sm">
+<!-- SECTION 1: TOP 7 KEY METRICS BAR (SOFTWARE ORDER & PRODUCTION KPIS) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-space-sm">
 <!-- Metric 1: Total Active Orders -->
-<div class="bg-surface-container-lowest p-space-sm relative shadow-sm flex flex-col justify-between">
-<div class="h-1 bg-[#219BC3] absolute top-0 left-0 right-0"></div>
+<div class="bg-surface-container-lowest dark:bg-[#161B22] border border-outline-variant/70 dark:border-[#30363d] p-space-sm relative flex flex-col justify-between">
+<div class="h-1 bg-[#0066FF] absolute top-0 left-0 right-0"></div>
 <div class="flex items-start justify-between">
-<span class="font-label-md text-label-md uppercase text-on-surface-variant">Active Orders</span>
-<span class="font-label-tech text-label-tech text-[#219BC3]">#M-01</span>
+<span class="font-label-md text-label-md uppercase text-on-surface-variant dark:text-[#8b949e]">Active Orders</span>
+<span class="font-label-tech text-label-tech text-[#0066FF] dark:text-[#00E5FF]">#M-01</span>
 </div>
 <div class="my-space-xs">
-<div class="font-headline-xl text-headline-xl text-on-surface">1,482</div>
-<div class="font-label-tech text-label-tech text-primary flex items-center gap-0.5">
+<div class="font-headline-xl text-headline-xl text-on-surface dark:text-white">1,482</div>
+<div class="font-label-tech text-label-tech text-[#0066FF] dark:text-[#00E5FF] flex items-center gap-0.5">
 <span class="material-symbols-outlined text-[12px]">trending_up</span>
 <span>+12.4% VS LW</span>
 </div>
 </div>
-<div class="font-label-tech text-label-tech text-outline truncate">Run pool: 48 Presslines</div>
+<div class="font-label-tech text-label-tech text-outline dark:text-[#8b949e] truncate">Active client job pool</div>
 </div>
 <!-- Metric 2: New Unassigned Orders -->
-<div class="bg-surface-container-lowest p-space-sm relative shadow-sm flex flex-col justify-between">
-<div class="h-1 bg-[#D9476B] absolute top-0 left-0 right-0"></div>
+<div class="bg-surface-container-lowest dark:bg-[#161B22] border border-outline-variant/70 dark:border-[#30363d] p-space-sm relative flex flex-col justify-between">
+<div class="h-1 bg-[#FF2ED1] absolute top-0 left-0 right-0"></div>
 <div class="flex items-start justify-between">
-<span class="font-label-md text-label-md uppercase text-on-surface-variant">Flight Check Req.</span>
-<span class="font-label-tech text-label-tech text-secondary">⌖ PENDING</span>
+<span class="font-label-md text-label-md uppercase text-on-surface-variant dark:text-[#8b949e]">Flight Check Req.</span>
+<span class="font-label-tech text-label-tech text-[#FF2ED1]">⌖ PENDING</span>
 </div>
 <div class="my-space-xs">
-<div class="font-headline-xl text-headline-xl text-secondary">34</div>
-<div class="font-label-tech text-label-tech text-on-surface-variant">Requires PitStop preflight</div>
+<div class="font-headline-xl text-headline-xl text-[#FF2ED1]">34</div>
+<div class="font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e]">Requires PitStop preflight</div>
 </div>
-<div class="font-label-tech text-label-tech text-outline">Trapping &amp; bleed checks</div>
+<div class="font-label-tech text-label-tech text-outline dark:text-[#8b949e]">Trapping &amp; bleed checks</div>
 </div>
 <!-- Metric 3: Active Production -->
-<div class="bg-surface-container-lowest p-space-sm relative shadow-sm flex flex-col justify-between">
-<div class="h-1 bg-primary absolute top-0 left-0 right-0"></div>
+<div class="bg-surface-container-lowest dark:bg-[#161B22] border border-outline-variant/70 dark:border-[#30363d] p-space-sm relative flex flex-col justify-between">
+<div class="h-1 bg-[#6A00FF] absolute top-0 left-0 right-0"></div>
 <div class="flex items-start justify-between">
-<span class="font-label-md text-label-md uppercase text-on-surface-variant">In Production</span>
-<span class="font-label-tech text-label-tech text-primary">6 PRESSES</span>
+<span class="font-label-md text-label-md uppercase text-on-surface-variant dark:text-[#8b949e]">In Production</span>
+<span class="font-label-tech text-label-tech text-[#6A00FF] dark:text-[#A855F7]">ACTIVE</span>
 </div>
 <div class="my-space-xs">
-<div class="font-headline-xl text-headline-xl text-on-surface">86</div>
-<div class="font-label-tech text-label-tech text-on-surface-variant">Heidelberg &amp; HP Indigo</div>
+<div class="font-headline-xl text-headline-xl text-on-surface dark:text-white">86</div>
+<div class="font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e]">Offset &amp; Digital queues</div>
 </div>
-<div class="font-label-tech text-label-tech text-primary font-semibold">91.4% Plate utilization</div>
+<div class="font-label-tech text-label-tech text-[#0066FF] dark:text-[#00E5FF] font-semibold">91.4% Schedule utilization</div>
 </div>
 <!-- Metric 4: Quality Inspection Stage -->
-<div class="bg-surface-container-lowest p-space-sm relative shadow-sm flex flex-col justify-between">
-<div class="h-1 bg-[#1B2427] absolute top-0 left-0 right-0"></div>
+<div class="bg-surface-container-lowest dark:bg-[#161B22] border border-outline-variant/70 dark:border-[#30363d] p-space-sm relative flex flex-col justify-between">
+<div class="h-1 bg-[#A855F7] absolute top-0 left-0 right-0"></div>
 <div class="flex items-start justify-between">
-<span class="font-label-md text-label-md uppercase text-on-surface-variant">Spectro QC Hold</span>
-<span class="font-label-tech text-label-tech text-on-surface-variant">INSP-LAB</span>
+<span class="font-label-md text-label-md uppercase text-on-surface-variant dark:text-[#8b949e]">QC Review Hold</span>
+<span class="font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e]">INSP-QA</span>
 </div>
 <div class="my-space-xs">
-<div class="font-headline-xl text-headline-xl text-on-surface">18</div>
-<div class="font-label-tech text-label-tech text-on-surface-variant">Drying &amp; Specimen test</div>
+<div class="font-headline-xl text-headline-xl text-on-surface dark:text-white">18</div>
+<div class="font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e]">Specimen &amp; finish review</div>
 </div>
-<div class="font-label-tech text-label-tech text-outline">Target ΔE tolerance ±1.0</div>
+<div class="font-label-tech text-label-tech text-outline dark:text-[#8b949e]">Awaiting QA signoff</div>
 </div>
 <!-- Metric 5: Ready for Logistics & Dispatch -->
-<div class="bg-surface-container-lowest p-space-sm relative shadow-sm flex flex-col justify-between">
-<div class="h-1 bg-surface-container-high absolute top-0 left-0 right-0"></div>
+<div class="bg-surface-container-lowest dark:bg-[#161B22] border border-outline-variant/70 dark:border-[#30363d] p-space-sm relative flex flex-col justify-between">
+<div class="h-1 bg-[#00E5FF] absolute top-0 left-0 right-0"></div>
 <div class="flex items-start justify-between">
-<span class="font-label-md text-label-md uppercase text-on-surface-variant">Packaged Lots</span>
-<span class="font-label-tech text-label-tech text-primary">PALLET DOCK</span>
+<span class="font-label-md text-label-md uppercase text-on-surface-variant dark:text-[#8b949e]">Packaged Lots</span>
+<span class="font-label-tech text-label-tech text-[#0066FF] dark:text-[#00E5FF]">DISPATCH</span>
 </div>
 <div class="my-space-xs">
-<div class="font-headline-xl text-headline-xl text-on-surface">42</div>
-<div class="font-label-tech text-label-tech text-primary font-semibold">Ready for courier load</div>
+<div class="font-headline-xl text-headline-xl text-on-surface dark:text-white">42</div>
+<div class="font-label-tech text-label-tech text-[#0066FF] dark:text-[#00E5FF] font-semibold">Ready for courier load</div>
 </div>
-<div class="font-label-tech text-label-tech text-outline">Cut &amp; shrink-wrapped</div>
+<div class="font-label-tech text-label-tech text-outline dark:text-[#8b949e]">Cut &amp; shrink-wrapped</div>
 </div>
 <!-- Metric 6: Month-to-Date Revenue -->
-<div class="bg-surface-container-lowest p-space-sm relative shadow-sm flex flex-col justify-between">
-<div class="h-1 bg-[#219BC3] absolute top-0 left-0 right-0"></div>
+<div class="bg-surface-container-lowest dark:bg-[#161B22] border border-outline-variant/70 dark:border-[#30363d] p-space-sm relative flex flex-col justify-between">
+<div class="h-1 bg-[#0066FF] absolute top-0 left-0 right-0"></div>
 <div class="flex items-start justify-between">
-<span class="font-label-md text-label-md uppercase text-on-surface-variant">MTD Revenue</span>
-<span class="font-label-tech text-label-tech text-primary">99.2% SLA</span>
+<span class="font-label-md text-label-md uppercase text-on-surface-variant dark:text-[#8b949e]">MTD Revenue</span>
+<span class="font-label-tech text-label-tech text-[#0066FF] dark:text-[#00E5FF]">99.2% SLA</span>
 </div>
 <div class="my-space-xs">
-<div class="font-headline-lg text-headline-lg text-on-surface tracking-tight">$284,950</div>
-<div class="font-label-tech text-label-tech text-primary">+18.2% vs target pace</div>
+<div class="font-headline-lg text-headline-lg text-on-surface dark:text-white tracking-tight">$284,950</div>
+<div class="font-label-tech text-label-tech text-[#0066FF] dark:text-[#00E5FF]">+18.2% vs target pace</div>
 </div>
-<div class="font-label-tech text-label-tech text-outline">3,420 Net imp. billable</div>
+<div class="font-label-tech text-label-tech text-outline dark:text-[#8b949e]">3,420 Net imp. billable</div>
 </div>
 <!-- Metric 7: Pending Prepress Approvals -->
-<div class="bg-surface-container-lowest p-space-sm relative shadow-sm flex flex-col justify-between">
-<div class="h-1 bg-[#F5D21B] absolute top-0 left-0 right-0"></div>
+<div class="bg-surface-container-lowest dark:bg-[#161B22] border border-outline-variant/70 dark:border-[#30363d] p-space-sm relative flex flex-col justify-between">
+<div class="h-1 bg-[#FF2ED1] absolute top-0 left-0 right-0"></div>
 <div class="flex items-start justify-between">
-<span class="font-label-md text-label-md uppercase text-on-surface-variant">Pending Proofs</span>
-<span class="font-label-tech text-label-tech bg-[#F5D21B]/30 px-1 text-on-surface font-bold">WARNING</span>
+<span class="font-label-md text-label-md uppercase text-on-surface-variant dark:text-[#8b949e]">Pending Proofs</span>
+<span class="font-label-tech text-label-tech bg-[#FF2ED1]/15 px-1 text-[#FF2ED1] font-bold">ACTION REQ</span>
 </div>
 <div class="my-space-xs">
-<div class="font-headline-lg text-headline-lg text-tertiary tracking-tight">$18,420</div>
-<div class="font-label-tech text-label-tech text-on-surface-variant">Awaiting client signoff</div>
+<div class="font-headline-lg text-headline-lg text-[#6A00FF] dark:text-[#A855F7] tracking-tight">$18,420</div>
+<div class="font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e]">Awaiting client signoff</div>
 </div>
-<div class="font-label-tech text-label-tech text-outline">9 Hardproofs dispatched</div>
+<div class="font-label-tech text-label-tech text-outline dark:text-[#8b949e]">9 Hardproofs dispatched</div>
 </div>
 </div>
-<!-- SECTION 2: PRODUCTION TELEMETRY & SUBSTRATE ANALYTICS GRID -->
+<!-- SECTION 2: PRODUCTION VOLUME & SUBSTRATE ANALYTICS GRID -->
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
-<!-- Chart 1: Daily Press Throughput by Sheet Volume (8 Cols) -->
-<div class="lg:col-span-8 bg-surface-container-lowest p-space-md shadow-sm relative flex flex-col justify-between">
+<!-- Chart 1: Daily Production Throughput by Sheet Volume (8 Cols) -->
+<div class="lg:col-span-8 bg-surface-container-lowest dark:bg-[#161B22] border border-outline-variant/70 dark:border-[#30363d] p-space-md relative flex flex-col justify-between">
 <!-- Technical Prepress Corner Marks -->
-<span class="absolute top-2 left-2 font-label-tech text-label-tech text-outline">⌜ 100LPI</span>
-<span class="absolute top-2 right-2 font-label-tech text-label-tech text-outline">OFFSET/DIG ⌝</span>
-<span class="absolute bottom-2 left-2 font-label-tech text-label-tech text-outline">⌞ IMPOSITION</span>
-<span class="absolute bottom-2 right-2 font-label-tech text-label-tech text-outline">G7 CERT ⌟</span>
-<div class="flex flex-wrap items-center justify-between pb-space-sm bg-surface-container-low px-space-sm py-space-xs">
+<span class="absolute top-2 left-2 font-label-tech text-label-tech text-outline dark:text-[#8b949e]">⌜ 100LPI</span>
+<span class="absolute top-2 right-2 font-label-tech text-label-tech text-outline dark:text-[#8b949e]">OFFSET/DIG ⌝</span>
+<span class="absolute bottom-2 left-2 font-label-tech text-label-tech text-outline dark:text-[#8b949e]">⌞ IMPOSITION</span>
+<span class="absolute bottom-2 right-2 font-label-tech text-label-tech text-outline dark:text-[#8b949e]">G7 CERT ⌟</span>
+<div class="flex flex-wrap items-center justify-between pb-space-sm bg-transparent border border-outline-variant/50 dark:border-[#30363d] px-space-sm py-space-xs">
 <div class="flex items-center gap-space-sm">
-<span class="material-symbols-outlined text-primary text-[20px]">equalizer</span>
+<span class="material-symbols-outlined text-[#0066FF] dark:text-[#00E5FF] text-[20px]">equalizer</span>
 <div>
-<h2 class="font-title-md text-title-md uppercase text-on-surface leading-tight">Daily Press Throughput by Sheet Volume</h2>
-<p class="font-label-tech text-label-tech text-on-surface-variant">HOURLY IMPRESSION CYCLE · REAL-TIME SPECTRAL DENSITY TRACKING</p>
+<h2 class="font-title-md text-title-md uppercase text-on-surface dark:text-white leading-tight">Daily Production Volume by Sheet Count</h2>
+<p class="font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e]">HOURLY ORDER THROUGHPUT · JOB QUEUE ALLOCATION</p>
 </div>
 </div>
-<!-- CMYK Color Series Legend -->
+<!-- Color Series Legend -->
 <div class="flex items-center gap-space-sm pt-space-xs sm:pt-0">
-<div class="flex items-center gap-1 font-label-tech text-label-tech">
-<span class="w-3 h-3 bg-[#219BC3]"></span>
+<div class="flex items-center gap-1 font-label-tech text-label-tech dark:text-[#eef1f5]">
+<span class="w-3 h-3 bg-[#0066FF]"></span>
 <span>Offset 4C</span>
 </div>
-<div class="flex items-center gap-1 font-label-tech text-label-tech">
-<span class="w-3 h-3 bg-[#D9476B]"></span>
-<span>Indigo 7C</span>
+<div class="flex items-center gap-1 font-label-tech text-label-tech dark:text-[#eef1f5]">
+<span class="w-3 h-3 bg-[#6A00FF]"></span>
+<span>Digital 7C</span>
 </div>
-<div class="flex items-center gap-1 font-label-tech text-label-tech">
-<span class="w-3 h-3 bg-[#F5D21B]"></span>
+<div class="flex items-center gap-1 font-label-tech text-label-tech dark:text-[#eef1f5]">
+<span class="w-3 h-3 bg-[#A855F7]"></span>
 <span>Spot UV</span>
 </div>
-<div class="flex items-center gap-1 font-label-tech text-label-tech">
-<span class="w-3 h-3 bg-[#1B2427]"></span>
+<div class="flex items-center gap-1 font-label-tech text-label-tech dark:text-[#eef1f5]">
+<span class="w-3 h-3 bg-[#FF2ED1]"></span>
 <span>Bindery Cut</span>
 </div>
 </div>
 </div>
 <!-- Inline SVG Multi-Color Production Throughput Chart -->
 <div class="w-full my-space-md overflow-x-auto">
-<svg class="w-full min-w-[560px] h-60 text-on-surface" fill="none" viewbox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
+<svg class="w-full min-w-[560px] h-60 text-on-surface dark:text-[#eef1f5]" fill="none" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
 <!-- Grid Lines -->
-<line stroke="currentColor" stroke-dasharray="2 2" stroke-opacity="0.08" x1="40" x2="740" y1="20" y2="20"></line>
-<line stroke="currentColor" stroke-dasharray="2 2" stroke-opacity="0.08" x1="40" x2="740" y1="65" y2="65"></line>
-<line stroke="currentColor" stroke-dasharray="2 2" stroke-opacity="0.08" x1="40" x2="740" y1="110" y2="110"></line>
-<line stroke="currentColor" stroke-dasharray="2 2" stroke-opacity="0.08" x1="40" x2="740" y1="155" y2="155"></line>
-<line stroke="currentColor" stroke-opacity="0.2" x1="40" x2="740" y1="195" y2="195"></line>
+<line stroke="currentColor" stroke-dasharray="2 2" stroke-opacity="0.12" x1="40" x2="740" y1="20" y2="20"></line>
+<line stroke="currentColor" stroke-dasharray="2 2" stroke-opacity="0.12" x1="40" x2="740" y1="65" y2="65"></line>
+<line stroke="currentColor" stroke-dasharray="2 2" stroke-opacity="0.12" x1="40" x2="740" y1="110" y2="110"></line>
+<line stroke="currentColor" stroke-dasharray="2 2" stroke-opacity="0.12" x1="40" x2="740" y1="155" y2="155"></line>
+<line stroke="currentColor" stroke-opacity="0.25" x1="40" x2="740" y1="195" y2="195"></line>
 <!-- Y Axis Labels -->
-<text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.6" x="5" y="24">40K SPH</text>
-<text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.6" x="5" y="69">30K SPH</text>
-<text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.6" x="5" y="114">20K SPH</text>
-<text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.6" x="5" y="159">10K SPH</text>
+<text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.6" x="5" y="24">40K SH</text>
+<text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.6" x="5" y="69">30K SH</text>
+<text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.6" x="5" y="114">20K SH</text>
+<text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.6" x="5" y="159">10K SH</text>
 <text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.6" x="18" y="198">0</text>
-<!-- Stacked Bar Sets (06:00 to 22:00 Shift Blocks) -->
+<!-- Stacked Bar Sets (06:00 to 20:00 Shift Blocks) -->
 <!-- 06:00 -->
 <g class="transition-all hover:opacity-80 cursor-pointer">
-<rect fill="#1B2427" height="45" width="36" x="70" y="150"></rect>
-<rect fill="#F5D21B" height="20" width="36" x="70" y="130"></rect>
-<rect fill="#D9476B" height="40" width="36" x="70" y="90"></rect>
-<rect fill="#219BC3" height="45" width="36" x="70" y="45"></rect>
+<rect fill="#FF2ED1" height="45" width="36" x="70" y="150"></rect>
+<rect fill="#A855F7" height="20" width="36" x="70" y="130"></rect>
+<rect fill="#6A00FF" height="40" width="36" x="70" y="90"></rect>
+<rect fill="#0066FF" height="45" width="36" x="70" y="45"></rect>
 <text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.7" x="74" y="210">06:00</text>
 </g>
 <!-- 08:00 -->
 <g class="transition-all hover:opacity-80 cursor-pointer">
-<rect fill="#1B2427" height="55" width="36" x="155" y="140"></rect>
-<rect fill="#F5D21B" height="25" width="36" x="155" y="115"></rect>
-<rect fill="#D9476B" height="45" width="36" x="155" y="70"></rect>
-<rect fill="#219BC3" height="42" width="36" x="155" y="28"></rect>
+<rect fill="#FF2ED1" height="55" width="36" x="155" y="140"></rect>
+<rect fill="#A855F7" height="25" width="36" x="155" y="115"></rect>
+<rect fill="#6A00FF" height="45" width="36" x="155" y="70"></rect>
+<rect fill="#0066FF" height="42" width="36" x="155" y="28"></rect>
 <text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.7" x="159" y="210">08:00</text>
 </g>
 <!-- 10:00 (Peak Shift) -->
 <g class="transition-all hover:opacity-80 cursor-pointer">
-<rect fill="#1B2427" height="60" width="36" x="240" y="135"></rect>
-<rect fill="#F5D21B" height="30" width="36" x="240" y="105"></rect>
-<rect fill="#D9476B" height="50" width="36" x="240" y="55"></rect>
-<rect fill="#219BC3" height="40" width="36" x="240" y="15"></rect>
+<rect fill="#FF2ED1" height="60" width="36" x="240" y="135"></rect>
+<rect fill="#A855F7" height="30" width="36" x="240" y="105"></rect>
+<rect fill="#6A00FF" height="50" width="36" x="240" y="55"></rect>
+<rect fill="#0066FF" height="40" width="36" x="240" y="15"></rect>
 <text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.7" x="244" y="210">10:00</text>
 </g>
 <!-- 12:00 -->
 <g class="transition-all hover:opacity-80 cursor-pointer">
-<rect fill="#1B2427" height="35" width="36" x="325" y="160"></rect>
-<rect fill="#F5D21B" height="15" width="36" x="325" y="145"></rect>
-<rect fill="#D9476B" height="40" width="36" x="325" y="105"></rect>
-<rect fill="#219BC3" height="45" width="36" x="325" y="60"></rect>
+<rect fill="#FF2ED1" height="35" width="36" x="325" y="160"></rect>
+<rect fill="#A855F7" height="15" width="36" x="325" y="145"></rect>
+<rect fill="#6A00FF" height="40" width="36" x="325" y="105"></rect>
+<rect fill="#0066FF" height="45" width="36" x="325" y="60"></rect>
 <text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.7" x="329" y="210">12:00</text>
 </g>
 <!-- 14:00 -->
 <g class="transition-all hover:opacity-80 cursor-pointer">
-<rect fill="#1B2427" height="65" width="36" x="410" y="130"></rect>
-<rect fill="#F5D21B" height="30" width="36" x="410" y="100"></rect>
-<rect fill="#D9476B" height="50" width="36" x="410" y="50"></rect>
-<rect fill="#219BC3" height="30" width="36" x="410" y="20"></rect>
+<rect fill="#FF2ED1" height="65" width="36" x="410" y="130"></rect>
+<rect fill="#A855F7" height="30" width="36" x="410" y="100"></rect>
+<rect fill="#6A00FF" height="50" width="36" x="410" y="50"></rect>
+<rect fill="#0066FF" height="30" width="36" x="410" y="20"></rect>
 <text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.7" x="414" y="210">14:00</text>
 </g>
 <!-- 16:00 -->
 <g class="transition-all hover:opacity-80 cursor-pointer">
-<rect fill="#1B2427" height="50" width="36" x="495" y="145"></rect>
-<rect fill="#F5D21B" height="25" width="36" x="495" y="120"></rect>
-<rect fill="#D9476B" height="45" width="36" x="495" y="75"></rect>
-<rect fill="#219BC3" height="43" width="36" x="495" y="32"></rect>
+<rect fill="#FF2ED1" height="50" width="36" x="495" y="145"></rect>
+<rect fill="#A855F7" height="25" width="36" x="495" y="120"></rect>
+<rect fill="#6A00FF" height="45" width="36" x="495" y="75"></rect>
+<rect fill="#0066FF" height="43" width="36" x="495" y="32"></rect>
 <text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.7" x="499" y="210">16:00</text>
 </g>
 <!-- 18:00 -->
 <g class="transition-all hover:opacity-80 cursor-pointer">
-<rect fill="#1B2427" height="45" width="36" x="580" y="150"></rect>
-<rect fill="#F5D21B" height="20" width="36" x="580" y="130"></rect>
-<rect fill="#D9476B" height="45" width="36" x="580" y="85"></rect>
-<rect fill="#219BC3" height="43" width="36" x="580" y="42"></rect>
+<rect fill="#FF2ED1" height="45" width="36" x="580" y="150"></rect>
+<rect fill="#A855F7" height="20" width="36" x="580" y="130"></rect>
+<rect fill="#6A00FF" height="45" width="36" x="580" y="85"></rect>
+<rect fill="#0066FF" height="43" width="36" x="580" y="42"></rect>
 <text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.7" x="584" y="210">18:00</text>
 </g>
 <!-- 20:00 -->
 <g class="transition-all hover:opacity-80 cursor-pointer">
-<rect fill="#1B2427" height="40" width="36" x="665" y="155"></rect>
-<rect fill="#F5D21B" height="15" width="36" x="665" y="140"></rect>
-<rect fill="#D9476B" height="40" width="36" x="665" y="100"></rect>
-<rect fill="#219BC3" height="45" width="36" x="665" y="55"></rect>
+<rect fill="#FF2ED1" height="40" width="36" x="665" y="155"></rect>
+<rect fill="#A855F7" height="15" width="36" x="665" y="140"></rect>
+<rect fill="#6A00FF" height="40" width="36" x="665" y="100"></rect>
+<rect fill="#0066FF" height="45" width="36" x="665" y="55"></rect>
 <text class="font-label-tech text-[10px]" fill="currentColor" fill-opacity="0.7" x="669" y="210">20:00</text>
 </g>
 <!-- Optical Registration Crosshair Overlay -->
-<circle cx="720" cy="30" r="8" stroke="#219BC3" stroke-width="1"></circle>
-<line stroke="#219BC3" stroke-width="1" x1="720" x2="720" y1="18" y2="42"></line>
-<line stroke="#219BC3" stroke-width="1" x1="708" x2="732" y1="30" y2="30"></line>
+<circle cx="720" cy="30" r="8" stroke="#00E5FF" stroke-width="1"></circle>
+<line stroke="#00E5FF" stroke-width="1" x1="720" x2="720" y1="18" y2="42"></line>
+<line stroke="#00E5FF" stroke-width="1" x1="708" x2="732" y1="30" y2="30"></line>
 </svg>
-</div>
-<!-- Live Press Status Feed Footer -->
-<div class="bg-surface-container p-space-xs flex flex-wrap items-center justify-between gap-space-xs">
-<div class="flex items-center gap-space-xs">
-<span class="w-2.5 h-2.5 bg-primary animate-pulse"></span>
-<span class="font-label-tech text-label-tech font-bold text-on-surface">HEIDELBERG CX-104 (UNIT 1):</span>
-<span class="font-label-tech text-label-tech text-on-surface-variant">Running Job #PF-8921 (Brochures 300 GSM)</span>
-</div>
-<div class="flex items-center gap-space-sm font-label-tech text-label-tech">
-<span class="bg-surface-container-lowest px-1 py-0.5 font-bold text-primary">SPEED: 14,200 SPH</span>
-<span class="bg-surface-container-lowest px-1 py-0.5 font-bold text-on-surface">INK DENSITY ΔE 0.8</span>
-<span class="bg-[#219BC3] text-on-primary px-1 py-0.5">FEEDER OK</span>
-</div>
 </div>
 </div>
 <!-- Chart 2: Paper Substrate Consumption (4 Cols) -->
-<div class="lg:col-span-4 bg-surface-container-lowest p-space-md shadow-sm relative flex flex-col justify-between">
+<div class="lg:col-span-4 bg-surface-container-lowest dark:bg-[#161B22] border border-outline-variant/70 dark:border-[#30363d] p-space-md relative flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between pb-space-xs">
 <div class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-secondary text-[20px]">layers</span>
-<h3 class="font-title-md text-title-md uppercase text-on-surface">Substrate Stock</h3>
+<span class="material-symbols-outlined text-[#FF2ED1] text-[20px]">layers</span>
+<h3 class="font-title-md text-title-md uppercase text-on-surface dark:text-white">Substrate Stock</h3>
 </div>
-<span class="font-label-tech text-label-tech text-outline">[ STOCK INVENTORY ]</span>
+<span class="font-label-tech text-label-tech text-outline dark:text-[#8b949e]">[ STOCK INVENTORY ]</span>
 </div>
-<p class="font-label-tech text-label-tech text-on-surface-variant">CURRENT WAREHOUSE TONNAGE ALLOCATION</p>
+<p class="font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e]">CURRENT WAREHOUSE TONNAGE ALLOCATION</p>
 <!-- Donut Graphic Representation -->
 <div class="my-space-md flex items-center justify-center">
 <div class="relative w-44 h-44 flex items-center justify-center">
-<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
 <!-- Art Card 350 GSM: 42% -->
-<circle cx="50" cy="50" fill="transparent" r="38" stroke="#219BC3" stroke-dasharray="110.8 152.6" stroke-dashoffset="0" stroke-width="14"></circle>
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#0066FF" stroke-dasharray="110.8 152.6" stroke-dashoffset="0" stroke-width="14"></circle>
 <!-- Matte Bond 120 GSM: 28% -->
-<circle cx="50" cy="50" fill="transparent" r="38" stroke="#D9476B" stroke-dasharray="73.8 189.6" stroke-dashoffset="-110.8" stroke-width="14"></circle>
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#6A00FF" stroke-dasharray="73.8 189.6" stroke-dashoffset="-110.8" stroke-width="14"></circle>
 <!-- Recycled Kraft 250 GSM: 18% -->
-<circle cx="50" cy="50" fill="transparent" r="38" stroke="#F5D21B" stroke-dasharray="47.5 215.9" stroke-dashoffset="-184.6" stroke-width="14"></circle>
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#00E5FF" stroke-dasharray="47.5 215.9" stroke-dashoffset="-184.6" stroke-width="14"></circle>
 <!-- Metallic Foil: 12% -->
-<circle cx="50" cy="50" fill="transparent" r="38" stroke="#1B2427" stroke-dasharray="31.6 231.8" stroke-dashoffset="-232.1" stroke-width="14"></circle>
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#FF2ED1" stroke-dasharray="31.6 231.8" stroke-dashoffset="-232.1" stroke-width="14"></circle>
 </svg>
 <!-- Center Metric -->
 <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-<span class="font-headline-lg text-headline-lg leading-tight text-on-surface">148.6</span>
-<span class="font-label-tech text-label-tech text-on-surface-variant">METRIC TONS</span>
+<span class="font-headline-lg text-headline-lg leading-tight text-on-surface dark:text-white">148.6</span>
+<span class="font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e]">METRIC TONS</span>
 </div>
 </div>
 </div>
 <!-- Substrate Breakdown Progress Sliders -->
 <div class="space-y-space-xs font-body-sm text-body-sm">
 <div>
-<div class="flex justify-between text-on-surface">
+<div class="flex justify-between text-on-surface dark:text-[#eef1f5]">
 <span class="font-label-tech text-label-tech uppercase flex items-center gap-1.5">
-<span class="w-2.5 h-2.5 bg-[#219BC3]"></span> Art Card 350 GSM Velvet
+<span class="w-2.5 h-2.5 bg-[#0066FF]"></span> Art Card 350 GSM Velvet
                 </span>
 <span class="font-label-tech text-label-tech font-bold">42% (62.4 T)</span>
 </div>
-<div class="w-full h-1.5 bg-surface-container mt-0.5">
-<div class="h-full bg-[#219BC3] w-[42%]"></div>
+<div class="w-full h-1.5 bg-surface-container dark:bg-[#0D1117] mt-0.5">
+<div class="h-full bg-[#0066FF] w-[42%]"></div>
 </div>
 </div>
 <div>
-<div class="flex justify-between text-on-surface">
+<div class="flex justify-between text-on-surface dark:text-[#eef1f5]">
 <span class="font-label-tech text-label-tech uppercase flex items-center gap-1.5">
-<span class="w-2.5 h-2.5 bg-[#D9476B]"></span> Matte Bond 120 GSM Offset
+<span class="w-2.5 h-2.5 bg-[#6A00FF]"></span> Matte Bond 120 GSM Offset
                 </span>
 <span class="font-label-tech text-label-tech font-bold">28% (41.6 T)</span>
 </div>
-<div class="w-full h-1.5 bg-surface-container mt-0.5">
-<div class="h-full bg-[#D9476B] w-[28%]"></div>
+<div class="w-full h-1.5 bg-surface-container dark:bg-[#0D1117] mt-0.5">
+<div class="h-full bg-[#6A00FF] w-[28%]"></div>
 </div>
 </div>
 <div>
-<div class="flex justify-between text-on-surface">
+<div class="flex justify-between text-on-surface dark:text-[#eef1f5]">
 <span class="font-label-tech text-label-tech uppercase flex items-center gap-1.5">
-<span class="w-2.5 h-2.5 bg-[#F5D21B]"></span> Recycled Kraft 250 GSM
+<span class="w-2.5 h-2.5 bg-[#00E5FF]"></span> Recycled Kraft 250 GSM
                 </span>
 <span class="font-label-tech text-label-tech font-bold">18% (26.7 T)</span>
 </div>
-<div class="w-full h-1.5 bg-surface-container mt-0.5">
-<div class="h-full bg-[#F5D21B] w-[18%]"></div>
+<div class="w-full h-1.5 bg-surface-container dark:bg-[#0D1117] mt-0.5">
+<div class="h-full bg-[#00E5FF] w-[18%]"></div>
 </div>
 </div>
 <div>
-<div class="flex justify-between text-on-surface">
+<div class="flex justify-between text-on-surface dark:text-[#eef1f5]">
 <span class="font-label-tech text-label-tech uppercase flex items-center gap-1.5">
-<span class="w-2.5 h-2.5 bg-[#1B2427]"></span> Metallic Silver Foil 300 GSM
+<span class="w-2.5 h-2.5 bg-[#FF2ED1]"></span> Metallic Silver Foil 300 GSM
                 </span>
 <span class="font-label-tech text-label-tech font-bold">12% (17.9 T)</span>
 </div>
-<div class="w-full h-1.5 bg-surface-container mt-0.5">
-<div class="h-full bg-[#1B2427] w-[12%]"></div>
+<div class="w-full h-1.5 bg-surface-container dark:bg-[#0D1117] mt-0.5">
+<div class="h-full bg-[#FF2ED1] w-[12%]"></div>
 </div>
 </div>
 </div>
 </div>
-<div class="pt-space-sm mt-space-sm flex justify-between items-center text-on-surface-variant font-label-tech text-label-tech">
-<span>HUMIDITY: 48% RH (STABLE)</span>
-<span class="text-primary cursor-pointer hover:underline uppercase font-bold">Reorder Mill Lots →</span>
+<div class="pt-space-sm mt-space-sm border-t border-outline-variant/50 dark:border-[#30363d] flex justify-between items-center text-on-surface-variant dark:text-[#8b949e] font-label-tech text-label-tech">
+<span>ALLOCATION: OPTIMAL</span>
+<span class="text-[#0066FF] dark:text-[#00E5FF] cursor-pointer hover:underline uppercase font-bold">Reorder Mill Lots →</span>
 </div>
 </div>
 </div>
 <!-- SECTION 3: COMPREHENSIVE ORDERS & FLIGHT CHECK QUEUE DATA TABLE -->
-<div class="bg-surface-container-lowest p-space-md shadow-sm">
+<div class="bg-surface-container-lowest dark:bg-[#161B22] border border-outline-variant/70 dark:border-[#30363d] p-space-md">
 <!-- Table Header & Controls Bar -->
 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm pb-space-md">
 <div>
 <div class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-primary text-[22px]">assignment_turned_in</span>
-<h2 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wide">Prepress Flight Check &amp; Order Queue</h2>
+<span class="material-symbols-outlined text-[#0066FF] dark:text-[#00E5FF] text-[22px]">assignment_turned_in</span>
+<h2 class="font-headline-sm text-headline-sm uppercase text-on-surface dark:text-white tracking-wide">Prepress Flight Check &amp; Order Queue</h2>
 </div>
-<p class="font-label-tech text-label-tech text-on-surface-variant">IMPOSITION DISPATCH · SPECTRAL VERIFICATION · JDF RIP PIPELINE</p>
+<p class="font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e]">IMPOSITION DISPATCH · PREFLIGHT VERIFICATION · JDF RIP PIPELINE</p>
 </div>
 <!-- Action / Filter Button Cluster -->
 <div class="flex flex-wrap items-center gap-space-xs">
 <!-- Search Input -->
 <div class="relative">
-<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[16px]">search</span>
-<input class="pl-8 pr-space-sm py-1 bg-surface-container-low text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest" placeholder="Search PO, Job ID, Client..." type="text"/>
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline dark:text-[#8b949e] text-[16px]">search</span>
+<input class="pl-8 pr-space-sm py-1 bg-transparent border border-outline-variant/70 dark:border-[#30363d] text-body-sm font-body-sm text-on-surface dark:text-white placeholder:text-outline focus:outline-none focus:border-[#0066FF]" placeholder="Search PO, Job ID, Client..." type="text">
 </div>
 <!-- Quick Filters -->
-<div class="hidden xl:flex items-center bg-surface-container-low p-0.5">
-<button class="px-space-xs py-0.5 bg-surface-container-lowest text-primary font-label-tech text-label-tech uppercase shadow-xs" type="button">All (1,482)</button>
-<button class="px-space-xs py-0.5 text-on-surface-variant hover:text-on-surface font-label-tech text-label-tech uppercase" type="button">Preflight (34)</button>
-<button class="px-space-xs py-0.5 text-on-surface-variant hover:text-on-surface font-label-tech text-label-tech uppercase" type="button">On Press (86)</button>
-<button class="px-space-xs py-0.5 text-on-surface-variant hover:text-on-surface font-label-tech text-label-tech uppercase" type="button">Finishing (24)</button>
-<button class="px-space-xs py-0.5 text-secondary hover:text-on-surface font-label-tech text-label-tech uppercase font-bold" type="button">Rush (9)</button>
+<div class="hidden xl:flex items-center bg-transparent border border-outline-variant/60 dark:border-[#30363d] p-0.5">
+<button class="px-space-xs py-0.5 bg-surface-container-lowest dark:bg-[#161B22] text-[#0066FF] dark:text-[#00E5FF] font-label-tech text-label-tech uppercase border border-outline-variant/50 dark:border-[#30363d]" type="button">All (1,482)</button>
+<button class="px-space-xs py-0.5 text-on-surface-variant dark:text-[#8b949e] hover:text-on-surface dark:hover:text-white font-label-tech text-label-tech uppercase" type="button">Preflight (34)</button>
+<button class="px-space-xs py-0.5 text-on-surface-variant dark:text-[#8b949e] hover:text-on-surface dark:hover:text-white font-label-tech text-label-tech uppercase" type="button">On Press (86)</button>
+<button class="px-space-xs py-0.5 text-on-surface-variant dark:text-[#8b949e] hover:text-on-surface dark:hover:text-white font-label-tech text-label-tech uppercase" type="button">Finishing (24)</button>
+<button class="px-space-xs py-0.5 text-[#FF2ED1] hover:opacity-80 font-label-tech text-label-tech uppercase font-bold" type="button">Rush (9)</button>
 </div>
 <!-- Export JDF/PDF Button -->
-<button class="bg-surface-container-high hover:bg-surface-container-highest text-on-surface px-space-sm py-1 font-label-md text-label-md uppercase tracking-wider flex items-center gap-1" type="button">
+<button class="bg-transparent hover:bg-surface-container dark:hover:bg-[#1f242c] border border-outline-variant/70 dark:border-[#30363d] text-on-surface dark:text-white px-space-sm py-1 font-label-md text-label-md uppercase tracking-wider flex items-center gap-1" type="button">
 <span class="material-symbols-outlined text-[15px]">file_download</span>
 <span>Export JDF / XML</span>
 </button>
@@ -392,9 +743,9 @@
 <div class="overflow-x-auto w-full">
 <table class="w-full text-left font-body-sm text-body-sm border-collapse">
 <thead>
-<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase">
+<tr class="bg-transparent border-y border-outline-variant/60 dark:border-[#30363d] text-on-surface-variant dark:text-[#8b949e] font-label-md text-label-md uppercase">
 <th class="py-2.5 px-3 w-8 text-center">
-<input class="accent-primary rounded-none cursor-pointer" type="checkbox"/>
+<input class="accent-[#0066FF] rounded-none cursor-pointer" type="checkbox">
 </th>
 <th class="py-2.5 px-3">Order ID &amp; Stamp</th>
 <th class="py-2.5 px-3">Customer / Entity</th>
@@ -407,287 +758,287 @@
 <th class="py-2.5 px-3 text-center">Actions</th>
 </tr>
 </thead>
-<tbody class="divide-y divide-surface-container">
+<tbody class="divide-y divide-outline-variant/40 dark:divide-[#30363d]">
 <!-- Row 1 -->
-<tr class="hover:bg-surface-container-low/60 transition-colors">
+<tr class="hover:bg-surface/60 dark:hover:bg-[#1f242c]/60 transition-colors">
 <td class="py-2.5 px-3 text-center">
-<input class="accent-primary rounded-none cursor-pointer" type="checkbox"/>
+<input class="accent-[#0066FF] rounded-none cursor-pointer" type="checkbox">
 </td>
 <td class="py-2.5 px-3">
 <div class="flex items-center gap-space-xs">
-<div class="w-2 h-6 bg-[#219BC3]"></div>
+<div class="w-2 h-6 bg-[#0066FF]"></div>
 <div>
-<span class="font-title-md text-title-md font-bold text-on-surface">#PF-9042</span>
-<span class="block font-label-tech text-label-tech text-outline tracking-wider">JDF: AUTO-RIP</span>
+<span class="font-title-md text-title-md font-bold text-on-surface dark:text-white">#PF-9042</span>
+<span class="block font-label-tech text-label-tech text-outline dark:text-[#8b949e] tracking-wider">JDF: AUTO-RIP</span>
 </div>
 </div>
 </td>
 <td class="py-2.5 px-3">
-<span class="font-body-md text-body-md font-bold text-on-surface block">Aethelgard Corp</span>
-<span class="font-label-tech text-label-tech text-on-surface-variant">Attn: Marcus Vance · Enterprise</span>
+<span class="font-body-md text-body-md font-bold text-on-surface dark:text-white block">Aethelgard Corp</span>
+<span class="font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e]">Attn: Marcus Vance · Enterprise</span>
 </td>
 <td class="py-2.5 px-3 max-w-xs">
-<span class="font-body-md text-body-md text-on-surface block font-medium">Tri-Fold Brochure (A4 to DL)</span>
-<span class="font-label-tech text-label-tech text-outline">300 GSM Velvet Art · Soft-Touch Lam + Spot UV</span>
+<span class="font-body-md text-body-md text-on-surface dark:text-white block font-medium">Tri-Fold Brochure (A4 to DL)</span>
+<span class="font-label-tech text-label-tech text-outline dark:text-[#8b949e]">300 GSM Velvet Art · Soft-Touch Lam + Spot UV</span>
 </td>
-<td class="py-2.5 px-3 text-right font-headline-sm text-headline-sm font-normal text-on-surface">
-                10,000 <span class="font-label-tech text-label-tech text-outline block">pcs</span>
+<td class="py-2.5 px-3 text-right font-headline-sm text-headline-sm font-normal text-on-surface dark:text-white">
+                10,000 <span class="font-label-tech text-label-tech text-outline dark:text-[#8b949e] block">pcs</span>
 </td>
-<td class="py-2.5 px-3 font-label-tech text-label-tech text-on-surface-variant whitespace-nowrap">
+<td class="py-2.5 px-3 font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e] whitespace-nowrap">
                 Today, 09:24
               </td>
-<td class="py-2.5 px-3 text-right font-body-lg text-body-lg font-bold text-on-surface">
+<td class="py-2.5 px-3 text-right font-body-lg text-body-lg font-bold text-on-surface dark:text-white">
                 $3,840.00
               </td>
 <td class="py-2.5 px-3">
-<span class="bg-primary/10 text-primary px-1.5 py-0.5 font-label-tech text-label-tech uppercase font-bold inline-block">
+<span class="bg-[#0066FF]/10 text-[#0066FF] dark:text-[#00E5FF] px-1.5 py-0.5 font-label-tech text-label-tech uppercase font-bold inline-block">
                   Paid · Stripe Wire
                 </span>
 </td>
 <td class="py-2.5 px-3">
 <div class="flex items-center gap-1.5">
-<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-<span class="font-label-md text-label-md uppercase text-primary">In Pre-Press Flight</span>
+<span class="w-2 h-2 rounded-full bg-[#0066FF] animate-pulse"></span>
+<span class="font-label-md text-label-md uppercase text-[#0066FF] dark:text-[#00E5FF]">In Pre-Press Flight</span>
 </div>
-<span class="font-label-tech text-label-tech text-outline">Check: Bleeds 3mm OK</span>
+<span class="font-label-tech text-label-tech text-outline dark:text-[#8b949e]">Check: Bleeds 3mm OK</span>
 </td>
 <td class="py-2.5 px-3 text-center">
 <div class="inline-flex items-center gap-1">
-<button class="p-1 hover:bg-surface-container text-primary transition-colors" title="Inspect Preflight" type="button">
+<button class="p-1 hover:bg-surface-container dark:hover:bg-[#30363d] text-[#0066FF] dark:text-[#00E5FF] transition-colors" title="Inspect Preflight" type="button">
 <span class="material-symbols-outlined text-[18px]">verified</span>
 </button>
-<button class="p-1 hover:bg-surface-container text-on-surface-variant transition-colors" title="Generate Job Card" type="button">
+<button class="p-1 hover:bg-surface-container dark:hover:bg-[#30363d] text-on-surface-variant dark:text-[#8b949e] transition-colors" title="Generate Job Card" type="button">
 <span class="material-symbols-outlined text-[18px]">qr_code</span>
 </button>
-<button class="p-1 hover:bg-surface-container text-secondary transition-colors" title="Hold Job" type="button">
+<button class="p-1 hover:bg-surface-container dark:hover:bg-[#30363d] text-[#FF2ED1] transition-colors" title="Hold Job" type="button">
 <span class="material-symbols-outlined text-[18px]">pause_circle</span>
 </button>
 </div>
 </td>
 </tr>
 <!-- Row 2 -->
-<tr class="hover:bg-surface-container-low/60 transition-colors bg-surface-container-lowest">
+<tr class="hover:bg-surface/60 dark:hover:bg-[#1f242c]/60 transition-colors">
 <td class="py-2.5 px-3 text-center">
-<input class="accent-primary rounded-none cursor-pointer" type="checkbox"/>
+<input class="accent-[#0066FF] rounded-none cursor-pointer" type="checkbox">
 </td>
 <td class="py-2.5 px-3">
 <div class="flex items-center gap-space-xs">
-<div class="w-2 h-6 bg-[#D9476B]"></div>
+<div class="w-2 h-6 bg-[#6A00FF]"></div>
 <div>
-<span class="font-title-md text-title-md font-bold text-on-surface">#PF-9041</span>
-<span class="block font-label-tech text-label-tech text-outline tracking-wider">JDF: MANUAL</span>
+<span class="font-title-md text-title-md font-bold text-on-surface dark:text-white">#PF-9041</span>
+<span class="block font-label-tech text-label-tech text-outline dark:text-[#8b949e] tracking-wider">JDF: MANUAL</span>
 </div>
 </div>
 </td>
 <td class="py-2.5 px-3">
-<span class="font-body-md text-body-md font-bold text-on-surface block">Lumina Publishing Ltd</span>
-<span class="font-label-tech text-label-tech text-on-surface-variant">Attn: Sarah Jenkins · VIP Account</span>
+<span class="font-body-md text-body-md font-bold text-on-surface dark:text-white block">Lumina Publishing Ltd</span>
+<span class="font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e]">Attn: Sarah Jenkins · VIP Account</span>
 </td>
 <td class="py-2.5 px-3 max-w-xs">
-<span class="font-body-md text-body-md text-on-surface block font-medium">Perfect Bound Catalog (96pp)</span>
-<span class="font-label-tech text-label-tech text-outline">Cover 350 GSM + Inner 130 GSM Silk · PUR Glue</span>
+<span class="font-body-md text-body-md text-on-surface dark:text-white block font-medium">Perfect Bound Catalog (96pp)</span>
+<span class="font-label-tech text-label-tech text-outline dark:text-[#8b949e]">Cover 350 GSM + Inner 130 GSM Silk · PUR Glue</span>
 </td>
-<td class="py-2.5 px-3 text-right font-headline-sm text-headline-sm font-normal text-on-surface">
-                4,500 <span class="font-label-tech text-label-tech text-outline block">pcs</span>
+<td class="py-2.5 px-3 text-right font-headline-sm text-headline-sm font-normal text-on-surface dark:text-white">
+                4,500 <span class="font-label-tech text-label-tech text-outline dark:text-[#8b949e] block">pcs</span>
 </td>
-<td class="py-2.5 px-3 font-label-tech text-label-tech text-on-surface-variant whitespace-nowrap">
+<td class="py-2.5 px-3 font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e] whitespace-nowrap">
                 Today, 08:45
               </td>
-<td class="py-2.5 px-3 text-right font-body-lg text-body-lg font-bold text-on-surface">
+<td class="py-2.5 px-3 text-right font-body-lg text-body-lg font-bold text-on-surface dark:text-white">
                 $12,650.00
               </td>
 <td class="py-2.5 px-3">
-<span class="bg-[#F5D21B]/30 text-on-surface px-1.5 py-0.5 font-label-tech text-label-tech uppercase font-bold inline-block">
+<span class="bg-[#A855F7]/15 text-[#6A00FF] dark:text-[#A855F7] px-1.5 py-0.5 font-label-tech text-label-tech uppercase font-bold inline-block">
                   Deposit 50%
                 </span>
 </td>
 <td class="py-2.5 px-3">
 <div class="flex items-center gap-1.5">
-<span class="w-2 h-2 rounded-full bg-[#219BC3]"></span>
-<span class="font-label-md text-label-md uppercase text-on-surface">Offset Printing</span>
+<span class="w-2 h-2 rounded-full bg-[#00E5FF]"></span>
+<span class="font-label-md text-label-md uppercase text-on-surface dark:text-white">Offset Printing</span>
 </div>
-<span class="font-label-tech text-label-tech text-outline">Press: Heidelberg CX-104</span>
+<span class="font-label-tech text-label-tech text-outline dark:text-[#8b949e]">Queue: Offset 4C</span>
 </td>
 <td class="py-2.5 px-3 text-center">
 <div class="inline-flex items-center gap-1">
-<button class="p-1 hover:bg-surface-container text-primary transition-colors" title="Inspect Preflight" type="button">
+<button class="p-1 hover:bg-surface-container dark:hover:bg-[#30363d] text-[#0066FF] dark:text-[#00E5FF] transition-colors" title="Inspect Preflight" type="button">
 <span class="material-symbols-outlined text-[18px]">verified</span>
 </button>
-<button class="p-1 hover:bg-surface-container text-on-surface-variant transition-colors" title="Generate Job Card" type="button">
+<button class="p-1 hover:bg-surface-container dark:hover:bg-[#30363d] text-on-surface-variant dark:text-[#8b949e] transition-colors" title="Generate Job Card" type="button">
 <span class="material-symbols-outlined text-[18px]">qr_code</span>
 </button>
-<button class="p-1 hover:bg-surface-container text-secondary transition-colors" title="Hold Job" type="button">
+<button class="p-1 hover:bg-surface-container dark:hover:bg-[#30363d] text-[#FF2ED1] transition-colors" title="Hold Job" type="button">
 <span class="material-symbols-outlined text-[18px]">pause_circle</span>
 </button>
 </div>
 </td>
 </tr>
 <!-- Row 3 (Rush Order) -->
-<tr class="hover:bg-surface-container-low/60 transition-colors bg-secondary/5">
+<tr class="hover:bg-[#FF2ED1]/10 transition-colors bg-[#FF2ED1]/5">
 <td class="py-2.5 px-3 text-center">
-<input class="accent-secondary rounded-none cursor-pointer" type="checkbox"/>
+<input class="accent-[#FF2ED1] rounded-none cursor-pointer" type="checkbox">
 </td>
 <td class="py-2.5 px-3">
 <div class="flex items-center gap-space-xs">
-<div class="w-2 h-6 bg-secondary"></div>
+<div class="w-2 h-6 bg-[#FF2ED1]"></div>
 <div>
-<span class="font-title-md text-title-md font-bold text-secondary">#PF-9040</span>
-<span class="block font-label-tech text-label-tech text-secondary font-bold">RUSH PRIORITY</span>
+<span class="font-title-md text-title-md font-bold text-[#FF2ED1]">#PF-9040</span>
+<span class="block font-label-tech text-label-tech text-[#FF2ED1] font-bold">RUSH PRIORITY</span>
 </div>
 </div>
 </td>
 <td class="py-2.5 px-3">
-<span class="font-body-md text-body-md font-bold text-on-surface block">Apex Tech Expo 2025</span>
-<span class="font-label-tech text-label-tech text-on-surface-variant">Attn: Event Operations Desk</span>
+<span class="font-body-md text-body-md font-bold text-on-surface dark:text-white block">Apex Tech Expo 2025</span>
+<span class="font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e]">Attn: Event Operations Desk</span>
 </td>
 <td class="py-2.5 px-3 max-w-xs">
-<span class="font-body-md text-body-md text-on-surface block font-medium">Delegate Passes + Metallic Lanyards</span>
-<span class="font-label-tech text-label-tech text-outline">Teslin Waterproof 400μ · Double Sided CMYK</span>
+<span class="font-body-md text-body-md text-on-surface dark:text-white block font-medium">Delegate Passes + Metallic Lanyards</span>
+<span class="font-label-tech text-label-tech text-outline dark:text-[#8b949e]">Teslin Waterproof 400μ · Double Sided CMYK</span>
 </td>
-<td class="py-2.5 px-3 text-right font-headline-sm text-headline-sm font-normal text-on-surface">
-                15,000 <span class="font-label-tech text-label-tech text-outline block">pcs</span>
+<td class="py-2.5 px-3 text-right font-headline-sm text-headline-sm font-normal text-on-surface dark:text-white">
+                15,000 <span class="font-label-tech text-label-tech text-outline dark:text-[#8b949e] block">pcs</span>
 </td>
-<td class="py-2.5 px-3 font-label-tech text-label-tech text-on-surface-variant whitespace-nowrap">
+<td class="py-2.5 px-3 font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e] whitespace-nowrap">
                 Today, 07:15
               </td>
-<td class="py-2.5 px-3 text-right font-body-lg text-body-lg font-bold text-on-surface">
+<td class="py-2.5 px-3 text-right font-body-lg text-body-lg font-bold text-on-surface dark:text-white">
                 $5,920.00
               </td>
 <td class="py-2.5 px-3">
-<span class="bg-primary/10 text-primary px-1.5 py-0.5 font-label-tech text-label-tech uppercase font-bold inline-block">
+<span class="bg-[#0066FF]/10 text-[#0066FF] dark:text-[#00E5FF] px-1.5 py-0.5 font-label-tech text-label-tech uppercase font-bold inline-block">
                   Paid Full
                 </span>
 </td>
 <td class="py-2.5 px-3">
 <div class="flex items-center gap-1.5">
-<span class="w-2 h-2 rounded-full bg-[#1B2427]"></span>
-<span class="font-label-md text-label-md uppercase text-on-surface">Die-Cut Bindery</span>
+<span class="w-2 h-2 rounded-full bg-[#FF2ED1]"></span>
+<span class="font-label-md text-label-md uppercase text-on-surface dark:text-white">Die-Cut Bindery</span>
 </div>
-<span class="font-label-tech text-label-tech text-secondary font-bold">Slot Punch &amp; Eyeletting</span>
+<span class="font-label-tech text-label-tech text-[#FF2ED1] font-bold">Slot Punch &amp; Eyeletting</span>
 </td>
 <td class="py-2.5 px-3 text-center">
 <div class="inline-flex items-center gap-1">
-<button class="p-1 hover:bg-surface-container text-primary transition-colors" title="Inspect Preflight" type="button">
+<button class="p-1 hover:bg-surface-container dark:hover:bg-[#30363d] text-[#0066FF] dark:text-[#00E5FF] transition-colors" title="Inspect Preflight" type="button">
 <span class="material-symbols-outlined text-[18px]">verified</span>
 </button>
-<button class="p-1 hover:bg-surface-container text-on-surface-variant transition-colors" title="Generate Job Card" type="button">
+<button class="p-1 hover:bg-surface-container dark:hover:bg-[#30363d] text-on-surface-variant dark:text-[#8b949e] transition-colors" title="Generate Job Card" type="button">
 <span class="material-symbols-outlined text-[18px]">qr_code</span>
 </button>
-<button class="p-1 hover:bg-surface-container text-secondary transition-colors" title="Hold Job" type="button">
+<button class="p-1 hover:bg-surface-container dark:hover:bg-[#30363d] text-[#FF2ED1] transition-colors" title="Hold Job" type="button">
 <span class="material-symbols-outlined text-[18px]">pause_circle</span>
 </button>
 </div>
 </td>
 </tr>
 <!-- Row 4 -->
-<tr class="hover:bg-surface-container-low/60 transition-colors">
+<tr class="hover:bg-surface/60 dark:hover:bg-[#1f242c]/60 transition-colors">
 <td class="py-2.5 px-3 text-center">
-<input class="accent-primary rounded-none cursor-pointer" type="checkbox"/>
+<input class="accent-[#0066FF] rounded-none cursor-pointer" type="checkbox">
 </td>
 <td class="py-2.5 px-3">
 <div class="flex items-center gap-space-xs">
-<div class="w-2 h-6 bg-[#F5D21B]"></div>
+<div class="w-2 h-6 bg-[#A855F7]"></div>
 <div>
-<span class="font-title-md text-title-md font-bold text-on-surface">#PF-9039</span>
-<span class="block font-label-tech text-label-tech text-outline tracking-wider">JDF: AUTO-RIP</span>
+<span class="font-title-md text-title-md font-bold text-on-surface dark:text-white">#PF-9039</span>
+<span class="block font-label-tech text-label-tech text-outline dark:text-[#8b949e] tracking-wider">JDF: AUTO-RIP</span>
 </div>
 </div>
 </td>
 <td class="py-2.5 px-3">
-<span class="font-body-md text-body-md font-bold text-on-surface block">Krona Botanicals</span>
-<span class="font-label-tech text-label-tech text-on-surface-variant">Attn: Henrik Lindqvist</span>
+<span class="font-body-md text-body-md font-bold text-on-surface dark:text-white block">Krona Botanicals</span>
+<span class="font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e]">Attn: Henrik Lindqvist</span>
 </td>
 <td class="py-2.5 px-3 max-w-xs">
-<span class="font-body-md text-body-md text-on-surface block font-medium">Cosmetic Carton Packaging</span>
-<span class="font-label-tech text-label-tech text-outline">Kraft Board 350 GSM · Gold Foil Stamping + Emboss</span>
+<span class="font-body-md text-body-md text-on-surface dark:text-white block font-medium">Cosmetic Carton Packaging</span>
+<span class="font-label-tech text-label-tech text-outline dark:text-[#8b949e]">Kraft Board 350 GSM · Gold Foil Stamping + Emboss</span>
 </td>
-<td class="py-2.5 px-3 text-right font-headline-sm text-headline-sm font-normal text-on-surface">
-                8,000 <span class="font-label-tech text-label-tech text-outline block">pcs</span>
+<td class="py-2.5 px-3 text-right font-headline-sm text-headline-sm font-normal text-on-surface dark:text-white">
+                8,000 <span class="font-label-tech text-label-tech text-outline dark:text-[#8b949e] block">pcs</span>
 </td>
-<td class="py-2.5 px-3 font-label-tech text-label-tech text-on-surface-variant whitespace-nowrap">
+<td class="py-2.5 px-3 font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e] whitespace-nowrap">
                 Yesterday, 17:30
               </td>
-<td class="py-2.5 px-3 text-right font-body-lg text-body-lg font-bold text-on-surface">
+<td class="py-2.5 px-3 text-right font-body-lg text-body-lg font-bold text-on-surface dark:text-white">
                 $4,410.00
               </td>
 <td class="py-2.5 px-3">
-<span class="bg-surface-container-high text-on-surface px-1.5 py-0.5 font-label-tech text-label-tech uppercase font-bold inline-block">
+<span class="bg-surface-container dark:bg-[#0D1117] text-on-surface dark:text-[#eef1f5] px-1.5 py-0.5 font-label-tech text-label-tech uppercase font-bold inline-block border border-outline-variant/50 dark:border-[#30363d]">
                   Pending PO
                 </span>
 </td>
 <td class="py-2.5 px-3">
 <div class="flex items-center gap-1.5">
-<span class="w-2 h-2 rounded-full bg-tertiary"></span>
-<span class="font-label-md text-label-md uppercase text-tertiary">Curing &amp; Lamination</span>
+<span class="w-2 h-2 rounded-full bg-[#A855F7]"></span>
+<span class="font-label-md text-label-md uppercase text-[#6A00FF] dark:text-[#A855F7]">Curing &amp; Lamination</span>
 </div>
-<span class="font-label-tech text-label-tech text-outline">Thermal Foil Unit B</span>
+<span class="font-label-tech text-label-tech text-outline dark:text-[#8b949e]">Finishing Stage B</span>
 </td>
 <td class="py-2.5 px-3 text-center">
 <div class="inline-flex items-center gap-1">
-<button class="p-1 hover:bg-surface-container text-primary transition-colors" title="Inspect Preflight" type="button">
+<button class="p-1 hover:bg-surface-container dark:hover:bg-[#30363d] text-[#0066FF] dark:text-[#00E5FF] transition-colors" title="Inspect Preflight" type="button">
 <span class="material-symbols-outlined text-[18px]">verified</span>
 </button>
-<button class="p-1 hover:bg-surface-container text-on-surface-variant transition-colors" title="Generate Job Card" type="button">
+<button class="p-1 hover:bg-surface-container dark:hover:bg-[#30363d] text-on-surface-variant dark:text-[#8b949e] transition-colors" title="Generate Job Card" type="button">
 <span class="material-symbols-outlined text-[18px]">qr_code</span>
 </button>
-<button class="p-1 hover:bg-surface-container text-secondary transition-colors" title="Hold Job" type="button">
+<button class="p-1 hover:bg-surface-container dark:hover:bg-[#30363d] text-[#FF2ED1] transition-colors" title="Hold Job" type="button">
 <span class="material-symbols-outlined text-[18px]">pause_circle</span>
 </button>
 </div>
 </td>
 </tr>
 <!-- Row 5 -->
-<tr class="hover:bg-surface-container-low/60 transition-colors">
+<tr class="hover:bg-surface/60 dark:hover:bg-[#1f242c]/60 transition-colors">
 <td class="py-2.5 px-3 text-center">
-<input class="accent-primary rounded-none cursor-pointer" type="checkbox"/>
+<input class="accent-[#0066FF] rounded-none cursor-pointer" type="checkbox">
 </td>
 <td class="py-2.5 px-3">
 <div class="flex items-center gap-space-xs">
-<div class="w-2 h-6 bg-[#1B2427]"></div>
+<div class="w-2 h-6 bg-[#00E5FF]"></div>
 <div>
-<span class="font-title-md text-title-md font-bold text-on-surface">#PF-9038</span>
-<span class="block font-label-tech text-label-tech text-outline tracking-wider">JDF: DIRECT CTCP</span>
+<span class="font-title-md text-title-md font-bold text-on-surface dark:text-white">#PF-9038</span>
+<span class="block font-label-tech text-label-tech text-outline dark:text-[#8b949e] tracking-wider">JDF: DIRECT CTCP</span>
 </div>
 </div>
 </td>
 <td class="py-2.5 px-3">
-<span class="font-body-md text-body-md font-bold text-on-surface block">St. Jude Foundation</span>
-<span class="font-label-tech text-label-tech text-on-surface-variant">Attn: Diane Morales · Non-Profit</span>
+<span class="font-body-md text-body-md font-bold text-on-surface dark:text-white block">St. Jude Foundation</span>
+<span class="font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e]">Attn: Diane Morales · Non-Profit</span>
 </td>
 <td class="py-2.5 px-3 max-w-xs">
-<span class="font-body-md text-body-md text-on-surface block font-medium">Annual Donor Report Booklet (32pp)</span>
-<span class="font-label-tech text-label-tech text-outline">FSC Recycled 150 GSM Uncoated · Saddle Stitch</span>
+<span class="font-body-md text-body-md text-on-surface dark:text-white block font-medium">Annual Donor Report Booklet (32pp)</span>
+<span class="font-label-tech text-label-tech text-outline dark:text-[#8b949e]">FSC Recycled 150 GSM Uncoated · Saddle Stitch</span>
 </td>
-<td class="py-2.5 px-3 text-right font-headline-sm text-headline-sm font-normal text-on-surface">
-                2,000 <span class="font-label-tech text-label-tech text-outline block">pcs</span>
+<td class="py-2.5 px-3 text-right font-headline-sm text-headline-sm font-normal text-on-surface dark:text-white">
+                2,000 <span class="font-label-tech text-label-tech text-outline dark:text-[#8b949e] block">pcs</span>
 </td>
-<td class="py-2.5 px-3 font-label-tech text-label-tech text-on-surface-variant whitespace-nowrap">
+<td class="py-2.5 px-3 font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e] whitespace-nowrap">
                 Yesterday, 14:10
               </td>
-<td class="py-2.5 px-3 text-right font-body-lg text-body-lg font-bold text-on-surface">
+<td class="py-2.5 px-3 text-right font-body-lg text-body-lg font-bold text-on-surface dark:text-white">
                 $1,850.00
               </td>
 <td class="py-2.5 px-3">
-<span class="bg-primary/10 text-primary px-1.5 py-0.5 font-label-tech text-label-tech uppercase font-bold inline-block">
+<span class="bg-[#0066FF]/10 text-[#0066FF] dark:text-[#00E5FF] px-1.5 py-0.5 font-label-tech text-label-tech uppercase font-bold inline-block">
                   Paid Wire
                 </span>
 </td>
 <td class="py-2.5 px-3">
 <div class="flex items-center gap-1.5">
-<span class="w-2 h-2 rounded-full bg-primary"></span>
-<span class="font-label-md text-label-md uppercase text-primary font-bold">QC Passed</span>
+<span class="w-2 h-2 rounded-full bg-[#00E5FF]"></span>
+<span class="font-label-md text-label-md uppercase text-[#0066FF] dark:text-[#00E5FF] font-bold">QC Passed</span>
 </div>
-<span class="font-label-tech text-label-tech text-outline">Boxed &amp; Palletized</span>
+<span class="font-label-tech text-label-tech text-outline dark:text-[#8b949e]">Boxed &amp; Palletized</span>
 </td>
 <td class="py-2.5 px-3 text-center">
 <div class="inline-flex items-center gap-1">
-<button class="p-1 hover:bg-surface-container text-primary transition-colors" title="Inspect Preflight" type="button">
+<button class="p-1 hover:bg-surface-container dark:hover:bg-[#30363d] text-[#0066FF] dark:text-[#00E5FF] transition-colors" title="Inspect Preflight" type="button">
 <span class="material-symbols-outlined text-[18px]">verified</span>
 </button>
-<button class="p-1 hover:bg-surface-container text-on-surface-variant transition-colors" title="Generate Job Card" type="button">
+<button class="p-1 hover:bg-surface-container dark:hover:bg-[#30363d] text-on-surface-variant dark:text-[#8b949e] transition-colors" title="Generate Job Card" type="button">
 <span class="material-symbols-outlined text-[18px]">qr_code</span>
 </button>
-<button class="p-1 hover:bg-surface-container text-secondary transition-colors" title="Hold Job" type="button">
+<button class="p-1 hover:bg-surface-container dark:hover:bg-[#30363d] text-[#FF2ED1] transition-colors" title="Hold Job" type="button">
 <span class="material-symbols-outlined text-[18px]">pause_circle</span>
 </button>
 </div>
@@ -696,75 +1047,21 @@
 </tbody>
 </table>
 </div>
-<!-- Pagination & Queue Telemetry Footer -->
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pt-space-md border-t border-surface-container font-label-tech text-label-tech text-on-surface-variant">
+<!-- Pagination & Queue Footer -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pt-space-md border-t border-outline-variant/60 dark:border-[#30363d] font-label-tech text-label-tech text-on-surface-variant dark:text-[#8b949e]">
 <div class="flex items-center gap-space-sm">
 <span>SHOWING ROWS 1–5 OF 1,482 ORDERS</span>
 <span>·</span>
-<span>PRESSNET SYNC: LATENCY 12ms</span>
+<span>QUEUE SYNC: 12ms</span>
 </div>
 <div class="flex items-center gap-1">
-<button class="px-space-sm py-1 bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-tech text-label-tech" type="button">PREV</button>
-<button class="px-space-sm py-1 bg-primary text-on-primary font-bold font-label-tech text-label-tech" type="button">1</button>
-<button class="px-space-sm py-1 bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-tech text-label-tech" type="button">2</button>
-<button class="px-space-sm py-1 bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-tech text-label-tech" type="button">3</button>
+<button class="px-space-sm py-1 bg-transparent border border-outline-variant/60 dark:border-[#30363d] text-on-surface dark:text-white hover:bg-surface-container dark:hover:bg-[#1f242c] transition-colors font-label-tech text-label-tech" type="button">PREV</button>
+<button class="px-space-sm py-1 bg-[#0066FF] text-white font-bold font-label-tech text-label-tech border border-[#0066FF]" type="button">1</button>
+<button class="px-space-sm py-1 bg-transparent border border-outline-variant/60 dark:border-[#30363d] text-on-surface dark:text-white hover:bg-surface-container dark:hover:bg-[#1f242c] transition-colors font-label-tech text-label-tech" type="button">2</button>
+<button class="px-space-sm py-1 bg-transparent border border-outline-variant/60 dark:border-[#30363d] text-on-surface dark:text-white hover:bg-surface-container dark:hover:bg-[#1f242c] transition-colors font-label-tech text-label-tech" type="button">3</button>
 <span class="px-1 text-outline">...</span>
-<button class="px-space-sm py-1 bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-tech text-label-tech" type="button">296</button>
-<button class="px-space-sm py-1 bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-tech text-label-tech" type="button">NEXT</button>
-</div>
-</div>
-</div>
-<!-- SECTION 4: REAL-TIME PRESS LINE TELEMETRY STATUS DOCK -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pb-space-lg">
-<!-- Heidelberg CX 104 -->
-<div class="bg-surface-container-lowest p-space-sm shadow-sm flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between pb-space-xs">
-<span class="font-title-md text-title-md uppercase text-on-surface font-bold">Heidelberg CX-104</span>
-<span class="font-label-tech text-label-tech bg-primary/10 text-primary px-1 font-bold">ONLINE · RUNNING</span>
-</div>
-<div class="font-label-tech text-label-tech text-on-surface-variant space-y-0.5">
-<p>JOB #PF-8921 · 300 GSM VELVET BROCHURE</p>
-<p>IMPRESSION SPEED: 14,200 SPH (TARGET: 15,000)</p>
-<p>SPECTRO ΔE: C:0.6 M:0.8 Y:0.5 K:0.9 (STABLE)</p>
-</div>
-</div>
-<div class="w-full bg-surface-container h-1.5 mt-space-sm">
-<div class="bg-[#219BC3] h-full w-[84%]"></div>
-</div>
-</div>
-<!-- HP Indigo 12000 -->
-<div class="bg-surface-container-lowest p-space-sm shadow-sm flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between pb-space-xs">
-<span class="font-title-md text-title-md uppercase text-on-surface font-bold">HP Indigo 12000 HD</span>
-<span class="font-label-tech text-label-tech bg-[#D9476B]/10 text-secondary px-1 font-bold">ONLINE · 7-COLOR</span>
-</div>
-<div class="font-label-tech text-label-tech text-on-surface-variant space-y-0.5">
-<p>JOB #PF-9040 · TECH EXPO PASSES</p>
-<p>ELECTROINK DENSITY: OPTIMAL · BID 4/7</p>
-<p>SUBSTRATE: TESLIN 400μ SYNTHETIC</p>
-</div>
-</div>
-<div class="w-full bg-surface-container h-1.5 mt-space-sm">
-<div class="bg-[#D9476B] h-full w-[62%]"></div>
-</div>
-</div>
-<!-- Polar Mohr High-Speed Guillotine & UV Coater -->
-<div class="bg-surface-container-lowest p-space-sm shadow-sm flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between pb-space-xs">
-<span class="font-title-md text-title-md uppercase text-on-surface font-bold">Polar N 137 Plus Cut</span>
-<span class="font-label-tech text-label-tech bg-[#F5D21B]/30 text-on-surface px-1 font-bold">CALIBRATING</span>
-</div>
-<div class="font-label-tech text-label-tech text-on-surface-variant space-y-0.5">
-<p>BATCH #BT-4412 · DIE SEQUENCE TRIM</p>
-<p>OPTICAL CUT LINE ACCURACY: ±0.05 MM</p>
-<p>AIR TABLE PRESSURE: 6.2 BAR NOMINAL</p>
-</div>
-</div>
-<div class="w-full bg-surface-container h-1.5 mt-space-sm">
-<div class="bg-[#F5D21B] h-full w-[45%]"></div>
+<button class="px-space-sm py-1 bg-transparent border border-outline-variant/60 dark:border-[#30363d] text-on-surface dark:text-white hover:bg-surface-container dark:hover:bg-[#1f242c] transition-colors font-label-tech text-label-tech" type="button">296</button>
+<button class="px-space-sm py-1 bg-transparent border border-outline-variant/60 dark:border-[#30363d] text-on-surface dark:text-white hover:bg-surface-container dark:hover:bg-[#1f242c] transition-colors font-label-tech text-label-tech" type="button">NEXT</button>
 </div>
 </div>
 </div>

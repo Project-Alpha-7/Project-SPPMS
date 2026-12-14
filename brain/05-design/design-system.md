@@ -1,28 +1,46 @@
-# Design System (Google Stitch) and How the Site Uses It
+# Design System and How the Site Uses It
 
-Source: Google Stitch project `15747305669043123223` ("PressOS Print Management System").
-Raw design notes (`design-system.md`, `theme.json`) were kept in `.stitch/import/`; that folder was
-removed from the repo and working tree on 2026-11-24 — recover from git history (commit `4570964`)
-if needed. The essentials are summarised below.
+**Current: Material Design 3 (v3, 2026-12-14).** Source: the user's Stitch export
+"PrintFlow OS — Google Material Design 3" (migrated copy of project `15747305669043123223`).
+The design note is kept at `design-source/material3-design-system.md`. The earlier CMYK "Industrial Editorial
+Prepress" look (Times New Roman) is retired; it is still in git history.
 
 ## Identity
-- Brand in use: **PrintFlow** (customer site) / **PrintFlow OS** (admin console). Final naming is an open question.
-- Style: Industrial Editorial Prepress
-- CMYK accents: cyan `#219BC3`, magenta `#D9476B`, yellow `#F5D21B`, key black `#1B2427`
-- Typography: Times New Roman in every type role
-- 1px / 1.5px hairline borders, registration marks, CMYK strips, metric labels
+- Brand: **PrintFlow** (customer site) / **PrintFlow OS** (admin console). Final naming is still an open question.
+- Colour: Google Blue primary `#0B57D0` (dark theme `#A8C7FA`), tonal containers `#D3E3FD` / `#C2E7FF`,
+  canvas `#F8FAFD` (dark `#131314`), cards `#FFFFFF` (dark `#1E1F20`), hairlines `#E0E3E7`.
+- Accent strip: gradient blue → cyan → violet → magenta (`.cmyk-strip` class, name kept for compatibility).
+- Type: **Outfit** for headings/display, **Roboto** for body, **Roboto Mono** for small uppercase labels, IDs and timestamps.
+- Shape: cards 24px radius, inner containers 16px, buttons, chips and nav pills fully rounded.
+- Motion: 180ms / 300ms, `cubic-bezier(0.2, 0, 0, 1)`. Reduced motion is respected.
+- Don'ts from the design note: no cluttered 7-column KPI strips, no all-caps overload, **no sidebar on desktop**.
 
 ## How the live site implements it
-- `public/js/tw-config.js`: Tailwind config with every Stitch colour token mapped to `rgb(var(--c-<token>))`,
-  plus the theme applied before first paint (saved choice, otherwise the OS preference).
-- `public/css/site.css`: the token values for light (the Stitch originals) and `.dark` (Material 3 dark roles),
-  plus shared `.btn`, `.field`, `.chip`, `.card`, `.cmyk-strip` and `.reg-mark` styles.
-- The Stitch screens had a theme button that toggled a `dark` class with **no dark styles**, so it did nothing.
-  The site's toggle now switches every token and remembers the choice (`localStorage` key `pf-theme`).
-- **Customer pages are responsive web pages, not a mobile-app layout** (user decision, 2026-11-24): top header
-  with full nav on desktop and a menu button below 1024px, full footer, max-width containers, and 1→2→3→4 column grids.
+- **Polish pass (2026-12-14, "mix all"):** Material 3 base + ROG-style **dark cinematic bands** (home hero, "How it works",
+  inner page headers, admin sign-in panel, footer). They stay dark in both themes, with blue/violet/red glow, a precision grid,
+  angled edges, the angled `.tag` eyebrow, `.text-energy` gradient text (blue → violet → red), glass panels and a cut-corner hero frame.
+  Motion: hero entrance only (transform/opacity, reduced-motion safe), button press scale 0.97, interruptible dialog and
+  popover transitions, dialogs as bottom sheets on phones, energy underline on product cards, tracking bar fill.
+  Phone feel: no tap flash, hover only on real pointers (`hoverOnlyWhenSupported`), `viewport-fit=cover`, theme-color,
+  16px inputs, opaque bars on phones (blur only on desktop).
+- **Motion layer (`src/js/motion.js`, customer pages only; admin stays calm):** cross-page View Transitions (header and bottom nav
+  hold still), one-time staggered scroll reveals (failsafe: position polling, force-finish, nothing left hidden), hero
+  spotlight that follows the pointer (desktop), CTA shine sweep, estimate tick on price change, configurator checks that pop in,
+  step-line fill, toast scale-in, pulsing "In Progress" stage, drawn success check with burst on confirmation.
+  Transform/opacity only, interruptible, and off under `prefers-reduced-motion`.
+- `public/js/tw-config.js`: Tailwind tokens mapped to `rgb(var(--c-<token>))`, plus M3 fonts, radii and type scale.
+  It applies the saved theme before first paint.
+- `public/css/site.css`: light and `.dark` token values, plus `.btn` (pills), `.field`, `.chip` (tonal pills), `.card`,
+  `.nav-pill`, `.bottom-nav`, `.m3-bar` and `.demo-flag`.
+- Accent token names: `accent-blue`, `accent-magenta`, `accent-violet`, `accent-cyan` (replaced the old `cmyk-*` names).
+- **Customer site:** sticky M3 top app bar with pill nav on desktop (≥1024px), and an M3 **bottom navigation bar**
+  (Home, Products, Track, My orders) on phones and tablets. Pages stay responsive web layouts. Footer unchanged in content.
+- **Admin:** top app bar with icon pills (Overview, Orders, Production, Payments, Inventory, Reports), a Portal/Admin switch,
+  theme toggle and a user menu (customer site, reset demo data, sign out). Below 1024px the pills scroll sideways.
+  There is no sidebar. The dashboard shows 4 KPI cards.
+- Theme toggle: switches every token and is remembered per browser (`localStorage` key `pf-theme`).
 
-## Reference screens (16, unmodified, at `/design.html`)
+## Reference screens (16, as exported, at `/design.html`)
 
 | Desktop (1280) | Mobile (390) |
 | --- | --- |
@@ -35,17 +53,15 @@ if needed. The essentials are summarised below.
 | Inventory | Order Tracking |
 | Reports | Account & Order History |
 
-The 10 screens after the first six were generated in Stitch on 2026-11-24 with the user's approval, then imported with
-`scripts/import-stitch-screens.mjs`.
+The gallery renders live, scaled thumbnails (the old PNG screenshots were removed because they showed the retired design).
+Their images load from Google's image host.
 
 ## Content in the Stitch screens that the site deliberately does NOT copy
 - Prices in `$`. The site uses ₹ with GST.
-- "Automated preflight checks", live machine telemetry, sensor readings, ISO/FOGRA claims, WhatsApp alerts. These conflict
-  with scope (see `04-architecture/business-rules.md` rule 14 and `00-overview/scope.md`).
+- "Automated preflight checks", live machine telemetry, sensor readings, ISO/FOGRA claims, WhatsApp alerts,
+  "Enterprise tier" accounts. These conflict with scope (see `04-architecture/business-rules.md` rule 14 and `00-overview/scope.md`).
 - Made-up KPIs. Dashboard numbers come from the data layer, and demo orders are labelled.
 
 ## Logo
-The Stitch logo is served from an auth-gated URL (`lh3.googleusercontent.com/aida/...`), and the original importer noted it
-is broken even in Stitch's own screenshots. `public/images/printflow-logo.svg` is a hand-made stand-in used by
-the reference screens. The live site uses a simple icon mark (print icon with a CMYK underline) in `layout.js`.
-A real logo is still needed (see open questions).
+The live site uses an icon mark (print icon in a tonal rounded square) in `layout.js`. A real logo is still needed
+(see open questions).

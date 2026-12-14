@@ -11,7 +11,7 @@ if (initLayout()) {
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-8">
         ${cols.map((c, i) => `
           <section class="card flex flex-col min-h-[180px]">
-            <div class="px-3 py-2 border-b border-outline-variant flex items-center justify-between border-t-[3px] ${['border-t-cmyk-cyan', 'border-t-cmyk-magenta', 'border-t-cmyk-yellow', 'border-t-cmyk-key'][i % 4]} rounded-t-lg">
+            <div class="px-3 py-2 border-b border-outline-variant flex items-center justify-between border-t-[3px] ${['border-t-accent-blue', 'border-t-accent-magenta', 'border-t-accent-violet', 'border-t-accent-cyan'][i % 4]} rounded-t-lg">
               <h2 class="font-label-md text-label-md uppercase">${i + 1}. ${esc(c.name)}</h2><span class="chip chip-muted">${c.jobs.length}</span>
             </div>
             <div class="p-2 space-y-2 flex-1">

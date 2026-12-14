@@ -17,7 +17,6 @@ const SCREEN_NAMES = {
   ],
 };
 const screens = Object.entries(SCREEN_NAMES).flatMap(([dev, names]) => names.map((n) => `public/screens/${dev}/${n}.html`));
-const screenshots = Object.values(SCREEN_NAMES).flat().map((n) => `public/screenshots/${n}.png`);
 
 // The responsive website (customer site + admin console).
 const sitePages = [
@@ -28,9 +27,7 @@ const sitePages = [
 ];
 
 const requiredRefs = [
-  '.stitch/import/design-system.md',
-  '.stitch/import/theme.json',
-  '.stitch/import/project.json',
+  'design-source/material3-design-system.md',
   'public/js/tw-config.js',
   'public/css/site.css',
   ...sitePages.filter((p) => p !== 'design.html'),
@@ -40,7 +37,7 @@ let failed = 0;
 const fail = (msg) => { failed++; console.error(`FAIL  ${msg}`); };
 const ok = (msg) => console.log(`ok    ${msg}`);
 
-for (const rel of [...screens, ...screenshots, ...requiredRefs]) {
+for (const rel of [...screens, ...requiredRefs]) {
   const abs = join(root, rel);
   if (!existsSync(abs)) { fail(`missing: ${rel}`); continue; }
   const size = statSync(abs).size;
@@ -48,18 +45,8 @@ for (const rel of [...screens, ...screenshots, ...requiredRefs]) {
   ok(`${rel} (${size} bytes)`);
 }
 
-for (const rel of screenshots) {
-  const abs = join(root, rel);
-  if (!existsSync(abs)) continue;
-  const buf = readFileSync(abs);
-  const isPng = buf.length > 8 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
-  if (!isPng) fail(`not a valid PNG (corrupt download): ${rel}`);
-  else ok(`PNG integrity: ${rel}`);
-}
-
-// Auth-gated Stitch asset: only loads in a signed-in Google browser session;
-// broken even in Stitch's own screenshots. Kept as the original remote URL.
-const ALLOWED_REMOTE = 'lh3.googleusercontent.com/aida/';
+// Reference screens are the Stitch export as delivered; their images load from Google's image host.
+const ALLOWED_REMOTE = 'lh3.googleusercontent.com/';
 
 for (const rel of screens) {
   const abs = join(root, rel);
@@ -67,11 +54,11 @@ for (const rel of screens) {
   const html = readFileSync(abs, 'utf8');
   if (!/<\/html>\s*$/i.test(html.trim())) fail(`unterminated document: ${rel}`);
   if (!html.includes('cdn.tailwindcss.com')) fail(`tailwind config missing: ${rel}`);
-  if (!html.includes('Times New Roman')) fail(`design typography missing: ${rel}`);
+  if (!html.includes('Outfit')) fail(`design typography (Outfit) missing: ${rel}`);
   if (!html.includes('darkMode')) fail(`theme (dark mode) config missing: ${rel}`);
   const remoteImgs = [...html.matchAll(/<img[^>]+src="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
   for (const src of remoteImgs) {
-    if (src.includes(ALLOWED_REMOTE)) console.log(`warn  ${rel} auth-gated remote logo (expected): ${src.slice(0, 60)}...`);
+    if (src.includes(ALLOWED_REMOTE)) console.log(`warn  ${rel} remote Stitch image (reference only): ${src.slice(0, 60)}...`);
     else fail(`${rel} unexpected remote image: ${src}`);
   }
   const localImgs = [...html.matchAll(/<img[^>]+src="(\/[^"]+)"/g)].map((m) => m[1]);
@@ -93,11 +80,12 @@ for (const rel of sitePages.filter((p) => p !== 'design.html')) {
   else ok(`site page ${rel}`);
 }
 
-const cmyk = ['#219bc3', '#d9476b', '#f5d21b', '#1b2427'];
-const theme = readFileSync(join(root, '.stitch/import/theme.json'), 'utf8').toLowerCase();
-for (const color of cmyk) {
-  if (!theme.includes(color)) fail(`CMYK token missing from theme.json: ${color}`);
-  else ok(`CMYK token present: ${color}`);
+// Material 3 tokens: primary #0B57D0 (light) / #A8C7FA (dark), and the M3 type families.
+const css = readFileSync(join(root, 'public/css/site.css'), 'utf8');
+const tw = readFileSync(join(root, 'public/js/tw-config.js'), 'utf8');
+for (const [label, ok_] of [['primary #0B57D0', css.includes('--c-primary: 11 87 208')], ['dark primary #A8C7FA', css.includes('--c-primary: 168 199 250')],
+  ['Outfit display font', tw.includes('Outfit')], ['Roboto body font', tw.includes('Roboto')], ['Roboto Mono label font', tw.includes('Roboto Mono')]]) {
+  if (!ok_) fail(`M3 token missing: ${label}`); else ok(`M3 token present: ${label}`);
 }
 
 const imagesDir = join(root, 'public/images');

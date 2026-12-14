@@ -13,7 +13,7 @@ function render() {
   const list = PRODUCTS.filter((p) => (cat === 'All' || p.category === cat) && (!q || `${p.name} ${p.description} ${p.category}`.toLowerCase().includes(q)));
   $('#grid').innerHTML = list.map(productCard).join('');
   $('#empty').classList.toggle('hidden', list.length > 0);
-  $('#filters').innerHTML = cats.map((c) => `<button type="button" role="tab" aria-selected="${c === cat}" data-cat="${esc(c)}" class="shrink-0 px-3 py-1.5 rounded border font-label-md text-label-md uppercase ${c === cat ? 'border-primary text-primary bg-primary/10' : 'border-outline-variant text-on-surface-variant hover:text-on-surface'}">${esc(c)}${c === 'All' ? ` (${PRODUCTS.length})` : ''}</button>`).join('');
+  $('#filters').innerHTML = cats.map((c) => `<button type="button" role="tab" aria-selected="${c === cat}" data-cat="${esc(c)}" class="shrink-0 px-3 py-1.5 rounded-full border text-body-sm font-medium ${c === cat ? 'border-transparent bg-primary-container text-on-primary-container' : 'border-outline-variant text-on-surface-variant hover:text-on-surface'}">${esc(c)}${c === 'All' ? ` (${PRODUCTS.length})` : ''}</button>`).join('');
 }
 $('#filters').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; render(); } });
 $('#search').addEventListener('input', render);

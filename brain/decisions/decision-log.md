@@ -4,6 +4,8 @@ Add new decisions at the top. Format: date · decision · why · source.
 
 | Date | Decision | Why | Source |
 | --- | --- | --- | --- |
+| 2026-12-14 | Visual polish "mix all": keep M3 structure and blue, add ROG-style dark cinematic bands, energy gradient (blue → violet → red), angled accents and premium motion. | User asked for ROG-level polish and chose "mix all" of M3 / ROG / dark-premium. | User, in chat |
+| 2026-12-14 | Redesign to **Material Design 3** from the user's updated Stitch export: Google Blue `#0B57D0`, Outfit/Roboto/Roboto Mono, rounded cards, pill buttons. Desktop gets a top app bar (admin too, no sidebar); phones and tablets get a bottom navigation bar. | User updated the UI in Stitch and asked for all pages to follow it. | User, in chat |
 | 2026-11-24 | Hosting: **Vercel** static hosting for the Vite build; code in GitHub at `github.com/Project-Alpha-7/Project-SPPMS` (`main` branch, auto-deploy on push). | Free student tier, HTTPS, git integration, default `*.vercel.app` domain for the platform QR. Settles the hosting open question. | User request (chat) |
 | 2026-11-24 | Customer side is a **responsive website** (PC, tablet, phone), not a mobile-app layout. Professional shared header and footer. Admin reachable at `/admin/` and linked from the footer. | User request | User, in chat |
 | 2026-11-24 | Frontend built as a Vite multi-page site with vanilla JS modules and Tailwind (CDN), reusing the Stitch tokens. No React yet. | Fastest way to a working, responsive prototype on top of the Stitch HTML/Tailwind output. Moving to React is optional (see open questions). | Implementation choice |

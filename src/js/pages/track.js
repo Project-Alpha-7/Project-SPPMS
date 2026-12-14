@@ -44,7 +44,7 @@ function render() {
         </div>
         <div class="mb-6">
           <div class="flex justify-between text-body-sm text-on-surface-variant mb-1"><span>Production progress</span><span>${done} of ${o.stages.length} stages</span></div>
-          <div class="h-2 bg-surface-container rounded overflow-hidden"><div class="h-full bg-primary" style="width:${pct}%"></div></div>
+          <div class="h-2 bg-surface-container rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full" style="width:${pct}%"></div></div>
         </div>
         ${['Submitted', 'Under Review', 'Modification Requested', 'Rejected', 'Cancelled'].includes(o.status) && done === 0
           ? `<p class="text-body-md text-on-surface-variant">Production starts once the press confirms your order.</p><div class="mt-6 opacity-60">${timeline(o.stages)}</div>`

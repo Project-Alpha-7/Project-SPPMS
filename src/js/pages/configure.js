@@ -2,6 +2,7 @@ import { initLayout, $, $$, esc, param } from '../layout.js';
 import { product, estimate, PRODUCTS } from '../store.js';
 import { breakdownTable, steps } from '../components.js';
 import { getDraft, saveDraft } from '../draft.js';
+import { tick } from '../motion.js';
 
 initLayout();
 $('#steps').innerHTML = steps(1);
@@ -31,7 +32,7 @@ const choice = (name, value, label, sub, checked, type = 'radio') => `
     <input type="${type}" name="${name}" value="${esc(value)}" class="sr-only peer" ${checked ? 'checked' : ''} />
     <span class="font-bold text-body-md text-on-surface">${esc(label)}</span>
     ${sub ? `<span class="text-body-sm text-on-surface-variant">${esc(sub)}</span>` : ''}
-    <span class="material-symbols-outlined absolute top-2 right-2 text-[18px] text-primary hidden peer-checked:block">check_circle</span>
+    <span class="material-symbols-outlined icon-fill tick-pop absolute top-2 right-2 text-[18px] text-primary" aria-hidden="true">check_circle</span>
   </label>`;
 const group = (title, inner, cols = 'grid-cols-2 sm:grid-cols-3') => `<fieldset><legend class="field-label">${title}</legend><div class="grid ${cols} gap-3">${inner}</div></fieldset>`;
 
@@ -57,7 +58,9 @@ function read() {
 }
 function update() {
   read();
+  const prev = $('[data-total]')?.textContent;
   $('#breakdown').innerHTML = breakdownTable(estimate(cfg));
+  if (prev && prev !== $('[data-total]')?.textContent) tick($('[data-total]'));
 }
 $('#cfg').addEventListener('change', update);
 $('#cfg').addEventListener('submit', (e) => {

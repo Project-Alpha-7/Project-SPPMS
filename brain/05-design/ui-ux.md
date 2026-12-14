@@ -11,8 +11,8 @@ A professional print-industry SaaS interface: clean, confident, functional and e
 - Amber: pending/attention
 - Red: errors, rejections, critical issues
 
-> The imported Stitch design system uses a CMYK-accent "Industrial Editorial Prepress" identity
-> instead. See [design-system.md](design-system.md). Which one wins is an open question.
+> Superseded: the site now uses the Material Design 3 system from the Stitch export (Google Blue, tonal surfaces,
+> Outfit/Roboto). It replaced the earlier CMYK "Industrial Editorial Prepress" identity. See [design-system.md](design-system.md).
 
 ## Responsive requirements
 - Customer ordering works well on mobile.

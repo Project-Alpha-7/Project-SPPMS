@@ -17,7 +17,7 @@ if (!o) {
       <div class="cmyk-strip"><span></span><span></span><span></span><span></span></div>
       <div class="p-6 md:p-10 grid gap-8 md:grid-cols-[minmax(0,1fr),auto] items-start">
         <div>
-          <span class="w-14 h-14 rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[32px]">check</span></span>
+          <span class="check-wrap relative inline-flex text-success" aria-hidden="true"><span class="burst"></span><span class="burst b2"></span><svg class="check-draw" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="36" cy="36" r="34" class="opacity-30" /><path d="M22 37 l10 10 l19 -21" /></svg></span>
           <h1 class="font-headline-xl-mobile text-headline-xl-mobile md:font-headline-xl md:text-headline-xl mt-4">Thank you, your order is submitted</h1>
           <p class="text-body-lg text-on-surface-variant mt-2">We've sent it to the press for review. Keep your Order ID to track progress.</p>
           <div class="mt-6 inline-flex flex-wrap items-center gap-3 p-4 rounded-lg border-[1.5px] border-primary bg-primary/5">

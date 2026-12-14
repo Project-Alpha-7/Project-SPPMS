@@ -13,7 +13,7 @@ function render() {
   const orders = myOrderNumbers().map(getOrder).filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const active = orders.filter((o) => !DONE.includes(o.status));
   const past = orders.filter((o) => DONE.includes(o.status));
-  $('#tabs').innerHTML = [['active', `Active (${active.length})`], ['past', `Past (${past.length})`]].map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-tab="${k}" class="px-4 py-2 rounded border font-label-md text-label-md uppercase ${k === tab ? 'border-primary text-primary bg-primary/10' : 'border-outline-variant text-on-surface-variant'}">${l}</button>`).join('');
+  $('#tabs').innerHTML = [['active', `Active (${active.length})`], ['past', `Past (${past.length})`]].map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-tab="${k}" class="px-4 py-2 rounded-full border text-body-sm font-medium ${k === tab ? 'border-transparent bg-primary-container text-on-primary-container' : 'border-outline-variant text-on-surface-variant'}">${l}</button>`).join('');
   const list = tab === 'active' ? active : past;
   $('#list').innerHTML = list.length ? list.map((o) => `
     <a href="/track.html?t=${encodeURIComponent(o.token)}" class="card p-5 hover:border-primary transition-colors block">

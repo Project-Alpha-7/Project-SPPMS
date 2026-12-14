@@ -6,22 +6,22 @@
   <title>Design Reference — Stitch Screens</title>
   <style>
     :root {
-      --cyan: #219bc3;
-      --magenta: #d9476b;
-      --yellow: #f5d21b;
-      --key-black: #1b2427;
+      --cyan: #0B57D0;
+      --magenta: #D01884;
+      --yellow: #7C3AED;
+      --key-black: #1F1F1F;
       --surface: #ffffff;
-      --canvas: #f5f5f2;
-      --text: #191d20;
-      --text-secondary: #686d70;
-      --border: #d5d7d6;
+      --canvas: #F8FAFD;
+      --text: #1F1F1F;
+      --text-secondary: #444746;
+      --border: #E0E3E7;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       background: var(--canvas);
       color: var(--text);
-      font-family: "Times New Roman", Times, serif;
+      font-family: Roboto, system-ui, sans-serif;
     }
     header {
       background: var(--surface);
@@ -45,7 +45,10 @@
       transition: border-color 0.15s ease;
     }
     .card:hover { border-color: var(--cyan); }
-    .card img { width: 100%; height: 220px; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid var(--border); }
+    .thumb { position: relative; height: 220px; overflow: hidden; border-bottom: 1px solid var(--border); background: #F8FAFD; }
+    .thumb iframe { position: absolute; top: 0; border: 0; pointer-events: none; transform-origin: top left; }
+    .thumb.desktop iframe { left: 0; width: 1280px; height: 800px; transform: scale(.3); }
+    .thumb.mobile iframe { left: 50%; width: 390px; height: 844px; transform: translateX(-50%) scale(.6); transform-origin: top center; }
     .card .body { padding: 1rem; }
     .card .title { font-size: 16px; font-weight: 700; margin: 0 0 0.5rem; }
     .badge {
@@ -79,56 +82,56 @@
     <h2>Desktop screens (8)</h2>
     <div class="grid">
       <a class="card" href="/screens/desktop/admin-dashboard-overview.html">
-        <img src="/screenshots/admin-dashboard-overview.png" alt="Admin Dashboard Overview" loading="lazy" />
+        <div class="thumb desktop"><iframe src="/screens/desktop/admin-dashboard-overview.html" title="Admin Dashboard Overview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
         <div class="body">
           <p class="title">Admin Dashboard Overview</p>
           <span class="badge desktop">Desktop · 1280</span>
         </div>
       </a>
       <a class="card" href="/screens/desktop/print-specification-preflight-order-tracking.html">
-        <img src="/screenshots/print-specification-preflight-order-tracking.png" alt="Print Specification Preflight Order Tracking" loading="lazy" />
+        <div class="thumb desktop"><iframe src="/screens/desktop/print-specification-preflight-order-tracking.html" title="Print Specification Preflight Order Tracking" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
         <div class="body">
           <p class="title">Print Specification Preflight Order Tracking</p>
           <span class="badge desktop">Desktop · 1280</span>
         </div>
       </a>
       <a class="card" href="/screens/desktop/printflow-os-admin-login.html">
-        <img src="/screenshots/printflow-os-admin-login.png" alt="PrintFlow OS — Admin Login" loading="lazy" />
+        <div class="thumb desktop"><iframe src="/screens/desktop/printflow-os-admin-login.html" title="PrintFlow OS — Admin Login" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
         <div class="body">
           <p class="title">PrintFlow OS — Admin Login</p>
           <span class="badge desktop">Desktop · 1280</span>
         </div>
       </a>
       <a class="card" href="/screens/desktop/printflow-os-inventory.html">
-        <img src="/screenshots/printflow-os-inventory.png" alt="PrintFlow OS — Inventory" loading="lazy" />
+        <div class="thumb desktop"><iframe src="/screens/desktop/printflow-os-inventory.html" title="PrintFlow OS — Inventory" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
         <div class="body">
           <p class="title">PrintFlow OS — Inventory</p>
           <span class="badge desktop">Desktop · 1280</span>
         </div>
       </a>
       <a class="card" href="/screens/desktop/printflow-os-order-management.html">
-        <img src="/screenshots/printflow-os-order-management.png" alt="PrintFlow OS — Order Management" loading="lazy" />
+        <div class="thumb desktop"><iframe src="/screens/desktop/printflow-os-order-management.html" title="PrintFlow OS — Order Management" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
         <div class="body">
           <p class="title">PrintFlow OS — Order Management</p>
           <span class="badge desktop">Desktop · 1280</span>
         </div>
       </a>
       <a class="card" href="/screens/desktop/printflow-os-payments.html">
-        <img src="/screenshots/printflow-os-payments.png" alt="PrintFlow OS — Payments" loading="lazy" />
+        <div class="thumb desktop"><iframe src="/screens/desktop/printflow-os-payments.html" title="PrintFlow OS — Payments" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
         <div class="body">
           <p class="title">PrintFlow OS — Payments</p>
           <span class="badge desktop">Desktop · 1280</span>
         </div>
       </a>
       <a class="card" href="/screens/desktop/printflow-os-reports.html">
-        <img src="/screenshots/printflow-os-reports.png" alt="PrintFlow OS — Reports" loading="lazy" />
+        <div class="thumb desktop"><iframe src="/screens/desktop/printflow-os-reports.html" title="PrintFlow OS — Reports" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
         <div class="body">
           <p class="title">PrintFlow OS — Reports</p>
           <span class="badge desktop">Desktop · 1280</span>
         </div>
       </a>
       <a class="card" href="/screens/desktop/production-workflow-digital-job-cards.html">
-        <img src="/screenshots/production-workflow-digital-job-cards.png" alt="Production Workflow Digital Job Cards" loading="lazy" />
+        <div class="thumb desktop"><iframe src="/screens/desktop/production-workflow-digital-job-cards.html" title="Production Workflow Digital Job Cards" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
         <div class="body">
           <p class="title">Production Workflow Digital Job Cards</p>
           <span class="badge desktop">Desktop · 1280</span>
@@ -139,56 +142,56 @@
     <h2>Mobile screens (8)</h2>
     <div class="grid">
       <a class="card" href="/screens/mobile/printflow-mobile-account-and-order-history.html">
-        <img src="/screenshots/printflow-mobile-account-and-order-history.png" alt="PrintFlow Mobile — Account And Order History" loading="lazy" />
+        <div class="thumb mobile"><iframe src="/screens/mobile/printflow-mobile-account-and-order-history.html" title="PrintFlow Mobile — Account And Order History" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
         <div class="body">
           <p class="title">PrintFlow Mobile — Account And Order History</p>
           <span class="badge mobile">Mobile · 390</span>
         </div>
       </a>
       <a class="card" href="/screens/mobile/printflow-mobile-artwork-upload.html">
-        <img src="/screenshots/printflow-mobile-artwork-upload.png" alt="PrintFlow Mobile — Artwork Upload" loading="lazy" />
+        <div class="thumb mobile"><iframe src="/screens/mobile/printflow-mobile-artwork-upload.html" title="PrintFlow Mobile — Artwork Upload" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
         <div class="body">
           <p class="title">PrintFlow Mobile — Artwork Upload</p>
           <span class="badge mobile">Mobile · 390</span>
         </div>
       </a>
       <a class="card" href="/screens/mobile/printflow-mobile-checkout.html">
-        <img src="/screenshots/printflow-mobile-checkout.png" alt="PrintFlow Mobile — Checkout" loading="lazy" />
+        <div class="thumb mobile"><iframe src="/screens/mobile/printflow-mobile-checkout.html" title="PrintFlow Mobile — Checkout" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
         <div class="body">
           <p class="title">PrintFlow Mobile — Checkout</p>
           <span class="badge mobile">Mobile · 390</span>
         </div>
       </a>
       <a class="card" href="/screens/mobile/printflow-mobile-home.html">
-        <img src="/screenshots/printflow-mobile-home.png" alt="PrintFlow Mobile — Home" loading="lazy" />
+        <div class="thumb mobile"><iframe src="/screens/mobile/printflow-mobile-home.html" title="PrintFlow Mobile — Home" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
         <div class="body">
           <p class="title">PrintFlow Mobile — Home</p>
           <span class="badge mobile">Mobile · 390</span>
         </div>
       </a>
       <a class="card" href="/screens/mobile/printflow-mobile-order-confirmation.html">
-        <img src="/screenshots/printflow-mobile-order-confirmation.png" alt="PrintFlow Mobile — Order Confirmation" loading="lazy" />
+        <div class="thumb mobile"><iframe src="/screens/mobile/printflow-mobile-order-confirmation.html" title="PrintFlow Mobile — Order Confirmation" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
         <div class="body">
           <p class="title">PrintFlow Mobile — Order Confirmation</p>
           <span class="badge mobile">Mobile · 390</span>
         </div>
       </a>
       <a class="card" href="/screens/mobile/printflow-mobile-order-tracking.html">
-        <img src="/screenshots/printflow-mobile-order-tracking.png" alt="PrintFlow Mobile — Order Tracking" loading="lazy" />
+        <div class="thumb mobile"><iframe src="/screens/mobile/printflow-mobile-order-tracking.html" title="PrintFlow Mobile — Order Tracking" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
         <div class="body">
           <p class="title">PrintFlow Mobile — Order Tracking</p>
           <span class="badge mobile">Mobile · 390</span>
         </div>
       </a>
       <a class="card" href="/screens/mobile/printflow-mobile-product-catalogue.html">
-        <img src="/screenshots/printflow-mobile-product-catalogue.png" alt="PrintFlow Mobile — Product Catalogue" loading="lazy" />
+        <div class="thumb mobile"><iframe src="/screens/mobile/printflow-mobile-product-catalogue.html" title="PrintFlow Mobile — Product Catalogue" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
         <div class="body">
           <p class="title">PrintFlow Mobile — Product Catalogue</p>
           <span class="badge mobile">Mobile · 390</span>
         </div>
       </a>
       <a class="card" href="/screens/mobile/printflow-mobile-product-configurator.html">
-        <img src="/screenshots/printflow-mobile-product-configurator.png" alt="PrintFlow Mobile — Product Configurator" loading="lazy" />
+        <div class="thumb mobile"><iframe src="/screens/mobile/printflow-mobile-product-configurator.html" title="PrintFlow Mobile — Product Configurator" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
         <div class="body">
           <p class="title">PrintFlow Mobile — Product Configurator</p>
           <span class="badge mobile">Mobile · 390</span>
