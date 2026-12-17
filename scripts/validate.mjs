@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PRODUCTS } from '../src/js/store.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -95,6 +96,13 @@ for (const [label, present] of [
   ['brand artwork', existsSync(join(root, 'public/images/inkora.png'))],
 ]) {
   if (!present) fail(`INKORA missing: ${label}`); else ok(`INKORA: ${label}`);
+}
+
+for (const p of PRODUCTS) {
+  const path = p.image && join(root, 'public', p.image);
+  if (!path || !existsSync(path) || !statSync(path).isFile() || statSync(path).size === 0) {
+    fail(`Missing catalogue image for ${p.id}`);
+  } else ok(`Product sample: ${p.image}`);
 }
 
 const imagesDir = join(root, 'public/images');

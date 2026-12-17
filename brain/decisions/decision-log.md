@@ -17,3 +17,4 @@ Add new decisions at the top. Format: date · decision · why · source.
 | 2026-11-24 | Tracking URLs use unguessable tokens, not sequential Job IDs | Tracking security | Blueprint §7.3 |
 | 2026-11-24 | Frontend tooling: Vite (already in repo). The recommended stack is React + Supabase (Option A). | Least custom backend for a short project | Blueprint §9.2; **stack not yet formally confirmed** |
 | 2026-12-17 | Add Netlify as a hosting option next to Vercel (`netlify.toml`: `npm run build`, publish `dist`, Node 22) | Static Vite site deploys the same on both | Either host works until the backend is added |
+| 2026-12-18 | Add 12 client-requested products (business books, registers, file covers, office pads, ID cards, photo frames, polaroids, albums) with drafted print options and demo rates | Client request; options follow common Indian print-shop practice until the client confirms | Open questions list the confirmations needed |

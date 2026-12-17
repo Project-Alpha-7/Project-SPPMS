@@ -1,4 +1,4 @@
-// Original sample artwork shared by the studio, product grid and order form.
+// Vector prints for the interactive paper guide.
 const repeat = (count, draw) => Array.from({ length: count }, (_, i) => draw(i)).join('');
 const artwork = {
   poster: `
@@ -36,14 +36,5 @@ export function printArt(id) {
 }
 
 export function productMedia(p) {
-  if (artwork[p.id]) {
-    return `<div class="print-preview"><div class="print-sheet">${printArt(p.id)}</div></div>`;
-  }
-  const objects = {
-    brochure: '<div class="fold">Atlas<span>Architecture<br>Annual</span></div>',
-    banner: '<div class="stand">Open<br>Studio<span>Art &amp; Design</span></div>',
-    custom: '<div class="parcel">Sora</div>',
-  };
-  if (objects[p.id]) return `<div class="print-preview" aria-hidden="true">${objects[p.id]}</div>`;
-  return `<img src="${p.image}" alt="" class="w-full h-full object-cover" loading="lazy" />`;
+  return `<img src="${p.image}" alt="" width="720" height="540" class="w-full h-full object-cover" loading="lazy" decoding="async" />`;
 }

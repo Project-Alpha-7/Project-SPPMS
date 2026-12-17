@@ -1,6 +1,6 @@
 // Reusable rendering helpers for customer and admin pages.
 import { esc, fmtDate, statusChip } from './layout.js';
-import { inr, estimate } from './store.js';
+import { inr, estimate, extrasChosen, qtyLabel } from './store.js';
 import { productMedia } from './prints.js';
 
 export function productCard(p) {
@@ -13,7 +13,7 @@ export function productCard(p) {
       <p class="text-body-md text-on-surface-variant mt-1.5 flex-1">${esc(p.description)}</p>
       <div class="mt-4 flex items-end justify-between gap-2">
         <div>
-          <div class="font-label-tech text-label-tech uppercase text-outline">${est ? `From · ${p.quantities[0]} pcs` : 'Pricing'}</div>
+          <div class="font-label-tech text-label-tech uppercase text-outline">${est ? `From · ${qtyLabel(p, p.quantities[0])}` : 'Pricing'}</div>
           <div class="font-headline-sm text-headline-sm text-primary">${est ? inr(est.total) : 'Quote on request'}</div>
         </div>
         <span class="product-go material-symbols-outlined" aria-hidden="true">north_east</span>
@@ -66,7 +66,7 @@ export function specList(o, p) {
   const mat = p.materials.find((m) => m.id === c.material);
   const fin = (c.finishes ?? []).map((id) => p.finishes.find((f) => f.id === id)?.label).filter(Boolean);
   const rows = [
-    ['Product', p.name], ['Quantity', `${Number(c.quantity).toLocaleString('en-IN')} pcs`], ['Size', c.size], ['Material', mat?.label],
+    ['Product', p.name], ['Quantity', qtyLabel(p, c.quantity)], ['Size', c.size], ...extrasChosen(p, c).map((x) => [x.label, x.value]), ['Material', mat?.label],
     ['Colour', c.colour], ...(p.sides ? [['Sides', c.sides]] : []), ['Printing method', c.method],
     ['Finishing', fin.length ? fin.join(', ') : 'None'], ...(c.notes ? [['Instructions', c.notes]] : []),
   ];

@@ -1,6 +1,6 @@
 // Shared admin building blocks.
 import { esc, fmtDate, statusChip } from '../layout.js';
-import { inr, orderValue } from '../store.js';
+import { inr, orderValue, qtyLabel } from '../store.js';
 
 const TONES = { cyan: 'border-t-accent-blue', magenta: 'border-t-accent-magenta', yellow: 'border-t-accent-violet', key: 'border-t-accent-cyan' };
 
@@ -27,7 +27,7 @@ export function ordersTable(orders, { selectable = false, compact = false } = {}
       <td class="py-3 px-3"><a href="/admin/order.html?id=${encodeURIComponent(o.number)}" class="font-bold text-primary hover:underline whitespace-nowrap">${esc(o.number)}</a>
         <div class="text-body-sm text-on-surface-variant whitespace-nowrap">${fmtDate(o.createdAt, true)}</div>${o.demo ? '<span class="demo-flag">demo</span>' : ''}</td>
       <td class="py-3 px-3"><div class="font-bold">${esc(o.customer.name)}</div>${compact ? '' : `<div class="text-body-sm text-on-surface-variant">${esc(o.customer.phone)}</div>`}</td>
-      <td class="py-3 px-3"><div>${esc(o.productName)}</div><div class="text-body-sm text-on-surface-variant">${Number(o.config.quantity).toLocaleString('en-IN')} pcs · ${esc(o.config.size)}</div></td>
+      <td class="py-3 px-3"><div>${esc(o.productName)}</div><div class="text-body-sm text-on-surface-variant">${qtyLabel(o.productId, o.config.quantity)} · ${esc(o.config.size)}</div></td>
       <td class="py-3 px-3">${statusChip(o.status)}</td>
       ${compact ? '' : `<td class="py-3 px-3">${statusChip(o.payment.status)}</td>`}
       <td class="py-3 px-3 text-right tabular-nums whitespace-nowrap">${inr(orderValue(o))}<div class="text-body-sm text-on-surface-variant">${o.confirmedTotal != null ? 'confirmed' : 'estimate'}</div></td>

@@ -1,5 +1,5 @@
 import { initLayout, $, esc, fmtDate, statusChip } from '../layout.js';
-import { getOrder, inr, orderValue } from '../store.js';
+import { getOrder, inr, orderValue, qtyLabel } from '../store.js';
 import { pageHeader } from '../components.js';
 import { myOrderNumbers } from '../draft.js';
 
@@ -21,7 +21,7 @@ function render() {
         <div><div class="font-label-tech text-label-tech uppercase text-outline">${fmtDate(o.createdAt)}</div><div class="font-title-md text-title-md mt-1 tracking-wide">${esc(o.number)}</div></div>
         ${statusChip(o.status)}
       </div>
-      <div class="mt-3 text-body-md text-on-surface-variant">${esc(o.productName)} · ${Number(o.config.quantity).toLocaleString('en-IN')} pcs</div>
+      <div class="mt-3 text-body-md text-on-surface-variant">${esc(o.productName)} · ${qtyLabel(o.productId, o.config.quantity)}</div>
       <div class="mt-4 flex items-center justify-between border-t border-outline-variant pt-3">
         <span class="text-body-sm text-on-surface-variant">${o.confirmedTotal != null ? 'Confirmed' : 'Estimate'}</span>
         <span class="font-bold">${inr(orderValue(o))}</span>

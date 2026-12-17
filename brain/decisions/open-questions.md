@@ -4,7 +4,9 @@ These need answers from the printing press or the mentor. Move each answer into
 [decision-log.md](decision-log.md) once settled.
 
 ## Requirements (Blueprint Stage 1)
-- [ ] Final product list. The prototype has all 8 (Visiting Card, Brochure, Flyer, Poster, Invitation, Sticker, Banner, Custom).
+- [ ] Final product list. Client added 12 products on 2026-12-18 (Bill Book, Receipt Book, Purchase Order Book, Attendance Register, Stock Register, Vouchers, File Cover, Office Pad, ID Card, Photo Frame, Polaroids, Photo Album); Visiting Card was already in. Do the original 7 (Flyer, Brochure, Poster, Invitation, Sticker, Banner, Custom) stay?
+- [ ] Client to confirm the print options drafted for the new products (sizes, copies per set, sets/pages/sheets per book, papers, finishes). They follow common Indian print-shop practice, not the client's own spec.
+- [ ] "Vouchers": office voucher books (cash/payment/debit/credit, as built) or gift/discount vouchers?
 - [ ] Which configuration fields apply to each product, and what are the allowed values? (Prototype values in `src/js/store.js` `PRODUCTS` are placeholders.)
 - [ ] Confirm the order statuses and production stages, or whether the press uses different names.
 - [ ] Customer/admin/staff permissions. Is the production staff role in the MVP?

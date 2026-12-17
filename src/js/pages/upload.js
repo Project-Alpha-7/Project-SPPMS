@@ -1,5 +1,5 @@
 import { initLayout, $, esc, param, toast } from '../layout.js';
-import { product, estimate, inr, getOrderByToken, replaceFiles } from '../store.js';
+import { product, estimate, inr, getOrderByToken, replaceFiles, qtyLabel } from '../store.js';
 import { steps } from '../components.js';
 import { getDraft, saveDraft } from '../draft.js';
 
@@ -36,14 +36,14 @@ if (fixOrder) {
   $('#steps').innerHTML = steps(2);
   $('#back').href = `/configure.html?product=${p.id}`;
 }
-if (p) $('#for-product').textContent = `${p.name} · ${Number(cfg.quantity).toLocaleString('en-IN')} pcs`;
+if (p) $('#for-product').textContent = `${p.name} · ${qtyLabel(cfg.productId, cfg.quantity)}`;
 
 function renderSummary() {
   if (!p) return;
   const est = fixOrder ? fixOrder.estimate : estimate(cfg);
   $('#summary').innerHTML = `<dl class="grid grid-cols-[auto,1fr] gap-x-4 gap-y-1.5">
     <dt class="text-on-surface-variant">Product</dt><dd>${esc(p.name)}</dd>
-    <dt class="text-on-surface-variant">Quantity</dt><dd>${Number(cfg.quantity).toLocaleString('en-IN')} pcs</dd>
+    <dt class="text-on-surface-variant">Quantity</dt><dd>${qtyLabel(cfg.productId, cfg.quantity)}</dd>
     <dt class="text-on-surface-variant">Size</dt><dd>${esc(cfg.size)}</dd>
     <dt class="text-on-surface-variant">Files</dt><dd>${files.length || 'None yet'}</dd></dl>`;
   $('#total').textContent = est.quoteOnly ? 'On request' : inr(est.total);

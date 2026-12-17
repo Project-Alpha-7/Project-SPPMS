@@ -23,16 +23,16 @@ const finish = (id, label, perUnit, flat = 0) => ({ id, label, perUnit, flat });
 // perUnit values are paise per piece. setup is a flat paise charge per order.
 export const PRODUCTS = [
   {
-    id: 'visiting-card', name: 'Visiting Card', category: 'Stationery', image: '/images/stitch-asset-04.jpg', icon: 'badge',
+    id: 'visiting-card', name: 'Visiting Card', category: 'Stationery', icon: 'badge', unit: ['card', 'cards'],
     description: 'Business cards on premium board, single or double sided, with lamination and corner options.',
-    sizes: ['90 × 54 mm', '85 × 55 mm', '90 × 50 mm'], quantities: [100, 250, 500, 1000, 2000],
+    sizes: ['90 × 54 mm', '89 × 51 mm (3.5 × 2 in)', '85 × 55 mm', '90 × 50 mm'], quantities: [100, 250, 500, 1000, 2000],
     materials: [{ id: 'art-card-300', label: 'Art Card 300 GSM', perUnit: 120 }, { id: 'art-card-350', label: 'Art Card 350 GSM', perUnit: 150 }, { id: 'textured-350', label: 'Textured 350 GSM', perUnit: 220 }],
     colours: ['Full Colour', 'Black only'], sides: true, methods: ['Digital', 'Offset'],
-    finishes: [finish('matte', 'Matte lamination', 60), finish('gloss', 'Gloss lamination', 60), finish('rounded', 'Rounded corners', 40), finish('spot-uv', 'Spot UV', 90, 30000)],
+    finishes: [finish('matte', 'Matte lamination', 60), finish('gloss', 'Gloss lamination', 60), finish('velvet', 'Velvet (soft-touch) lamination', 120), finish('rounded', 'Rounded corners', 40), finish('spot-uv', 'Spot UV', 90, 30000)],
     setup: 25000, printPerUnit: 80,
   },
   {
-    id: 'flyer', name: 'Flyer', category: 'Marketing', image: '/images/stitch-asset-06.jpg', icon: 'description',
+    id: 'flyer', name: 'Flyer', category: 'Marketing', icon: 'description',
     description: 'A4, A5 and DL flyers for promotions and events.',
     sizes: ['A4 (210 × 297 mm)', 'A5 (148 × 210 mm)', 'DL (99 × 210 mm)'], quantities: [250, 500, 1000, 2500, 5000],
     materials: [{ id: 'gloss-130', label: 'Gloss Art 130 GSM', perUnit: 90 }, { id: 'matte-170', label: 'Matte Art 170 GSM', perUnit: 130 }],
@@ -40,7 +40,7 @@ export const PRODUCTS = [
     finishes: [finish('none', 'No finishing', 0)], setup: 30000, printPerUnit: 110,
   },
   {
-    id: 'brochure', name: 'Brochure', category: 'Marketing', image: '/images/stitch-asset-05.jpg', icon: 'menu_book',
+    id: 'brochure', name: 'Brochure', category: 'Marketing', icon: 'menu_book',
     description: 'Folded brochures (bi-fold, tri-fold) and multi-page booklets.',
     sizes: ['A4 tri-fold', 'A4 bi-fold', 'A5 booklet (8 pp)'], quantities: [100, 250, 500, 1000],
     materials: [{ id: 'art-150', label: 'Art Paper 150 GSM', perUnit: 400 }, { id: 'art-170', label: 'Art Paper 170 GSM', perUnit: 480 }],
@@ -48,7 +48,7 @@ export const PRODUCTS = [
     finishes: [finish('folding', 'Folding / creasing', 150), finish('binding', 'Saddle-stitch binding', 600)], setup: 50000, printPerUnit: 600,
   },
   {
-    id: 'poster', name: 'Poster', category: 'Large Format', image: null, icon: 'image',
+    id: 'poster', name: 'Poster', category: 'Large Format', icon: 'image',
     description: 'A3 to A1 posters for retail, events and display.',
     sizes: ['A3', 'A2', 'A1'], quantities: [10, 25, 50, 100, 250],
     materials: [{ id: 'gloss-170', label: 'Gloss Art 170 GSM', perUnit: 1200 }, { id: 'satin-200', label: 'Satin 200 GSM', perUnit: 1600 }],
@@ -56,7 +56,7 @@ export const PRODUCTS = [
     finishes: [finish('none', 'No finishing', 0), finish('lamination', 'Matte lamination', 900)], setup: 20000, printPerUnit: 2500,
   },
   {
-    id: 'invitation', name: 'Invitation', category: 'Stationery', image: null, icon: 'mail',
+    id: 'invitation', name: 'Invitation', category: 'Stationery', icon: 'mail',
     description: 'Wedding, event and corporate invitation cards with envelopes.',
     sizes: ['5 × 7 in', 'A5', 'Square 6 × 6 in'], quantities: [50, 100, 250, 500],
     materials: [{ id: 'pearl-300', label: 'Pearl Board 300 GSM', perUnit: 1400 }, { id: 'textured-300', label: 'Textured 300 GSM', perUnit: 1200 }],
@@ -64,7 +64,7 @@ export const PRODUCTS = [
     finishes: [finish('foil', 'Gold foil stamping', 1800, 50000), finish('envelope', 'Matching envelope', 900)], setup: 40000, printPerUnit: 1500,
   },
   {
-    id: 'sticker', name: 'Sticker', category: 'Labels', image: '/images/stitch-asset-08.jpg', icon: 'label',
+    id: 'sticker', name: 'Sticker', category: 'Labels', icon: 'label',
     description: 'Paper and vinyl stickers, kiss-cut or die-cut to shape.',
     sizes: ['50 × 50 mm', '75 × 75 mm', '100 × 50 mm'], quantities: [100, 250, 500, 1000],
     materials: [{ id: 'paper', label: 'Paper sticker', perUnit: 150 }, { id: 'vinyl', label: 'Waterproof vinyl', perUnit: 400 }],
@@ -72,23 +72,142 @@ export const PRODUCTS = [
     finishes: [finish('kiss-cut', 'Kiss-cut', 100), finish('die-cut', 'Die-cut to shape', 200, 30000)], setup: 20000, printPerUnit: 200,
   },
   {
-    id: 'banner', name: 'Banner', category: 'Large Format', image: '/images/stitch-asset-09.jpg', icon: 'flag',
+    id: 'banner', name: 'Banner', category: 'Large Format', icon: 'flag',
     description: 'Flex banners and roll-up standees for shops and exhibitions.',
     sizes: ['2 × 3 ft', '3 × 6 ft', 'Roll-up 2.75 × 6.5 ft'], quantities: [1, 2, 5, 10],
     materials: [{ id: 'flex', label: 'Flex 340 GSM', perUnit: 40000 }, { id: 'star-flex', label: 'Star Flex 440 GSM', perUnit: 60000 }],
     colours: ['Full Colour'], sides: false, methods: ['Digital (large format)'],
     finishes: [finish('eyelets', 'Eyelets', 5000), finish('standee', 'Roll-up stand', 120000)], setup: 0, printPerUnit: 30000,
   },
+  // ---- Business books: printed formats in pads/books, priced per book (DEMO RATES) ----
+  ...[
+    ['bill-book', 'Bill Book', 'receipt_long', 'Cash and credit bill books with your shop name, GST number and terms printed on every leaf.'],
+    ['receipt-book', 'Receipt Book', 'receipt', 'Money receipt books for payments received, with serial numbers and a copy for your records.'],
+    ['purchase-order-book', 'Purchase Order Book', 'shopping_cart', 'Purchase order books with item table, supplier details and signature boxes.'],
+    ['voucher', 'Vouchers', 'request_quote', 'Cash, payment, debit and credit voucher books for office accounts.'],
+  ].map(([id, name, icon, description]) => ({
+    id, name, category: 'Business Books', icon, unit: ['book', 'books'], description,
+    sizes: ['A5 (148 × 210 mm)', 'A4 (210 × 297 mm)', 'A6 (105 × 148 mm)', '1/3 A4 (99 × 210 mm)'],
+    sizeFactors: { 'A4 (210 × 297 mm)': 1.8, 'A6 (105 × 148 mm)': 0.6, '1/3 A4 (99 × 210 mm)': 0.7 },
+    quantities: [5, 10, 25, 50, 100],
+    materials: [
+      { id: 'maplitho-60', label: 'Maplitho 60 GSM with carbon sheets', perUnit: 5000 },
+      { id: 'ncr', label: 'Carbonless (NCR) paper', perUnit: 8500 },
+    ],
+    extras: [
+      { id: 'copies', label: 'Copies per set', options: [['Original only', 1], ['Duplicate (2 copies)', 1.9], ['Triplicate (3 copies)', 2.8]] },
+      { id: 'sets', label: 'Sets per book', options: [['50 sets', 1], ['100 sets', 1.9]] },
+    ],
+    colours: ['Black only', 'Two colour', 'Full Colour'], colourFactors: { 'Two colour': 0.8 }, sides: false, methods: ['Offset', 'Digital'],
+    finishes: [
+      finish('numbering', 'Serial numbering', 1200), finish('perforation', 'Perforation for tear-off', 600),
+      finish('hard-cover', 'Hard cover binding', 2500), finish('copy-colours', 'Coloured copy sheets (white / pink / yellow)', 800),
+    ],
+    setup: 30000, printPerUnit: 3500,
+  })),
+  // ---- Registers ----
+  ...[
+    ['attendance-register', 'Attendance Register', 'how_to_reg', 'Monthly attendance registers for staff or students, ruled with name, date and signature columns.'],
+    ['stock-register', 'Stock Register', 'inventory_2', 'Stock and inventory registers with opening, receipt, issue and balance columns.'],
+  ].map(([id, name, icon, description]) => ({
+    id, name, category: 'Registers', icon, unit: ['register', 'registers'], description,
+    sizes: ['Foolscap (8.5 × 13.5 in)', 'A4 (210 × 297 mm)', 'Long (8.5 × 17 in)'],
+    sizeFactors: { 'Long (8.5 × 17 in)': 1.3 },
+    quantities: [1, 5, 10, 25, 50],
+    materials: [{ id: 'maplitho-70', label: 'Maplitho 70 GSM', perUnit: 9000 }, { id: 'maplitho-80', label: 'Maplitho 80 GSM', perUnit: 11000 }],
+    extras: [{ id: 'pages', label: 'Pages per register', options: [['100 pages', 1], ['200 pages', 1.9], ['300 pages', 2.8], ['400 pages', 3.7]] }],
+    colours: ['Black only', 'Two colour'], colourFactors: { 'Two colour': 0.8 }, sides: false, methods: ['Offset'],
+    finishes: [finish('hard-bound', 'Hard bound (cloth spine)', 6000), finish('page-numbers', 'Page numbering', 1500), finish('index', 'Index pages', 2000)],
+    setup: 25000, printPerUnit: 6000,
+  })),
   {
-    id: 'custom', name: 'Custom Printing', category: 'Custom', image: '/images/stitch-asset-07.jpg', icon: 'design_services',
+    id: 'file-cover', name: 'File Cover', category: 'Stationery', icon: 'folder', unit: ['cover', 'covers'],
+    description: 'Printed file covers and folders for offices, schools and hospitals, with an optional pocket.',
+    sizes: ['Foolscap (9 × 14 in)', 'A4 folder (9.5 × 12.5 in)'], quantities: [100, 250, 500, 1000],
+    materials: [{ id: 'kraft-300', label: 'Kraft Board 300 GSM', perUnit: 900 }, { id: 'art-card-300f', label: 'Art Card 300 GSM', perUnit: 1100 }, { id: 'duplex-350', label: 'Duplex Board 350 GSM', perUnit: 1000 }],
+    colours: ['Full Colour', 'Black only'], sides: true, methods: ['Offset', 'Digital'],
+    finishes: [finish('matte-fc', 'Matte lamination', 500), finish('pocket', 'Die-cut inner pocket', 600, 30000), finish('file-clip', 'File clip / lace', 400)],
+    setup: 30000, printPerUnit: 700,
+  },
+  {
+    id: 'office-pad', name: 'Office Pad', category: 'Stationery', icon: 'note_alt', unit: ['pad', 'pads'],
+    description: 'Letterhead and memo pads, glued at the top with a board backing.',
+    sizes: ['A4 (210 × 297 mm)', 'A5 (148 × 210 mm)', 'A6 (105 × 148 mm)'],
+    sizeFactors: { 'A4 (210 × 297 mm)': 1.8, 'A6 (105 × 148 mm)': 0.6 }, quantities: [10, 25, 50, 100],
+    materials: [{ id: 'maplitho-70p', label: 'Maplitho 70 GSM', perUnit: 3000 }, { id: 'bond-90', label: 'Bond Paper 90 GSM', perUnit: 5500 }],
+    extras: [{ id: 'sheets', label: 'Sheets per pad', options: [['50 sheets', 1], ['100 sheets', 1.9]] }],
+    colours: ['Full Colour', 'Black only'], sides: false, methods: ['Offset', 'Digital'],
+    finishes: [finish('board-back', 'Hard board backing', 800)],
+    setup: 25000, printPerUnit: 2500,
+  },
+  {
+    id: 'id-card', name: 'ID Card', category: 'Stationery', icon: 'id_card', unit: ['card', 'cards'],
+    description: 'Staff and student PVC ID cards in the standard card size. Send names and photos in one PDF with your artwork.',
+    sizes: ['Standard CR80 (85.6 × 54 mm)'], quantities: [10, 25, 50, 100, 250, 500],
+    materials: [{ id: 'pvc', label: 'PVC card 0.76 mm', perUnit: 3000 }, { id: 'laminated-paper', label: 'Laminated paper card', perUnit: 1200 }],
+    extras: [{ id: 'orientation', label: 'Orientation', options: [['Vertical (portrait)', 1], ['Horizontal (landscape)', 1]] }],
+    colours: ['Full Colour'], sides: true, methods: ['Digital (PVC card printer)'],
+    finishes: [finish('slot', 'Slot punch for clip', 200), finish('lanyard', 'Printed lanyard', 3500), finish('holder', 'Plastic card holder', 1000)],
+    setup: 20000, printPerUnit: 1500,
+  },
+  // ---- Photo products ----
+  {
+    id: 'photo-frame', name: 'Photo Frame', category: 'Photo Products', icon: 'filter_frames', unit: ['frame', 'frames'],
+    description: 'Your photo printed and framed, ready to hang or stand on a desk.',
+    sizes: ['4 × 6 in', '5 × 7 in', '8 × 10 in', '8 × 12 in', '12 × 18 in'],
+    sizeFactors: { '5 × 7 in': 1.4, '8 × 10 in': 2.4, '8 × 12 in': 2.8, '12 × 18 in': 5 }, quantities: [1, 2, 5, 10, 25],
+    materials: [{ id: 'synthetic-wood', label: 'Synthetic wood frame with glass', perUnit: 15000 }, { id: 'acrylic', label: 'Acrylic frame', perUnit: 20000 }, { id: 'canvas', label: 'Canvas wrap (no glass)', perUnit: 25000 }],
+    colours: ['Full Colour'], sides: false, methods: ['Photo print'],
+    finishes: [finish('mount', 'Mount board border', 4000), finish('stand', 'Table stand back', 2000), finish('gift-wrap', 'Gift wrap', 3000)],
+    setup: 0, printPerUnit: 5000,
+  },
+  {
+    id: 'polaroid', name: 'Polaroids', category: 'Photo Products', icon: 'photo_library', unit: ['print', 'prints'],
+    description: 'Polaroid-style prints with the classic white border. Add a caption under each photo.',
+    sizes: ['Classic (3.5 × 4.2 in)', 'Mini (2.1 × 3.4 in)', 'Square (3.5 × 3.5 in)'],
+    sizeFactors: { 'Mini (2.1 × 3.4 in)': 0.7 }, quantities: [10, 20, 30, 50, 100],
+    materials: [{ id: 'gloss-photo', label: 'Glossy photo paper 260 GSM', perUnit: 800 }, { id: 'matte-photo', label: 'Matte photo paper 260 GSM', perUnit: 800 }],
+    colours: ['Full Colour', 'Black only'], sides: false, methods: ['Photo print'],
+    finishes: [finish('captions', 'Printed captions', 300), finish('pegs', 'Mini pegs and string', 200, 9900), finish('box', 'Gift box', 0, 14900)],
+    setup: 0, printPerUnit: 1200,
+  },
+  {
+    id: 'photo-album', name: 'Photo Album', category: 'Photo Products', icon: 'auto_stories', unit: ['album', 'albums'],
+    description: 'Printed photo books and wedding albums. The press lays out your photos and sends a proof first.',
+    sizes: ['8 × 12 in', '10 × 10 in', '12 × 18 in', '12 × 36 in (open spread)'],
+    sizeFactors: { '10 × 10 in': 1.1, '12 × 18 in': 1.8, '12 × 36 in (open spread)': 2.6 }, quantities: [1, 2, 3, 5, 10],
+    materials: [{ id: 'lustre', label: 'Lustre photo paper', perUnit: 120000 }, { id: 'nt', label: 'Non-tearable (NT) sheets', perUnit: 150000 }, { id: 'layflat', label: 'Layflat photo pages', perUnit: 220000 }],
+    extras: [{ id: 'pages', label: 'Pages', options: [['20 pages', 1], ['30 pages', 1.45], ['40 pages', 1.9], ['60 pages', 2.8]] }],
+    colours: ['Full Colour'], sides: false, methods: ['Photo print'],
+    finishes: [finish('leatherette', 'Leatherette hard cover', 60000), finish('acrylic-cover', 'Acrylic photo cover', 90000), finish('album-box', 'Album box / bag', 80000)],
+    setup: 0, printPerUnit: 80000,
+  },
+  {
+    id: 'custom', name: 'Custom Printing', category: 'Custom', icon: 'design_services',
     description: 'Packaging, boxes or anything else. Tell us what you need and the press will quote.',
     sizes: ['Custom size'], quantities: [50, 100, 250, 500, 1000],
     materials: [{ id: 'to-confirm', label: 'To be confirmed with press', perUnit: 0 }],
     colours: ['Full Colour', 'Pantone / spot'], sides: false, methods: ['To be confirmed'],
     finishes: [], setup: 0, printPerUnit: 0, quoteOnly: true,
   },
-];
+].map(p => ({ ...p, image: `/products/${p.id}.jpg` }));
 export const product = (id) => PRODUCTS.find((p) => p.id === id);
+
+// Product-specific option groups (extras). cfg.extras maps group id -> chosen option label.
+export function extrasChosen(p, cfg) {
+  return (p.extras ?? []).map((g) => {
+    const opt = g.options.find(([label]) => label === cfg.extras?.[g.id]) ?? g.options[0];
+    return { id: g.id, label: g.label, value: opt[0], factor: opt[1] };
+  });
+}
+
+// "1 book", "25 books", "1,000 cards". Takes a product (or id) so order displays use the right unit.
+export function qtyLabel(pOrId, q) {
+  const p = typeof pOrId === 'string' ? product(pOrId) : pOrId;
+  const [one, many] = p?.unit ?? ['pc', 'pcs'];
+  const n = Number(q) || 0;
+  return `${n.toLocaleString('en-IN')} ${n === 1 ? one : many}`;
+}
 
 export const DELIVERY_CHARGE = 8000; // ₹80 flat demo delivery charge
 export const GST_RATE = 0.18;
@@ -99,13 +218,17 @@ export function estimate(cfg) {
   const q = Number(cfg.quantity) || 0;
   const mat = p.materials.find((m) => m.id === cfg.material) ?? p.materials[0];
   const sidesFactor = p.sides && cfg.sides === 'Double' ? 1.6 : 1;
-  const colourFactor = cfg.colour === 'Black only' ? 0.6 : 1;
+  const colourFactor = p.colourFactors?.[cfg.colour] ?? (cfg.colour === 'Black only' ? 0.6 : 1);
+  // Size and extra options (copies per set, pages, sheets...) scale the per-unit material and print cost.
+  const sizeFactor = p.sizeFactors?.[cfg.size] ?? 1;
+  const extraFactor = extrasChosen(p, cfg).reduce((f, x) => f * x.factor, 1);
+  const unitFactor = sizeFactor * extraFactor;
   const tier = q >= 1000 ? 0.8 : q >= 500 ? 0.9 : 1; // volume discount
   const lines = [];
   const add = (label, amount) => { if (amount) lines.push({ label, amount: Math.round(amount) }); };
   add('Base / setup charge', p.setup);
-  add(`Material: ${mat.label}`, mat.perUnit * q * tier);
-  add(`Printing (${cfg.colour ?? p.colours[0]}${p.sides ? `, ${cfg.sides ?? 'Single'} sided` : ''})`, p.printPerUnit * q * sidesFactor * colourFactor * tier);
+  add(`Material: ${mat.label}`, mat.perUnit * q * unitFactor * tier);
+  add(`Printing (${cfg.colour ?? p.colours[0]}${p.sides ? `, ${cfg.sides ?? 'Single'} sided` : ''})`, p.printPerUnit * q * unitFactor * sidesFactor * colourFactor * tier);
   for (const fid of cfg.finishes ?? []) {
     const f = p.finishes.find((x) => x.id === fid);
     if (f) add(`Finishing: ${f.label}`, f.perUnit * q + f.flat);

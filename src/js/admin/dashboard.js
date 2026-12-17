@@ -1,6 +1,6 @@
 import QRCode from 'qrcode';
 import { initLayout, $, esc, fmtDate, statusChip } from '../layout.js';
-import { listOrders, listInventory, inr, orderValue, paidAmount } from '../store.js';
+import { listOrders, listInventory, inr, orderValue, paidAmount, qtyLabel } from '../store.js';
 import { kpi, sectionCard, ordersTable } from './common.js';
 
 if (initLayout()) {
@@ -41,7 +41,7 @@ if (initLayout()) {
       ${sectionCard('Active jobs', upcoming.length ? `<ul class="divide-y divide-outline-variant">${upcoming.map((o) => `
         <li class="py-3 flex flex-wrap gap-3 items-center justify-between">
           <a class="font-bold text-primary" href="/admin/order.html?id=${encodeURIComponent(o.number)}">${esc(o.number)}</a>
-          <span class="flex-1 min-w-[160px]">${esc(o.productName)} · ${Number(o.config.quantity).toLocaleString('en-IN')} pcs</span>
+          <span class="flex-1 min-w-[160px]">${esc(o.productName)} · ${qtyLabel(o.productId, o.config.quantity)}</span>
           <span class="text-body-sm text-on-surface-variant">Requested: ${o.delivery.date ? fmtDate(o.delivery.date) : 'no date'}</span>
           ${statusChip(o.status)}
         </li>`).join('')}</ul>` : '<p class="text-body-md text-on-surface-variant">No active jobs.</p>')}

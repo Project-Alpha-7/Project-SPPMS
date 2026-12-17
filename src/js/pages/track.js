@@ -1,5 +1,5 @@
 import { initLayout, $, esc, param, fmtDate, statusChip } from '../layout.js';
-import { getOrder, getOrderByToken, inr, orderValue } from '../store.js';
+import { getOrder, getOrderByToken, inr, orderValue, qtyLabel } from '../store.js';
 import { timeline, pageHeader } from '../components.js';
 
 initLayout();
@@ -54,7 +54,7 @@ function render() {
         <div class="card p-5">
           <dl class="grid grid-cols-[auto,1fr] gap-x-4 gap-y-2 text-body-md">
             <dt class="text-on-surface-variant">Product</dt><dd>${esc(o.productName)}</dd>
-            <dt class="text-on-surface-variant">Quantity</dt><dd>${Number(o.config.quantity).toLocaleString('en-IN')} pcs</dd>
+            <dt class="text-on-surface-variant">Quantity</dt><dd>${qtyLabel(o.productId, o.config.quantity)}</dd>
             <dt class="text-on-surface-variant">Ordered</dt><dd>${fmtDate(o.createdAt)}</dd>
             <dt class="text-on-surface-variant">${o.confirmedTotal != null ? 'Confirmed quote' : 'Estimate'}</dt><dd>${o.estimate.quoteOnly && o.confirmedTotal == null ? 'Awaiting quote' : inr(orderValue(o))}</dd>
             <dt class="text-on-surface-variant">Payment</dt><dd>${statusChip(o.payment.status)}</dd>

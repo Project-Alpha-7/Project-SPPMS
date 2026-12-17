@@ -1,7 +1,7 @@
 import { initLayout, $, esc, param, fmtDate, statusChip, toast } from '../layout.js';
 import {
   getOrder, product, setStatus, updateStage, setQuote, addNote, recordPayment, inr, orderValue, paidAmount,
-  STAGE_STATUSES, PAYMENT_METHODS,
+  STAGE_STATUSES, PAYMENT_METHODS, extrasChosen, qtyLabel,
 } from '../store.js';
 import { breakdownTable, timeline, specList } from '../components.js';
 import { sectionCard } from './common.js';
@@ -27,7 +27,7 @@ function jobCard(o, p) {
       <div class="text-right" style="font-size:12px">Printed ${fmtDate(new Date().toISOString(), true)}<br/>Status: ${esc(o.status)}</div>
     </div>
     <table class="w-full mt-4" style="font-size:14px;border-collapse:collapse">
-      ${[['Customer (internal)', `${o.customer.name} · ${o.customer.phone}`], ['Product', p.name], ['Quantity', `${o.config.quantity} pcs`], ['Size', o.config.size],
+      ${[['Customer (internal)', `${o.customer.name} · ${o.customer.phone}`], ['Product', p.name], ['Quantity', qtyLabel(p, o.config.quantity)], ['Size', o.config.size], ...extrasChosen(p, o.config).map((x) => [x.label, x.value]),
         ['Material / GSM', p.materials.find((m) => m.id === o.config.material)?.label], ['Colour / sides', `${o.config.colour}${p.sides ? ` · ${o.config.sides} sided` : ''}`],
         ['Printing method', o.config.method], ['Finishing', fin.join(', ') || 'None'], ['Approved artwork', o.files.map((f) => f.name).join(', ')],
         ['Requested date', o.delivery.date ? fmtDate(o.delivery.date) : 'Not specified'], ['Handover', o.delivery.method === 'delivery' ? `Delivery · PIN ${o.delivery.pin}` : 'Pickup'],
@@ -76,7 +76,7 @@ if (initLayout()) {
         <div class="p-5 flex flex-col xl:flex-row gap-4 xl:items-center justify-between">
           <div>
             <div class="flex flex-wrap items-center gap-3"><h2 class="font-headline-lg text-headline-lg tracking-wide">${esc(o.number)}</h2>${statusChip(o.status)}${o.demo ? '<span class="demo-flag">demo order</span>' : ''}</div>
-            <p class="text-body-md text-on-surface-variant mt-1">${esc(o.productName)} · ${Number(o.config.quantity).toLocaleString('en-IN')} pcs · submitted ${fmtDate(o.createdAt, true)}</p>
+            <p class="text-body-md text-on-surface-variant mt-1">${esc(o.productName)} · ${qtyLabel(o.productId, o.config.quantity)} · submitted ${fmtDate(o.createdAt, true)}</p>
           </div>
           <div class="flex flex-wrap gap-2">${actions}</div>
         </div>

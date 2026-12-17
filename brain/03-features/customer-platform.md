@@ -7,6 +7,14 @@ works · supported file formats · contact info · **Track an existing order** �
 
 ## Product catalogue
 Starting products: Visiting Card · Brochure · Flyer · Poster · Invitation · Sticker · Banner · Custom Printing.
+
+Added 2026-12-18 at the client's request (options drafted, awaiting client confirmation):
+- **Business Books** (Bill Book, Receipt Book, Purchase Order Book, Vouchers): A4/A5/A6/⅓ A4; copies per set (original, duplicate, triplicate); 50 or 100 sets per book; carbon or carbonless (NCR) paper; serial numbering, perforation, hard cover, coloured copy sheets. Sold per book.
+- **Registers** (Attendance, Stock): Foolscap/A4/Long; 100–400 pages; Maplitho 70/80 GSM; hard bound, page numbering, index pages.
+- **Stationery** (File Cover, Office Pad, ID Card): file covers in Foolscap/A4 board with pocket; pads of 50/100 sheets; PVC ID cards in CR80 size with slot punch, lanyard, holder.
+- **Photo Products** (Photo Frame, Polaroids, Photo Album): size-based pricing (4×6 in to 12×18 in), frame/paper types, album pages 20–60 and covers.
+
+Data model: a product can carry `unit` (book, register, pad…), `sizeFactors` and `colourFactors` (price multipliers) and `extras` (extra option groups such as copies per set, each option with a price factor). The chosen extras are stored in `config.extras`.
 Each product has a description, an optional sample image, available sizes, materials, finishing options and
 a pricing configuration.
 

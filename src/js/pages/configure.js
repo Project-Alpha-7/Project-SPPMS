@@ -1,5 +1,5 @@
 import { initLayout, $, $$, esc, param } from '../layout.js';
-import { product, estimate, PRODUCTS } from '../store.js';
+import { product, estimate, PRODUCTS, extrasChosen, qtyLabel } from '../store.js';
 import { breakdownTable, steps } from '../components.js';
 import { productMedia } from '../prints.js';
 import { getDraft, saveDraft } from '../draft.js';
@@ -16,6 +16,7 @@ const cfg = saved ?? {
   productId: p.id, size: p.sizes[0], quantity: p.quantities[Math.min(2, p.quantities.length - 1)], material: p.materials[0].id,
   colour: p.colours[0], sides: p.sides ? 'Single' : undefined, method: p.methods[0], finishes: [], notes: '',
 };
+cfg.extras = Object.fromEntries(extrasChosen(p, cfg).map((x) => [x.id, x.value]));
 
 $('#product-head').innerHTML = `
   <div class="sm:w-44 shrink-0 aspect-[4/3] rounded-lg overflow-hidden border border-outline-variant">
@@ -39,7 +40,8 @@ const group = (title, inner, cols = 'grid-cols-2 sm:grid-cols-3') => `<fieldset>
 
 $('#options').innerHTML = [
   group('Size', p.sizes.map((s) => choice('size', s, s, '', s === cfg.size)).join('')),
-  group('Quantity', p.quantities.map((q) => choice('quantity', q, `${q.toLocaleString('en-IN')} pcs`, '', q === Number(cfg.quantity))).join(''), 'grid-cols-2 sm:grid-cols-3 md:grid-cols-5'),
+  group('Quantity', p.quantities.map((q) => choice('quantity', q, qtyLabel(p, q), '', q === Number(cfg.quantity))).join(''), 'grid-cols-2 sm:grid-cols-3 md:grid-cols-5'),
+  ...(p.extras ?? []).map((g) => group(g.label, g.options.map(([label]) => choice(`x-${g.id}`, label, label, '', label === cfg.extras[g.id])).join(''), g.options.length > 3 ? 'grid-cols-2 md:grid-cols-4' : 'grid-cols-1 sm:grid-cols-3')),
   group('Paper / material', p.materials.map((m) => choice('material', m.id, m.label, '', m.id === cfg.material)).join(''), 'grid-cols-1 sm:grid-cols-3'),
   group('Colour', p.colours.map((c) => choice('colour', c, c, '', c === cfg.colour)).join('')),
   p.sides ? group('Sides', ['Single', 'Double'].map((s) => choice('sides', s, `${s} sided`, '', s === cfg.sides)).join(''), 'grid-cols-2') : '',
@@ -55,6 +57,7 @@ function read() {
     size: v('size'), quantity: Number(v('quantity')), material: v('material'), colour: v('colour'),
     sides: p.sides ? v('sides') : undefined, method: v('method'),
     finishes: $$('[name="finishes"]:checked', f).map((x) => x.value), notes: $('#notes').value.trim(),
+    extras: Object.fromEntries((p.extras ?? []).map((g) => [g.id, v(`x-${g.id}`)])),
   });
 }
 function update() {
