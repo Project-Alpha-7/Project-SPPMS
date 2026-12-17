@@ -16,3 +16,4 @@ Add new decisions at the top. Format: date · decision · why · source.
 | 2026-11-24 | Use v2's production stages (Pre-Press … Delivered). v1's Design/Plate Making/Lamination/Cutting are folded into them. | One consistent stage model | See source-reconciliation |
 | 2026-11-24 | Tracking URLs use unguessable tokens, not sequential Job IDs | Tracking security | Blueprint §7.3 |
 | 2026-11-24 | Frontend tooling: Vite (already in repo). The recommended stack is React + Supabase (Option A). | Least custom backend for a short project | Blueprint §9.2; **stack not yet formally confirmed** |
+| 2026-12-17 | Add Netlify as a hosting option next to Vercel (`netlify.toml`: `npm run build`, publish `dist`, Node 22) | Static Vite site deploys the same on both | Either host works until the backend is added |
