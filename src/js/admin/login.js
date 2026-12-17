@@ -3,7 +3,7 @@ import { initLayout, $, param, ADMIN_SESSION } from '../layout.js';
 initLayout();
 
 // DEMO ONLY: replaced by Supabase Auth with role checks in development Stage 4.
-const DEMO = { email: 'admin@printflow.example', password: 'demo1234' };
+const DEMO = { email: 'admin@inkora.example', password: 'demo1234' };
 
 const next = param('next');
 const safeNext = next && next.startsWith('/admin/') ? next : '/admin/dashboard.html';

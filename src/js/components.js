@@ -1,19 +1,14 @@
 // Reusable rendering helpers for customer and admin pages.
 import { esc, fmtDate, statusChip } from './layout.js';
 import { inr, estimate } from './store.js';
+import { productMedia } from './prints.js';
 
 export function productCard(p) {
   const est = p.quoteOnly ? null : estimate({ productId: p.id, quantity: p.quantities[0], material: p.materials[0].id, colour: p.colours[0], sides: 'Single', finishes: [] });
-  const media = p.image
-    ? `<img src="${p.image}" alt="${esc(p.name)} sample" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" />`
-    : `<div class="hero-band w-full h-full flex items-center justify-center"><span class="material-symbols-outlined text-[64px] text-energy" aria-hidden="true">${p.icon}</span></div>`;
   return `
-  <a href="/configure.html?product=${p.id}" class="card card-energy group overflow-hidden flex flex-col">
-    <div class="relative aspect-[4/3] overflow-hidden">${media}
-      <span class="absolute top-3 left-3 bg-surface-container-lowest/95 font-label-md text-label-md uppercase px-2 py-1 border border-outline-variant">${esc(p.category)}</span>
-    </div>
-    <div class="cmyk-strip opacity-70"><span></span><span></span><span></span><span></span></div>
-    <div class="p-5 flex flex-col flex-1">
+  <a href="/configure.html?product=${p.id}" class="card product-tile group flex flex-col">
+    <div class="product-cover">${productMedia(p)}</div>
+    <div class="pt-4 flex flex-col flex-1">
       <h3 class="font-title-md text-title-md text-on-surface">${esc(p.name)}</h3>
       <p class="text-body-md text-on-surface-variant mt-1.5 flex-1">${esc(p.description)}</p>
       <div class="mt-4 flex items-end justify-between gap-2">
@@ -21,7 +16,7 @@ export function productCard(p) {
           <div class="font-label-tech text-label-tech uppercase text-outline">${est ? `From · ${p.quantities[0]} pcs` : 'Pricing'}</div>
           <div class="font-headline-sm text-headline-sm text-primary">${est ? inr(est.total) : 'Quote on request'}</div>
         </div>
-        <span class="btn btn-outline px-3 py-2 group-hover:border-primary group-hover:text-primary">Configure<span class="material-symbols-outlined text-[18px]">tune</span></span>
+        <span class="product-go material-symbols-outlined" aria-hidden="true">north_east</span>
       </div>
     </div>
   </a>`;
@@ -92,10 +87,7 @@ export function steps(active) {
 }
 
 export const pageHeader = (eyebrow, title, sub = '') => `
-  <div class="hero-band angled-bottom">
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 md:pt-14 md:pb-20">
-      <p class="tag">${eyebrow}</p>
-      <h1 class="font-display text-[32px] leading-[38px] md:text-[44px] md:leading-[50px] font-semibold tracking-[-0.02em] text-white mt-4" >${title}</h1>
-      ${sub ? `<p class="text-body-lg text-white/70 mt-3 max-w-3xl">${sub}</p>` : ''}
-    </div>
+  <div class="page-intro max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div><p class="tag">${eyebrow}</p><h1>${title}</h1></div>
+    ${sub ? `<p>${sub}</p>` : ''}
   </div>`;

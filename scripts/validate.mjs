@@ -69,23 +69,32 @@ for (const rel of screens) {
   }
 }
 
-for (const rel of sitePages.filter((p) => p !== 'design.html')) {
+for (const rel of sitePages) {
   const abs = join(root, rel);
   if (!existsSync(abs)) continue;
   const html = readFileSync(abs, 'utf8');
   if (!html.includes('name="viewport"')) fail(`${rel} missing responsive viewport meta`);
   if (!html.includes('/js/tw-config.js') || !html.includes('/css/site.css')) fail(`${rel} missing shared theme (tw-config.js / site.css)`);
+  if (!/<title>[^<]*INKORA[^<]*<\/title>/.test(html)) fail(`${rel} missing INKORA title`);
+  if (!html.includes('/images/inkora.png')) fail(`${rel} missing INKORA icon`);
+  if (!html.includes('DM+Sans') || !html.includes('Bodoni+Moda')) fail(`${rel} missing brand typography`);
   const entry = html.match(/<script type="module" src="([^"]+)"/)?.[1];
   if (entry && !existsSync(join(root, entry))) fail(`${rel} page script not found: ${entry}`);
   else ok(`site page ${rel}`);
 }
 
-// Material 3 tokens: primary #0B57D0 (light) / #A8C7FA (dark), and the M3 type families.
+// Live brand tokens are independent of the original reference screens.
 const css = readFileSync(join(root, 'public/css/site.css'), 'utf8');
 const tw = readFileSync(join(root, 'public/js/tw-config.js'), 'utf8');
-for (const [label, ok_] of [['primary #0B57D0', css.includes('--c-primary: 11 87 208')], ['dark primary #A8C7FA', css.includes('--c-primary: 168 199 250')],
-  ['Outfit display font', tw.includes('Outfit')], ['Roboto body font', tw.includes('Roboto')], ['Roboto Mono label font', tw.includes('Roboto Mono')]]) {
-  if (!ok_) fail(`M3 token missing: ${label}`); else ok(`M3 token present: ${label}`);
+for (const [label, present] of [
+  ['light cyan', css.includes('--c-primary: 0 101 117')],
+  ['dark cyan', css.includes('--c-primary: 99 216 228')],
+  ['DM Sans', tw.includes('DM Sans') && tw.includes('var display = sans')],
+  ['Roboto Mono', tw.includes('Roboto Mono')],
+  ['page transitions', css.includes('@view-transition') && css.includes('inkora-sheet')],
+  ['brand artwork', existsSync(join(root, 'public/images/inkora.png'))],
+]) {
+  if (!present) fail(`INKORA missing: ${label}`); else ok(`INKORA: ${label}`);
 }
 
 const imagesDir = join(root, 'public/images');

@@ -1,7 +1,7 @@
 /*
  * Loaded synchronously right after the Tailwind CDN script on every page.
  * 1. Applies the saved theme before first paint (no flash).
- * 2. Configures Tailwind with the Material 3 design tokens (Stitch export, Dec 2026), mapped to CSS variables
+ * 2. Configures Tailwind with the INKORA design tokens, mapped to CSS variables
  *    (defined in /css/site.css) so every colour switches with the light/dark theme.
  */
 (function applyTheme() {
@@ -15,6 +15,7 @@
 })();
 
 (function configureTailwind() {
+  if (!window.tailwind) return;
   var names = [
     'primary', 'on-primary', 'primary-container', 'on-primary-container', 'primary-fixed', 'primary-fixed-dim',
     'on-primary-fixed', 'on-primary-fixed-variant', 'inverse-primary', 'surface-tint',
@@ -31,17 +32,16 @@
   ];
   var colors = {};
   names.forEach(function (n) { colors[n] = 'rgb(var(--c-' + n + ') / <alpha-value>)'; });
-  var sans = ['Roboto', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'];
-  var display = ['Outfit', 'Roboto', 'system-ui', 'sans-serif'];
+  var sans = ['"DM Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'];
+  var display = sans;
   var mono = ['"Roboto Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'];
-  window.tailwind = window.tailwind || {};
   tailwind.config = {
     darkMode: 'class',
     future: { hoverOnlyWhenSupported: true },
     theme: {
       extend: {
         colors: colors,
-        borderRadius: { sm: '0.5rem', DEFAULT: '0.75rem', md: '1rem', lg: '1.25rem', xl: '1.5rem', '2xl': '1.75rem', '3xl': '2rem', full: '9999px' },
+        borderRadius: { sm: '0.25rem', DEFAULT: '0.5rem', md: '0.625rem', lg: '0.75rem', xl: '0.875rem', '2xl': '1rem', '3xl': '1.25rem', full: '9999px' },
         spacing: {
           'space-xs': '0.25rem', 'space-sm': '0.5rem', 'space-md': '1rem', 'space-lg': '1.5rem', 'space-xl': '2.25rem',
           gutter: '1rem', 'gutter-lg': '1.5rem', margin: '1rem', 'margin-md': '1.5rem', 'margin-lg': '2.5rem',

@@ -1,14 +1,13 @@
 // Shared layout: customer header/footer/bottom nav, admin top bar, theme toggle, toast and small helpers.
-// Visual language: Material Design 3 (Stitch export "PrintFlow OS — Google Material Design 3").
 import { resetDemo } from './store.js';
 import { initMotion } from './motion.js';
 
 // Press details shown in header/footer. PLACEHOLDERS: replace with the press's real details.
 export const SITE = {
-  brand: 'PrintFlow',
+  brand: 'INKORA',
   tagline: 'Online printing, from order to delivery.',
   phone: '+91 00000 00000',
-  email: 'orders@printflow.example',
+  email: 'orders@inkora.example',
   address: 'Press address to be confirmed',
   hours: 'Mon–Sat, 9:00 am – 8:00 pm',
 };
@@ -63,13 +62,9 @@ export function toast(msg, kind = 'info') {
   el._t = setTimeout(() => el.classList.remove('show'), 3200);
 }
 
-const logo = (href, sub = 'Print studio', suffix = '') => `
-  <a href="${href}" class="flex items-center gap-2.5 shrink-0" aria-label="${SITE.brand} home">
-    <span class="w-9 h-9 rounded-xl bg-primary-container text-on-primary-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">print</span></span>
-    <span class="flex flex-col leading-none">
-      <span class="font-display text-[17px] font-semibold tracking-tight text-on-surface">${SITE.brand}${suffix ? ` <span class="text-primary">${suffix}</span>` : ''}</span>
-      <span class="text-[11px] text-outline mt-1">${sub}</span>
-    </span>
+const logo = (href) => `
+  <a href="${href}" class="brand" aria-label="${SITE.brand} home">
+    <span class="brand-art"><img src="/images/inkora.png" width="1280" height="1280" alt="" /></span>${SITE.brand}
   </a>`;
 
 // ---------- customer header, bottom nav & footer ----------
@@ -85,13 +80,12 @@ function customerHeader(active) {
   const pill = (n) => `<a href="${n.href}" class="nav-pill" ${n.key === active ? 'aria-current="page"' : ''}>${n.label}</a>`;
   return `
   <div class="m3-bar border-b border-outline-variant">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <div class="studio-bar max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       ${logo('/')}
       <nav class="hidden lg:flex items-center gap-1" aria-label="Main">${NAV.map(pill).join('')}</nav>
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <a href="tel:${SITE.phone.replace(/\s/g, '')}" class="hidden xl:inline-flex items-center gap-1.5 text-body-sm text-on-surface-variant hover:text-primary mr-2"><span class="material-symbols-outlined text-[18px]">call</span>${SITE.phone}</a>
         ${themeButton()}
-        <a href="/products.html" class="btn btn-primary hidden sm:inline-flex"><span class="material-symbols-outlined text-[18px]">add</span>Start an order</a>
+        <a href="/products.html" class="btn btn-primary hidden sm:inline-flex">Start an order<span class="material-symbols-outlined text-[18px]">north_east</span></a>
       </div>
     </div>
   </div>`;
@@ -109,16 +103,13 @@ function customerFooter() {
   <div class="cmyk-strip"></div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
     <div class="lg:col-span-2 space-y-5">
-      <a href="/" class="flex items-center gap-2.5" aria-label="${SITE.brand} home">
-        <span class="w-9 h-9 rounded-xl bg-white/10 text-white inline-flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">print</span></span>
-        <span class="font-display text-[19px] font-semibold text-white">${SITE.brand}</span>
-      </a>
+      ${logo('/')}
       <p class="text-body-md text-white/60 max-w-sm">${SITE.tagline} Configure your job, upload artwork, get an instant estimate and follow every production stage online.</p>
       <ul class="space-y-2 text-body-md text-white/70">
-        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-[#A8C7FA]">call</span>${SITE.phone}</li>
-        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-[#A8C7FA]">mail</span>${SITE.email}</li>
-        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-[#A8C7FA]">schedule</span>${SITE.hours}</li>
-        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-[#A8C7FA]">location_on</span>${SITE.address}</li>
+        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-inverse-primary">call</span>${SITE.phone}</li>
+        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-inverse-primary">mail</span>${SITE.email}</li>
+        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-inverse-primary">schedule</span>${SITE.hours}</li>
+        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-inverse-primary">location_on</span>${SITE.address}</li>
       </ul>
     </div>
     ${col('Products', [['/configure.html?product=visiting-card', 'Visiting cards'], ['/configure.html?product=flyer', 'Flyers'], ['/configure.html?product=brochure', 'Brochures'], ['/configure.html?product=banner', 'Banners'], ['/products.html', 'All products']])}
@@ -151,7 +142,7 @@ function adminBar(active, title) {
     <div class="m3-bar border-b border-outline-variant">
       <div class="h-16 px-4 sm:px-6 flex items-center justify-between gap-4">
         <div class="flex items-center gap-6 min-w-0">
-          ${logo('/admin/dashboard.html', 'Admin console', 'OS')}
+          ${logo('/admin/dashboard.html')}
           <nav class="hidden lg:flex items-center gap-1" aria-label="Admin">${pills}</nav>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -206,8 +197,8 @@ export function initLayout() {
     const main = $('main');
     main.classList.add('mx-auto', 'w-full', '!pt-4');
     const title = document.createElement('div');
-    title.className = 'max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8';
-    title.innerHTML = `<p class="font-label-md text-label-md uppercase text-outline">PrintFlow OS · Admin</p><h1 class="font-headline-lg text-headline-lg md:font-headline-xl md:text-headline-xl text-on-surface mt-1">${esc(body.dataset.title || document.title)}</h1>`;
+    title.className = 'admin-title max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8';
+    title.innerHTML = `<p class="font-label-md text-label-md uppercase text-outline">Press console</p><h1 class="font-headline-lg text-headline-lg md:font-headline-xl md:text-headline-xl text-on-surface mt-1">${esc(body.dataset.title || document.title)}</h1>`;
     main.before(title);
 
     const btn = $('#admin-menu-btn'), menu = $('#admin-menu');

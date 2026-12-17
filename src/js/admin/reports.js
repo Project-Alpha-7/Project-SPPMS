@@ -55,7 +55,7 @@ if (initLayout()) {
       const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-      a.download = `printflow-orders-${state.from}-to-${state.to}.csv`;
+      a.download = `inkora-orders-${state.from}-to-${state.to}.csv`;
       a.click();
       URL.revokeObjectURL(a.href);
     };

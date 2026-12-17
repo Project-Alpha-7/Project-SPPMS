@@ -21,9 +21,9 @@ function dialog(id, title, body, submitLabel, danger = false) {
 function jobCard(o, p) {
   const fin = (o.config.finishes ?? []).map((id) => p.finishes.find((f) => f.id === id)?.label).filter(Boolean);
   return `
-  <div class="p-8 text-[#181c1f] bg-white" style="font-family:'Times New Roman',serif">
+  <div class="p-8 text-[#181c1f] bg-white" style="font-family:'DM Sans',Arial,sans-serif">
     <div class="flex justify-between items-start border-b-2 border-black pb-3">
-      <div><div style="font-size:11px;letter-spacing:.1em">PRINTFLOW · DIGITAL JOB CARD</div><div style="font-size:28px;font-weight:700">${esc(o.number)}</div></div>
+      <div><div style="font-size:11px;letter-spacing:.1em"><img src="/images/inkora.png" width="36" height="36" style="display:inline-block;vertical-align:middle" alt="" /> INKORA · DIGITAL JOB CARD</div><div style="font-size:28px;font-weight:700">${esc(o.number)}</div></div>
       <div class="text-right" style="font-size:12px">Printed ${fmtDate(new Date().toISOString(), true)}<br/>Status: ${esc(o.status)}</div>
     </div>
     <table class="w-full mt-4" style="font-size:14px;border-collapse:collapse">
@@ -48,7 +48,7 @@ if (initLayout()) {
     const o = getOrder(number);
     if (!o) { $('#app').innerHTML = `<div class="card p-10 text-center"><h2 class="font-headline-lg text-headline-lg">Order not found</h2><a href="/admin/orders.html" class="btn btn-primary mt-6">Back to orders</a></div>`; return; }
     const p = product(o.productId);
-    document.title = `${o.number} — PrintFlow OS`;
+    document.title = `${o.number} — INKORA`;
     const canProduce = !PRE.includes(o.status) && !['Rejected', 'Cancelled'].includes(o.status);
     const paid = paidAmount(o);
 

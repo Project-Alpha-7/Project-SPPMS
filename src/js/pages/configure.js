@@ -1,6 +1,7 @@
 import { initLayout, $, $$, esc, param } from '../layout.js';
 import { product, estimate, PRODUCTS } from '../store.js';
 import { breakdownTable, steps } from '../components.js';
+import { productMedia } from '../prints.js';
 import { getDraft, saveDraft } from '../draft.js';
 import { tick } from '../motion.js';
 
@@ -8,7 +9,7 @@ initLayout();
 $('#steps').innerHTML = steps(1);
 
 const p = product(param('product')) ?? PRODUCTS[0];
-document.title = `Configure ${p.name} — PrintFlow`;
+document.title = `Configure ${p.name} — INKORA`;
 const prev = getDraft();
 const saved = prev?.config?.productId === p.id ? prev.config : null;
 const cfg = saved ?? {
@@ -18,7 +19,7 @@ const cfg = saved ?? {
 
 $('#product-head').innerHTML = `
   <div class="sm:w-44 shrink-0 aspect-[4/3] rounded-lg overflow-hidden border border-outline-variant">
-    ${p.image ? `<img src="${p.image}" alt="" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center bg-surface-container"><span class="material-symbols-outlined text-[48px] text-primary/60">${p.icon}</span></div>`}
+    ${productMedia(p)}
   </div>
   <div class="flex-1">
     <p class="font-label-md text-label-md uppercase text-primary">${esc(p.category)}</p>
