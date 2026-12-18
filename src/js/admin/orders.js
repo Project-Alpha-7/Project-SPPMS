@@ -59,6 +59,6 @@ if (initLayout()) {
     toast(moved ? `${moved} order(s) moved to Under Review` : 'Only new (Submitted) orders can be moved to review.', moved ? 'success' : 'info');
     render();
   });
-  window.addEventListener('storage', (e) => { if (e.key === 'pf-demo-v1') render(); });
+  window.addEventListener('storage', (e) => { if (e.key === 'pf-demo-v2') render(); });
   render();
 }

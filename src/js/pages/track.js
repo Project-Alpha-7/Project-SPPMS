@@ -1,5 +1,9 @@
-import { initLayout, $, esc, param, fmtDate, statusChip } from '../layout.js';
-import { getOrder, getOrderByToken, inr, orderValue, qtyLabel } from '../store.js';
+import { initLayout, $, $$, esc, param, fmtDate, statusChip, toast } from '../layout.js';
+import {
+  getOrder, getOrderByToken, inr, orderValue, qtyLabel, amountDue, canPayOnline, payOnline,
+  canRate, submitFeedback, FEEDBACK_TAGS,
+} from '../store.js';
+import { stars } from '../components.js';
 import { timeline, pageHeader } from '../components.js';
 
 initLayout();
@@ -20,6 +24,7 @@ function render() {
     return;
   }
   if (o.updatedAt === lastStamp) return;
+  if (document.activeElement?.closest('#feedback')) return;
   lastStamp = o.updatedAt;
   $('#oid').value = o.number;
   const done = o.stages.filter((s) => s.status === 'Completed').length;
@@ -61,10 +66,87 @@ function render() {
             <dt class="text-on-surface-variant">Handover</dt><dd>${o.delivery.method === 'delivery' ? 'Delivery' : 'Pickup at press'}</dd>
           </dl>
         </div>
+        ${payCard(o)}
         <div class="card p-4 text-body-sm text-on-surface-variant flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-success animate-pulse"></span>Updates automatically · last change ${fmtDate(o.updatedAt, true)}</div>
       </aside>
+    </div>
+    ${feedbackCard(o)}`;
+}
+
+// Online payment (the only payment mode). Only the customer's private tracking link can pay.
+function payCard(o) {
+  if (!canPayOnline(o)) return '';
+  if (!token) return `<div class="card p-5 text-body-md"><div class="font-bold">Payment due: ${inr(amountDue(o))}</div><p class="text-body-sm text-on-surface-variant mt-1">Open the tracking link from your confirmation to pay online.</p></div>`;
+  return `<div class="card p-5">
+      <div class="flex items-center justify-between gap-2"><div class="font-bold">Amount due</div><span class="demo-flag">Demo mode</span></div>
+      <div class="font-headline-sm text-headline-sm mt-1">${inr(amountDue(o))}</div>
+      <p class="text-body-sm text-on-surface-variant mt-1">Pay online by UPI, card or net banking. Demo: no real money is charged.</p>
+      <button type="button" class="btn btn-primary w-full mt-4" data-pay><span class="material-symbols-outlined">lock</span>Pay now</button>
     </div>`;
 }
+
+// Rating and feedback: once per order, after delivery, from the private tracking link.
+function feedbackCard(o) {
+  if (o.feedback) {
+    const fb = o.feedback;
+    return `<section class="card p-5 md:p-6 mt-6">
+      <h2 class="font-title-md text-title-md">Your rating</h2>
+      <div class="mt-2 flex items-center gap-3">${stars(fb.rating, 'text-[24px]')}<span class="text-body-sm text-on-surface-variant">${fmtDate(fb.at)}</span></div>
+      ${fb.tags.length ? `<div class="flex flex-wrap gap-2 mt-3">${fb.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}
+      ${fb.comment ? `<p class="text-body-md mt-3">${esc(fb.comment)}</p>` : ''}
+      ${fb.reply ? `<div class="mt-4 p-4 rounded-lg bg-surface-container text-body-md"><div class="font-bold text-body-sm mb-1">Reply from PRINEX</div>${esc(fb.reply.text)}</div>` : ''}
+      <p class="text-body-sm text-on-surface-variant mt-4">Thank you for your feedback.</p>
+    </section>`;
+  }
+  if (!canRate(o)) return '';
+  if (!token) return `<section class="card p-5 mt-6 text-body-md">Your order has been delivered. Open the tracking link from your confirmation to rate it.</section>`;
+  return `<section class="card p-5 md:p-6 mt-6">
+    <h2 class="font-title-md text-title-md">How was your order?</h2>
+    <p class="text-body-md text-on-surface-variant mt-1">Rate your experience. Your feedback goes to the PRINEX team.</p>
+    <form id="feedback" class="mt-4 space-y-4" novalidate>
+      <fieldset>
+        <legend class="field-label">Rating *</legend>
+        <div class="star-input">
+          ${[5, 4, 3, 2, 1].map((n) => `<input type="radio" name="rating" id="star-${n}" value="${n}" class="sr-only" /><label for="star-${n}" title="${n} star${n > 1 ? 's' : ''}"><span class="material-symbols-outlined icon-fill" aria-hidden="true">star</span><span class="sr-only">${n} star${n > 1 ? 's' : ''}</span></label>`).join('')}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="field-label">What went well? (optional)</legend>
+        <div class="flex flex-wrap gap-2">${FEEDBACK_TAGS.map((t) => `<label class="cursor-pointer"><input type="checkbox" name="tags" value="${esc(t)}" class="sr-only peer" /><span class="chip peer-checked:bg-primary peer-checked:text-on-primary peer-focus-visible:ring-2 ring-primary">${esc(t)}</span></label>`).join('')}</div>
+      </fieldset>
+      <div>
+        <label class="field-label" for="fb-comment">Comments (optional)</label>
+        <textarea id="fb-comment" name="comment" rows="3" maxlength="500" class="field" placeholder="Tell us about the print quality, delivery or service"></textarea>
+      </div>
+      <p id="fb-error" class="field-error hidden" role="alert"></p>
+      <button class="btn btn-primary" type="submit"><span class="material-symbols-outlined">send</span>Submit feedback</button>
+    </form>
+  </section>`;
+}
+
+$('#result').addEventListener('click', (e) => {
+  if (!e.target.closest('[data-pay]')) return;
+  try {
+    payOnline(token);
+    toast('Payment successful (demo, no real charge)', 'success');
+    lastStamp = null; render();
+  } catch (err) { toast(err.message, 'error'); }
+});
+$('#result').addEventListener('change', (e) => {
+  if (e.target.name === 'rating') $('#fb-error')?.classList.add('hidden');
+});
+$('#result').addEventListener('submit', (e) => {
+  if (e.target.id !== 'feedback') return;
+  e.preventDefault();
+  const f = e.target;
+  const rating = f.querySelector('[name="rating"]:checked')?.value;
+  if (!rating) { $('#fb-error').textContent = 'Choose a star rating.'; $('#fb-error').classList.remove('hidden'); return; }
+  try {
+    submitFeedback(token, { rating: Number(rating), tags: $$('[name="tags"]:checked', f).map((x) => x.value), comment: f.comment.value });
+    toast('Thank you for your feedback', 'success');
+    lastStamp = null; render();
+  } catch (err) { $('#fb-error').textContent = err.message; $('#fb-error').classList.remove('hidden'); }
+});
 
 $('#lookup').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -76,6 +158,6 @@ $('#lookup').addEventListener('submit', (e) => {
 });
 
 // "Real-time": react to changes made in other tabs (admin) and poll as a fallback.
-window.addEventListener('storage', (e) => { if (e.key === 'pf-demo-v1') render(); });
+window.addEventListener('storage', (e) => { if (e.key === 'pf-demo-v2') render(); });
 setInterval(render, 4000);
 render();

@@ -76,8 +76,8 @@ for (const rel of sitePages) {
   const html = readFileSync(abs, 'utf8');
   if (!html.includes('name="viewport"')) fail(`${rel} missing responsive viewport meta`);
   if (!html.includes('/js/tw-config.js') || !html.includes('/css/site.css')) fail(`${rel} missing shared theme (tw-config.js / site.css)`);
-  if (!/<title>[^<]*INKORA[^<]*<\/title>/.test(html)) fail(`${rel} missing INKORA title`);
-  if (!html.includes('/images/inkora.png')) fail(`${rel} missing INKORA icon`);
+  if (!/<title>[^<]*PRINEX[^<]*<\/title>/.test(html)) fail(`${rel} missing PRINEX title`);
+  if (!html.includes('/images/prinex.png')) fail(`${rel} missing PRINEX icon`);
   if (!html.includes('DM+Sans') || !html.includes('Bodoni+Moda')) fail(`${rel} missing brand typography`);
   const entry = html.match(/<script type="module" src="([^"]+)"/)?.[1];
   if (entry && !existsSync(join(root, entry))) fail(`${rel} page script not found: ${entry}`);
@@ -92,10 +92,10 @@ for (const [label, present] of [
   ['dark cyan', css.includes('--c-primary: 99 216 228')],
   ['DM Sans', tw.includes('DM Sans') && tw.includes('var display = sans')],
   ['Roboto Mono', tw.includes('Roboto Mono')],
-  ['page transitions', css.includes('@view-transition') && css.includes('inkora-sheet')],
-  ['brand artwork', existsSync(join(root, 'public/images/inkora.png'))],
+  ['page transitions', css.includes('@view-transition') && css.includes('prinex-sheet')],
+  ['brand artwork', existsSync(join(root, 'public/images/prinex.png'))],
 ]) {
-  if (!present) fail(`INKORA missing: ${label}`); else ok(`INKORA: ${label}`);
+  if (!present) fail(`PRINEX missing: ${label}`); else ok(`PRINEX: ${label}`);
 }
 
 for (const p of PRODUCTS) {

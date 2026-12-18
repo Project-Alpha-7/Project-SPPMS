@@ -4,10 +4,10 @@ import { initMotion } from './motion.js';
 
 // Press details shown in header/footer. PLACEHOLDERS: replace with the press's real details.
 export const SITE = {
-  brand: 'INKORA',
+  brand: 'PRINEX',
   tagline: 'Online printing, from order to delivery.',
   phone: '+91 00000 00000',
-  email: 'orders@inkora.example',
+  email: 'orders@prinex.example',
   address: 'Press address to be confirmed',
   hours: 'Mon–Sat, 9:00 am – 8:00 pm',
 };
@@ -64,7 +64,7 @@ export function toast(msg, kind = 'info') {
 
 const logo = (href) => `
   <a href="${href}" class="brand" aria-label="${SITE.brand} home">
-    <span class="brand-art"><img src="/images/inkora.png" width="1280" height="1280" alt="" /></span>${SITE.brand}
+    <span class="brand-art"><img src="/images/prinex.png" width="1280" height="1280" alt="" /></span>${SITE.brand}
   </a>`;
 
 // ---------- customer header, bottom nav & footer ----------
@@ -130,6 +130,7 @@ const ADMIN_NAV = [
   { href: '/admin/orders.html', label: 'Orders', icon: 'receipt_long', key: 'orders' },
   { href: '/admin/production.html', label: 'Production', icon: 'precision_manufacturing', key: 'production' },
   { href: '/admin/payments.html', label: 'Payments', icon: 'payments', key: 'payments' },
+  { href: '/admin/feedback.html', label: 'Feedback', icon: 'reviews', key: 'feedback' },
   { href: '/admin/inventory.html', label: 'Inventory', icon: 'inventory_2', key: 'inventory' },
   { href: '/admin/reports.html', label: 'Reports', icon: 'monitoring', key: 'reports' },
 ];
@@ -137,13 +138,16 @@ export const ADMIN_SESSION = 'pf-admin-session';
 
 function adminBar(active, title) {
   const user = sessionStorage.getItem(ADMIN_SESSION) || 'Admin';
-  const pills = ADMIN_NAV.map((n) => `<a href="${n.href}" class="nav-pill text-[13px]" ${n.key === active ? 'aria-current="page"' : ''}><span class="material-symbols-outlined text-[18px]">${n.icon}</span>${n.label}</a>`).join('');
+  // Seven sections: the desktop row starts at xl (1280px) and shows icons only at 2xl, so nothing is cut off.
+  const pill = (n, iconCls) => `<a href="${n.href}" class="nav-pill text-[13px]" ${n.key === active ? 'aria-current="page"' : ''}><span class="material-symbols-outlined text-[18px] ${iconCls}">${n.icon}</span>${n.label}</a>`;
+  const pills = ADMIN_NAV.map((n) => pill(n, '')).join('');
+  const deskPills = ADMIN_NAV.map((n) => pill(n, 'hidden 2xl:inline')).join('');
   return `
     <div class="m3-bar border-b border-outline-variant">
       <div class="h-16 px-4 sm:px-6 flex items-center justify-between gap-4">
         <div class="flex items-center gap-6 min-w-0">
           ${logo('/admin/dashboard.html')}
-          <nav class="hidden lg:flex items-center gap-1" aria-label="Admin">${pills}</nav>
+          <nav class="hidden xl:flex items-center gap-1" aria-label="Admin">${deskPills}</nav>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <div class="hidden sm:flex items-center p-0.5 rounded-full bg-surface-container-low border border-outline-variant">
@@ -166,7 +170,7 @@ function adminBar(active, title) {
           </div>
         </div>
       </div>
-      <nav class="lg:hidden flex gap-1 overflow-x-auto no-scrollbar px-3 pb-2" aria-label="Admin sections">${pills}</nav>
+      <nav class="xl:hidden flex gap-1 overflow-x-auto no-scrollbar px-3 pb-2" aria-label="Admin sections">${pills}</nav>
     </div>`;
 }
 

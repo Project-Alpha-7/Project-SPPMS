@@ -20,7 +20,7 @@ Where the two disagree, v2 wins. Each conflict and how it was settled is listed 
 | [00-overview](00-overview/) | Product definition, scope, the v1 vs v2 differences |
 | [01-users-and-roles](01-users-and-roles/) | Customer, admin and staff roles, permission matrix |
 | [02-workflows](02-workflows/) | Customer and admin journeys, order statuses, production stages, modification flow |
-| [03-features](03-features/) | Customer platform, admin platform, pricing, payments, QR & tracking, inventory & machines |
+| [03-features](03-features/) | Customer platform, admin platform, pricing, payments, ratings & feedback, QR & tracking, inventory & machines |
 | [04-architecture](04-architecture/) | Architecture, tech stack, real-time, data model, API operations, business rules, security |
 | [05-design](05-design/) | UI/UX direction and the Stitch design system already imported |
 | [06-delivery](06-delivery/) | Development stages, timeline, priorities, testing, deployment, demo, presentation |
@@ -36,7 +36,7 @@ Where the two disagree, v2 wins. Each conflict and how it was settled is listed 
 
 **Guiding principle:** get the full order lifecycle working first. Add optional integrations only after that.
 
-## Current repo state (as of 2026-12-14)
+## Current repo state (as of 2026-12-18)
 
 - **Git + hosting:** repo `github.com/Project-Alpha-7/Project-SPPMS` (`main`), deployed on **Vercel**
   (`vercel.json`, Vite preset, `cleanUrls`). Push to `main` = auto-deploy.
@@ -46,6 +46,10 @@ Where the two disagree, v2 wins. Each conflict and how it was settled is listed 
   - Admin console at `/admin/`, linked from the footer
   - Material Design 3 look (Stitch v3 export) with light/dark theme across everything
   - The full order lifecycle works end to end: order → review → modification/confirm → production stages → live tracking
+- **Brand: PRINEX** (renamed from INKORA on 2026-12-18; logo `public/images/prinex.png`). 20 products with the client's
+  finishing operations, packaging options and quantity lists (`src/js/finishing.js`), plus custom quantities.
+- **Online payment only** (demo, no gateway yet): customers pay from their tracking link after the price is confirmed.
+- **Ratings & feedback:** customers rate delivered orders; admin Feedback page with replies.
 - **No backend yet.** A demo data layer in the browser (`src/js/store.js`, localStorage) stands in for the database,
   admin sign-in is a demo check, pricing uses demo rates, and press contact details are placeholders.
 - 16 Stitch reference screens (8 desktop, 8 mobile) in `public/screens/`, browsable at `/design.html`.

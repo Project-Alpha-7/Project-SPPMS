@@ -55,8 +55,8 @@ if (initLayout()) {
           <button id="dl-qr" class="btn btn-outline mt-3"><span class="material-symbols-outlined">download</span>Download PNG</button></div>`)}
       </div>`;
     QRCode.toCanvas($('#platform-qr'), `${location.origin}/`, { width: 180, margin: 1 });
-    $('#dl-qr').onclick = () => { const a = document.createElement('a'); a.href = $('#platform-qr').toDataURL('image/png'); a.download = 'inkora-platform-qr.png'; a.click(); };
+    $('#dl-qr').onclick = () => { const a = document.createElement('a'); a.href = $('#platform-qr').toDataURL('image/png'); a.download = 'prinex-platform-qr.png'; a.click(); };
   };
   render();
-  window.addEventListener('storage', (e) => { if (e.key === 'pf-demo-v1') render(); });
+  window.addEventListener('storage', (e) => { if (e.key === 'pf-demo-v2') render(); });
 }

@@ -18,7 +18,6 @@ const c = draft?.customer ?? {};
 const d = draft?.delivery ?? {};
 Object.entries({ name: c.name, phone: c.phone, email: c.email, address: d.address, pin: d.pin, date: d.date, dnotes: d.notes }).forEach(([k, v]) => { if (v) form.elements[k].value = v; });
 if (d.method) form.querySelector(`[name="method"][value="${d.method}"]`).checked = true;
-if (draft?.paymentMethod) form.querySelector(`[name="payment"][value="${draft.paymentMethod}"]`).checked = true;
 const today = new Date(); today.setDate(today.getDate() + 1);
 form.elements.date.min = today.toISOString().slice(0, 10);
 
@@ -28,7 +27,7 @@ function current() {
   return {
     customer: { name: f.name.value.trim(), phone: f.phone.value.trim(), email: f.email.value.trim() },
     delivery: { method, address: f.address.value.trim(), pin: f.pin.value.trim(), date: f.date.value, notes: f.dnotes.value.trim() },
-    paymentMethod: form.querySelector('[name="payment"]:checked').value,
+    paymentMethod: 'online',
   };
 }
 function render() {

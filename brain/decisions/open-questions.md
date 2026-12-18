@@ -6,7 +6,11 @@ These need answers from the printing press or the mentor. Move each answer into
 ## Requirements (Blueprint Stage 1)
 - [ ] Final product list. Client added 12 products on 2026-12-18 (Bill Book, Receipt Book, Purchase Order Book, Attendance Register, Stock Register, Vouchers, File Cover, Office Pad, ID Card, Photo Frame, Polaroids, Photo Album); Visiting Card was already in. Do the original 7 (Flyer, Brochure, Poster, Invitation, Sticker, Banner, Custom) stay?
 - [ ] Client to confirm the print options drafted for the new products (sizes, copies per set, sets/pages/sheets per book, papers, finishes). They follow common Indian print-shop practice, not the client's own spec.
-- [ ] "Vouchers": office voucher books (cash/payment/debit/credit, as built) or gift/discount vouchers?
+- [ ] "Vouchers": office voucher books (cash/payment/debit/credit, as built) or gift/discount vouchers? Now priced per voucher (client quantities 100–5,000).
+- [ ] Which payment gateway (Razorpay, PhonePe, Paytm, Cashfree…) and does the press have merchant approval? Needed to make online-only payment real.
+- [ ] Must customers pay before production starts, or can production start while payment is pending?
+- [ ] Ratings: should ratings be shown publicly (product pages / home page), and moderated first? Client to send specifications.
+- [ ] Prices for each finishing and packaging option (currently demo rates).
 - [ ] Which configuration fields apply to each product, and what are the allowed values? (Prototype values in `src/js/store.js` `PRODUCTS` are placeholders.)
 - [ ] Confirm the order statuses and production stages, or whether the press uses different names.
 - [ ] Customer/admin/staff permissions. Is the production staff role in the MVP?

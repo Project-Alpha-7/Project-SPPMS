@@ -1,6 +1,6 @@
 // Reusable rendering helpers for customer and admin pages.
 import { esc, fmtDate, statusChip } from './layout.js';
-import { inr, estimate, extrasChosen, qtyLabel } from './store.js';
+import { inr, estimate, extrasChosen, qtyLabel, PACKAGING } from './store.js';
 import { productMedia } from './prints.js';
 
 export function productCard(p) {
@@ -65,10 +65,11 @@ export function specList(o, p) {
   const c = o.config;
   const mat = p.materials.find((m) => m.id === c.material);
   const fin = (c.finishes ?? []).map((id) => p.finishes.find((f) => f.id === id)?.label).filter(Boolean);
+  const pkg = (c.packaging ?? []).map((id) => PACKAGING.find((k) => k.id === id)?.label).filter(Boolean);
   const rows = [
     ['Product', p.name], ['Quantity', qtyLabel(p, c.quantity)], ['Size', c.size], ...extrasChosen(p, c).map((x) => [x.label, x.value]), ['Material', mat?.label],
     ['Colour', c.colour], ...(p.sides ? [['Sides', c.sides]] : []), ['Printing method', c.method],
-    ['Finishing', fin.length ? fin.join(', ') : 'None'], ...(c.notes ? [['Instructions', c.notes]] : []),
+    ['Finishing', fin.length ? fin.join(', ') : 'None'], ['Packaging', pkg.length ? pkg.join(', ') : 'Standard'], ...(c.notes ? [['Instructions', c.notes]] : []),
   ];
   return `<dl class="grid grid-cols-[auto,1fr] gap-x-6 gap-y-2 text-body-md">${rows.map(([k, v]) => `<dt class="text-on-surface-variant">${k}</dt><dd class="text-on-surface">${esc(v ?? '—')}</dd>`).join('')}</dl>`;
 }
@@ -91,3 +92,9 @@ export const pageHeader = (eyebrow, title, sub = '') => `
     <div><p class="tag">${eyebrow}</p><h1>${title}</h1></div>
     ${sub ? `<p>${sub}</p>` : ''}
   </div>`;
+
+// Read-only star rating, e.g. stars(4). Screen readers get "4 out of 5 stars".
+export function stars(rating, size = 'text-[18px]') {
+  const r = Math.round(rating);
+  return `<span class="inline-flex text-tertiary" role="img" aria-label="${rating.toFixed ? +rating.toFixed(1) : rating} out of 5 stars">${[1, 2, 3, 4, 5].map((n) => `<span class="material-symbols-outlined ${size} ${n <= r ? 'icon-fill' : 'opacity-40'}" aria-hidden="true">star</span>`).join('')}</span>`;
+}

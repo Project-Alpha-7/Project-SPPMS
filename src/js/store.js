@@ -3,7 +3,10 @@
 // (Supabase per brain/04-architecture) until development Stage 3 is built.
 // Money is integer paise. Prices are DEMO RATES, not the press's real rates.
 
-const KEY = 'pf-demo-v1';
+import { FINISHING, PACKAGING, QUANTITIES } from './finishing.js';
+
+// v2: online-only payment, client finishing lists and feedback (older v1 demo data is replaced).
+const KEY = 'pf-demo-v2';
 
 export const ORDER_STATUSES = [
   'Submitted', 'Under Review', 'Modification Requested', 'Confirmed', 'Rejected',
@@ -12,11 +15,13 @@ export const ORDER_STATUSES = [
 export const STAGES = ['Pre-Press', 'Printing', 'Quality Check', 'Finishing', 'Packing', 'Ready for Delivery', 'Dispatch', 'Delivered'];
 export const STAGE_STATUSES = ['Pending', 'In Progress', 'Completed', 'On Hold', 'Issue'];
 export const PAYMENT_STATUSES = ['Pending', 'Successful', 'Failed', 'Refunded'];
+// Customers pay online only. No gateway is connected yet, so online payments are DEMO (no real charge).
 export const PAYMENT_METHODS = {
-  pickup: 'Pay at pickup',
-  advance: 'Advance payment (manual)',
   online: 'Online payment (demo mode)',
 };
+export const paymentMethodLabel = (m) => PAYMENT_METHODS[m] ?? 'Online payment (demo mode)';
+// Order statuses in which the customer can pay online (after the press confirms the price).
+export const PAYABLE_STATUSES = ['Confirmed', 'In Production', 'Ready for Delivery', 'Dispatched', 'Delivered'];
 
 const finish = (id, label, perUnit, flat = 0) => ({ id, label, perUnit, flat });
 
@@ -190,7 +195,21 @@ export const PRODUCTS = [
     colours: ['Full Colour', 'Pantone / spot'], sides: false, methods: ['To be confirmed'],
     finishes: [], setup: 0, printPerUnit: 0, quoteOnly: true,
   },
-].map(p => ({ ...p, image: `/products/${p.id}.jpg` }));
+].map((p) => ({
+  ...p,
+  image: `/products/${p.id}.jpg`,
+  // Client's finishing operations and quantity lists (src/js/finishing.js) replace the starter values.
+  finishes: FINISHING[p.id] ?? p.finishes,
+  quantities: QUANTITIES[p.id] ?? p.quantities,
+  // Vouchers are ordered by the piece (100 to 5,000), so price them per voucher rather than per book.
+  ...(p.id === 'voucher' ? {
+    unit: ['voucher', 'vouchers'],
+    materials: p.materials.map((m) => ({ ...m, perUnit: Math.round(m.perUnit / 50) })),
+    printPerUnit: Math.round(p.printPerUnit / 50),
+    extras: p.extras.filter((g) => g.id !== 'sets'),
+  } : {}),
+}));
+export { PACKAGING };
 export const product = (id) => PRODUCTS.find((p) => p.id === id);
 
 // Product-specific option groups (extras). cfg.extras maps group id -> chosen option label.
@@ -232,6 +251,10 @@ export function estimate(cfg) {
   for (const fid of cfg.finishes ?? []) {
     const f = p.finishes.find((x) => x.id === fid);
     if (f) add(`Finishing: ${f.label}`, f.perUnit * q + f.flat);
+  }
+  for (const pid of cfg.packaging ?? []) {
+    const k = PACKAGING.find((x) => x.id === pid);
+    if (k) add(`Packaging: ${k.label}`, k.perUnit * q + k.flat);
   }
   if (cfg.deliveryMethod === 'delivery') add('Delivery', DELIVERY_CHARGE);
   const subtotal = lines.reduce((s, l) => s + l.amount, 0);
@@ -280,7 +303,7 @@ export function createOrder(draft) {
     productId: draft.config.productId, productName: product(draft.config.productId).name,
     config: draft.config, files: draft.files ?? [], customer: draft.customer, delivery: draft.delivery,
     estimate: est, confirmedTotal: null, quoteNote: '',
-    status: 'Submitted', payment: { method: draft.paymentMethod, status: 'Pending', records: [] },
+    status: 'Submitted', payment: { method: 'online', status: 'Pending', records: [] }, feedback: null,
     stages: freshStages(), message: '', notes: [],
     history: [{ at: now, from: null, to: 'Submitted', by: 'Customer', note: 'Order submitted online' }],
   };
@@ -336,9 +359,9 @@ export function setQuote(number, totalPaise, note) {
 export function addNote(number, text, by = 'Admin') {
   return mutate(number, (o) => { o.notes.push({ at: new Date().toISOString(), by, text }); });
 }
-export function recordPayment(number, { amount, method, reference, status = 'Successful', by = 'Admin' }) {
+export function recordPayment(number, { amount, method, reference, status = 'Successful', by = 'Admin', verification = 'Manual (admin)' }) {
   return mutate(number, (o) => {
-    o.payment.records.push({ at: new Date().toISOString(), amount, method, reference, status, by, verification: 'Manual (admin)' });
+    o.payment.records.push({ at: new Date().toISOString(), amount, method, reference, status, by, verification });
     const paid = o.payment.records.filter((r) => r.status === 'Successful').reduce((s, r) => s + r.amount, 0);
     const due = o.confirmedTotal ?? o.estimate.total;
     o.payment.status = paid >= due ? 'Successful' : paid > 0 ? 'Partially paid' : 'Pending';
@@ -352,6 +375,51 @@ export function replaceFiles(number, files) {
     o.message = '';
   });
 }
+// Customer pays the balance online from the tracking page. DEMO: no gateway, no real charge.
+// With a real gateway the backend must verify the gateway response before marking the order paid.
+export const amountDue = (o) => Math.max(0, orderValue(o) - paidAmount(o));
+export const canPayOnline = (o) => PAYABLE_STATUSES.includes(o.status) && (o.confirmedTotal != null || !o.estimate.quoteOnly) && amountDue(o) > 0;
+export function payOnline(token) {
+  const o = getOrderByToken(token);
+  if (!o || !canPayOnline(o)) throw new Error('This order cannot be paid online right now.');
+  return recordPayment(o.number, {
+    amount: amountDue(o), method: 'Online (UPI / card / net banking)', reference: `PAY-DEMO-${rand(8)}`,
+    by: 'Customer', verification: 'Demo gateway (no real charge)',
+  });
+}
+
+// ---------- ratings and feedback ----------
+// One rating per order, given by the customer (via the private tracking token) after delivery.
+export const FEEDBACK_TAGS = ['Print quality', 'On-time delivery', 'Value for money', 'Packaging', 'Customer service'];
+export const canRate = (o) => o.status === 'Delivered' && !o.feedback;
+export function submitFeedback(token, { rating, tags = [], comment = '' }) {
+  const o = getOrderByToken(token);
+  if (!o) throw new Error('Order not found');
+  if (!canRate(o)) throw new Error('Feedback can be given once, after the order is delivered.');
+  const r = Number(rating);
+  if (!Number.isInteger(r) || r < 1 || r > 5) throw new Error('Choose a rating from 1 to 5 stars.');
+  return mutate(o.number, (x) => {
+    x.feedback = {
+      rating: r, tags: tags.filter((t) => FEEDBACK_TAGS.includes(t)), comment: String(comment).trim().slice(0, 500),
+      at: new Date().toISOString(), reply: null,
+    };
+  });
+}
+export function replyFeedback(number, text) {
+  return mutate(number, (o) => {
+    if (!o.feedback) throw new Error('No feedback on this order');
+    o.feedback.reply = { text: String(text).trim().slice(0, 500), at: new Date().toISOString() };
+  });
+}
+export const listFeedback = () => listOrders().filter((o) => o.feedback).sort((a, b) => b.feedback.at.localeCompare(a.feedback.at));
+export function feedbackSummary() {
+  const list = listFeedback();
+  const count = list.length;
+  const avg = count ? list.reduce((s, o) => s + o.feedback.rating, 0) / count : 0;
+  const stars = [5, 4, 3, 2, 1].map((n) => ({ stars: n, count: list.filter((o) => o.feedback.rating === n).length }));
+  return { count, avg, stars };
+}
+
 export const paidAmount = (o) => o.payment.records.filter((r) => r.status === 'Successful').reduce((s, r) => s + r.amount, 0);
 export const orderValue = (o) => o.confirmedTotal ?? o.estimate.total;
 
@@ -371,7 +439,7 @@ export function inventoryLog() { return load().inventoryLog; }
 // ---------- seed data (clearly labelled demo) ----------
 function seed() {
   const day = (d, h = 10) => { const t = new Date(); t.setDate(t.getDate() - d); t.setHours(h, 15, 0, 0); return t.toISOString(); };
-  const mk = (n, productId, quantity, cfg, customer, status, completedStages, d, payment = 'pickup', paid = false) => {
+  const mk = (n, productId, quantity, cfg, customer, status, completedStages, d, paid = false, feedback = null) => {
     const config = { productId, quantity, ...cfg };
     const est = estimate({ ...config, deliveryMethod: customer.delivery });
     const stages = freshStages().map((st, i) => (i < completedStages
@@ -383,7 +451,8 @@ function seed() {
       customer: { name: customer.name, phone: customer.phone, email: customer.email },
       delivery: { method: customer.delivery, address: customer.address ?? '', pin: customer.pin ?? '', date: '', notes: '' },
       estimate: est, confirmedTotal: ['Submitted', 'Under Review', 'Modification Requested', 'Rejected'].includes(status) ? null : est.total, quoteNote: '',
-      status, payment: { method: payment, status: paid ? 'Successful' : 'Pending', records: paid ? [{ at: day(d - 1), amount: est.total, method: PAYMENT_METHODS[payment], reference: `UPI-DEMO-${n}`, status: 'Successful', by: 'Admin', verification: 'Manual (admin)' }] : [] },
+      status, payment: { method: 'online', status: paid ? 'Successful' : 'Pending', records: paid ? [{ at: day(d - 1), amount: est.total, method: 'Online (UPI / card / net banking)', reference: `PAY-DEMO-${n}`, status: 'Successful', by: 'Customer', verification: 'Demo gateway (no real charge)' }] : [] },
+      feedback: feedback ? { ...feedback, at: day(Math.max(0, d - 9)), reply: feedback.reply ? { text: feedback.reply, at: day(Math.max(0, d - 10)) } : null } : null,
       stages, message: status === 'Modification Requested' ? 'Please add 3 mm bleed on all sides and re-upload the PDF.' : '',
       notes: [], history: [{ at: day(d), from: null, to: 'Submitted', by: 'Customer', note: 'Order submitted online' }],
     };
@@ -391,17 +460,19 @@ function seed() {
     else if (status !== 'Submitted') o.history.push({ at: day(d - 1), from: 'Submitted', to: status === 'Under Review' || status === 'Modification Requested' ? status : 'Confirmed', by: 'Admin', note: '' });
     return o;
   };
-  const vc = { size: '90 × 54 mm', material: 'art-card-300', colour: 'Full Colour', sides: 'Double', method: 'Digital', finishes: ['matte'] };
+  const vc = { size: '90 × 54 mm', material: 'art-card-300', colour: 'Full Colour', sides: 'Double', method: 'Digital', finishes: ['standard-cutting', 'matte-lamination'] };
   return {
-    version: 1,
+    version: 2,
     orders: [
-      mk('7QK2M', 'visiting-card', 500, vc, { name: 'Ananya Rao', phone: '+91 98450 11223', email: 'ananya@example.com', delivery: 'pickup' }, 'In Production', 2, 3, 'pickup'),
-      mk('3HF9T', 'flyer', 1000, { size: 'A5 (148 × 210 mm)', material: 'gloss-130', colour: 'Full Colour', sides: 'Single', method: 'Offset', finishes: [] }, { name: 'Brew Bros Café', phone: '+91 99000 44556', email: 'hello@brewbros.example', delivery: 'delivery', address: '12 MG Road, Bengaluru', pin: '560001' }, 'Submitted', 0, 0, 'advance'),
-      mk('9PL4X', 'banner', 2, { size: '3 × 6 ft', material: 'flex', colour: 'Full Colour', method: 'Digital (large format)', finishes: ['eyelets'] }, { name: 'Sri Lakshmi Textiles', phone: '+91 97411 22334', email: 'sales@slt.example', delivery: 'pickup' }, 'Under Review', 0, 1, 'pickup'),
-      mk('5TR8C', 'sticker', 500, { size: '50 × 50 mm', material: 'vinyl', colour: 'Full Colour', method: 'Digital', finishes: ['die-cut'] }, { name: 'Kavya Menon', phone: '+91 90080 77889', email: 'kavya@example.com', delivery: 'delivery', address: '44 Indiranagar 2nd Stage, Bengaluru', pin: '560038' }, 'Modification Requested', 0, 2, 'online'),
-      mk('2WD6V', 'brochure', 250, { size: 'A4 tri-fold', material: 'art-150', colour: 'Full Colour', sides: 'Double', method: 'Offset', finishes: ['folding'] }, { name: 'GreenLeaf Realty', phone: '+91 98860 55667', email: 'ops@greenleaf.example', delivery: 'delivery', address: '7 Whitefield Main Rd, Bengaluru', pin: '560066' }, 'Ready for Delivery', 6, 6, 'advance', true),
-      mk('8MN3B', 'invitation', 100, { size: '5 × 7 in', material: 'pearl-300', colour: 'Full Colour', sides: 'Single', method: 'Digital', finishes: ['envelope'] }, { name: 'Rahul & Priya', phone: '+91 99860 33445', email: 'rp.wedding@example.com', delivery: 'pickup' }, 'Delivered', 8, 12, 'pickup', true),
-      mk('4ZX7R', 'poster', 25, { size: 'A2', material: 'gloss-170', colour: 'Full Colour', method: 'Digital', finishes: ['none'] }, { name: 'City Arts Club', phone: '+91 91080 99001', email: 'events@cityarts.example', delivery: 'pickup' }, 'Rejected', 0, 5, 'pickup'),
+      mk('7QK2M', 'visiting-card', 500, vc, { name: 'Ananya Rao', phone: '+91 98450 11223', email: 'ananya@example.com', delivery: 'pickup' }, 'In Production', 2, 3),
+      mk('3HF9T', 'flyer', 1000, { size: 'A5 (148 × 210 mm)', material: 'gloss-130', colour: 'Full Colour', sides: 'Single', method: 'Offset', finishes: [] }, { name: 'Brew Bros Café', phone: '+91 99000 44556', email: 'hello@brewbros.example', delivery: 'delivery', address: '12 MG Road, Bengaluru', pin: '560001' }, 'Submitted', 0, 0),
+      mk('9PL4X', 'banner', 2, { size: '3 × 6 ft', material: 'flex', colour: 'Full Colour', method: 'Digital (large format)', finishes: ['eyelet-punching', 'edge-hemming'] }, { name: 'Sri Lakshmi Textiles', phone: '+91 97411 22334', email: 'sales@slt.example', delivery: 'pickup' }, 'Under Review', 0, 1),
+      mk('5TR8C', 'sticker', 500, { size: '50 × 50 mm', material: 'vinyl', colour: 'Full Colour', method: 'Digital', finishes: ['die-cutting'] }, { name: 'Kavya Menon', phone: '+91 90080 77889', email: 'kavya@example.com', delivery: 'delivery', address: '44 Indiranagar 2nd Stage, Bengaluru', pin: '560038' }, 'Modification Requested', 0, 2),
+      mk('2WD6V', 'brochure', 250, { size: 'A4 tri-fold', material: 'art-150', colour: 'Full Colour', sides: 'Double', method: 'Offset', finishes: ['tri-folding'] }, { name: 'GreenLeaf Realty', phone: '+91 98860 55667', email: 'ops@greenleaf.example', delivery: 'delivery', address: '7 Whitefield Main Rd, Bengaluru', pin: '560066' }, 'Ready for Delivery', 6, 6, true),
+      mk('8MN3B', 'invitation', 100, { size: '5 × 7 in', material: 'pearl-300', colour: 'Full Colour', sides: 'Single', method: 'Digital', finishes: ['envelope-insertion'] }, { name: 'Rahul & Priya', phone: '+91 99860 33445', email: 'rp.wedding@example.com', delivery: 'pickup' }, 'Delivered', 8, 12, true, { rating: 5, tags: ['Print quality', 'On-time delivery'], comment: 'The cards came out beautifully and were ready a day early.', reply: 'Thank you both, and congratulations!' }),
+      mk('3PX9L', 'polaroid', 20, { size: 'Classic (3.5 × 4.2 in)', material: 'gloss-photo', colour: 'Full Colour', method: 'Photo print', finishes: ['white-border-finishing'], packaging: ['individual-packaging'] }, { name: 'Meera Iyer', phone: '+91 90190 44321', email: 'meera.iyer@example.com', delivery: 'delivery', address: '18 Jayanagar 4th Block, Bengaluru', pin: '560011' }, 'Delivered', 8, 5, true),
+      mk('6BK2D', 'bill-book', 10, { size: 'A5 (148 × 210 mm)', material: 'ncr', colour: 'Black only', method: 'Offset', finishes: ['sequential-numbering', 'perforation'], extras: { copies: 'Duplicate (2 copies)', sets: '50 sets' } }, { name: 'Sharma General Stores', phone: '+91 98801 22110', email: 'sharma.stores@example.com', delivery: 'pickup' }, 'Delivered', 8, 15, true, { rating: 4, tags: ['Value for money'], comment: 'Good quality bill books. Numbering was correct.' }),
+      mk('4ZX7R', 'poster', 25, { size: 'A2', material: 'gloss-170', colour: 'Full Colour', method: 'Digital', finishes: ['standard-trimming'] }, { name: 'City Arts Club', phone: '+91 91080 99001', email: 'events@cityarts.example', delivery: 'pickup' }, 'Rejected', 0, 5),
     ],
     inventory: [
       { id: 'a4', name: 'A4 Paper 80 GSM', category: 'Paper', unit: 'reams', quantity: 120, min: 40, updatedAt: day(1) },

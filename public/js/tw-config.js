@@ -1,7 +1,7 @@
 /*
  * Loaded synchronously right after the Tailwind CDN script on every page.
  * 1. Applies the saved theme before first paint (no flash).
- * 2. Configures Tailwind with the INKORA design tokens, mapped to CSS variables
+ * 2. Configures Tailwind with the PRINEX design tokens, mapped to CSS variables
  *    (defined in /css/site.css) so every colour switches with the light/dark theme.
  */
 (function applyTheme() {

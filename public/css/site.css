@@ -1,4 +1,4 @@
-/* INKORA. Shared RGB tokens for storefront, order workflow and press console. */
+/* PRINEX. Shared RGB tokens for storefront, order workflow and press console. */
 :root {
   --c-primary: 0 101 117; --c-on-primary: 255 255 255;
   --c-primary-container: 219 243 244; --c-on-primary-container: 4 67 76;
@@ -186,7 +186,7 @@ input, textarea, select { font-size: max(16px, 1em); }
 /* ---- fix-layout-shift: reserve the injected header/bottom-nav space before JS runs ---- */
 body[data-shell="customer"]:not(:has(> header))::before { content: ""; display: block; height: 83px; }
 body[data-shell="admin"]:not(:has(> header))::before { content: ""; display: block; height: 113px; }
-@media (min-width: 1024px) { body[data-shell="admin"]:not(:has(> header))::before { height: 65px; } }
+@media (min-width: 1280px) { body[data-shell="admin"]:not(:has(> header))::before { height: 65px; } }
 .tabular-nums, .font-mono, td, .chip { font-variant-numeric: tabular-nums; }
 
 /* ---- emil-design-eng: press feedback, specific transitions, never from scale(0) ---- */
@@ -304,12 +304,12 @@ footer.site-footer { background: var(--band); color: rgb(255 255 255 / .72); pos
    ===================================================================================== */
 
 /* Reveal the incoming sheet, leaving the navigation in place. */
-@keyframes inkora-sheet { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-@keyframes inkora-enter {
+@keyframes prinex-sheet { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes prinex-enter {
   from { opacity: .2; transform: translateY(22px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes inkora-pass {
+@keyframes prinex-pass {
   0% { transform: scaleX(0); }
   70% { opacity: 1; transform: scaleX(1); }
   100% { opacity: 0; transform: scaleX(1); }
@@ -317,17 +317,17 @@ footer.site-footer { background: var(--band); color: rgb(255 255 255 / .72); pos
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
-  ::view-transition-new(root) { animation: inkora-sheet 430ms cubic-bezier(.65,0,.2,1) both; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: prinex-sheet 430ms cubic-bezier(.65,0,.2,1) both; mix-blend-mode: normal; }
   body > header { view-transition-name: site-header; }
   .bottom-nav { view-transition-name: bottom-nav; }
   ::view-transition-group(site-header), ::view-transition-group(bottom-nav) { animation-duration: 0s; }
   /* Also runs on browsers that only support same-document transitions. */
-  main, #login, .admin-title { animation: inkora-enter .52s var(--ease-out); }
+  main, #login, .admin-title { animation: prinex-enter .52s var(--ease-out); }
   body::after {
     content: ""; position: fixed; z-index: 1000; top: 0; inset-inline: 0; height: 3px;
     pointer-events: none; transform-origin: left;
     background: linear-gradient(90deg, var(--accent) 85%, var(--orange) 85%);
-    animation: inkora-pass .68s ease-in-out both;
+    animation: prinex-pass .68s ease-in-out both;
   }
 }
 
@@ -468,3 +468,14 @@ body[data-shell="admin"] table { font-variant-numeric: tabular-nums; }
   border: 1px solid var(--rule); font-size: 19px; transition: background .2s,color .2s;
 }
 .product-tile:is(:hover,:focus-visible) .product-go { color: var(--paper); background: var(--accent); }
+
+/* ---------- Star rating input (tracking page feedback) ----------
+   Inputs are listed 5..1 and shown in reverse, so "checked ~ label" fills that star and the lower ones. */
+.star-input { display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; gap: 2px; }
+.star-input label { cursor: pointer; color: rgb(var(--c-outline-variant)); line-height: 0; padding: 2px; border-radius: 8px; transition: transform .15s var(--ease-out, ease-out), color .15s; }
+.star-input label .material-symbols-outlined { font-size: 34px; }
+.star-input input:checked ~ label,
+.star-input label:hover, .star-input label:hover ~ label { color: rgb(var(--c-tertiary)); }
+.star-input input:focus-visible + label { outline: 2px solid rgb(var(--c-primary)); outline-offset: 2px; }
+.star-input label:active { transform: scale(.9); }
+@media (prefers-reduced-motion: reduce) { .star-input label { transition: none; } }

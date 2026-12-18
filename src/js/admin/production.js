@@ -43,6 +43,6 @@ if (initLayout()) {
     } catch (err) { toast(err.message, 'error'); }
     render();
   });
-  window.addEventListener('storage', (e) => { if (e.key === 'pf-demo-v1') render(); });
+  window.addEventListener('storage', (e) => { if (e.key === 'pf-demo-v2') render(); });
   render();
 }

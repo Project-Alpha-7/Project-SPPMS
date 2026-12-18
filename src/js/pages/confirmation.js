@@ -1,6 +1,6 @@
 import QRCode from 'qrcode';
 import { initLayout, $, esc, param, fmtDate, statusChip, toast } from '../layout.js';
-import { getOrderByToken, product, PAYMENT_METHODS } from '../store.js';
+import { getOrderByToken, product, paymentMethodLabel } from '../store.js';
 import { breakdownTable, steps, specList } from '../components.js';
 
 initLayout();
@@ -43,7 +43,7 @@ if (!o) {
         <p class="text-body-sm text-on-surface-variant mt-4"><span class="material-symbols-outlined text-[16px]">attach_file</span> ${o.files.map((f) => esc(f.name)).join(', ')}</p></section>
       <section class="card p-6"><div class="flex justify-between items-center mb-4"><h2 class="font-title-md text-title-md">Estimate</h2><span class="chip chip-warn">Not final</span></div>${breakdownTable(o.estimate)}
         <dl class="grid grid-cols-[auto,1fr] gap-x-6 gap-y-1.5 text-body-md mt-5 pt-4 border-t border-outline-variant">
-          <dt class="text-on-surface-variant">Payment</dt><dd>${esc(PAYMENT_METHODS[o.payment.method])}</dd>
+          <dt class="text-on-surface-variant">Payment</dt><dd>${esc(paymentMethodLabel(o.payment.method))}</dd>
           <dt class="text-on-surface-variant">${o.delivery.method === 'delivery' ? 'Delivery to' : 'Pickup'}</dt><dd>${o.delivery.method === 'delivery' ? `PIN ${esc(o.delivery.pin)}` : 'At the press'}</dd>
           <dt class="text-on-surface-variant">Submitted</dt><dd>${fmtDate(o.createdAt, true)}</dd>
         </dl></section>
